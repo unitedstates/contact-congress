@@ -3,7 +3,7 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://www.kennedy.senate.gov/public/email-me-form"
+    - visit: "https://www.kennedy.senate.gov/contact/email-me-form/"
     - fill_in:
         - name: "field_472D11A0-26BE-4451-9B65-F206AE29D442"
           selector: "#field_472D11A0-26BE-4451-9B65-F206AE29D442"
@@ -47,13 +47,17 @@ contact_form:
             - Mrs.
             - Ms.
             - Dr.
-            - Dr. and Mrs.
             - Reverend
             - Sister
             - Pastor
             - The Honorable
             - Representative
             - Senator
+        - name: "field_DD1ADABB-3BA8-4126-B163-B9F8426FA7D2"
+          selector: "#field_DD1ADABB-3BA8-4126-B163-B9F8426FA7D2"
+          value: $ADDRESS_STATE_POSTAL_ABBREV
+          required: true
+          options: US_STATES
         - name: "field_DF8BEEC3-BBDA-44E5-8A19-2D1CA6AA181C"
           selector: "#field_DF8BEEC3-BBDA-44E5-8A19-2D1CA6AA181C"
           value: $TOPIC
@@ -99,13 +103,13 @@ contact_form:
     - javascript:
         - value: document.querySelector("#field_51E3C368-B801-4DE3-87C7-BA4F503FD791").value = document.querySelector("#field_51E3C368-B801-4DE3-87C7-BA4F503FD791").value.replace(/"/g, '');
     - javascript:
-        - value: document.querySelector('.recaptcha').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
+        - value: document.getElementById('g-recaptcha-response') || document.querySelector('#captcha_8E05BAA2-6AD9-4C35-AC53-549D548B5D3A_container').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
     - javascript:
         - value: document.querySelector("#g-recaptcha-response").style.display = "block";
     - recaptcha:
         - value: true
     - javascript:
-        - value: document.querySelector(".btn-primary").click();
+        - value: document.querySelector('#form_8E05BAA2-6AD9-4C35-AC53-549D548B5D3A input[type="submit"]').click();
     - wait:
         - value: 3
     - find:
