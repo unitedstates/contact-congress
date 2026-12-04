@@ -4,8 +4,10 @@ contact_form:
   action: /contact
   steps:
     - visit: "https://www.schatz.senate.gov/contact/share-your-thoughts/form"
-    - wait:
-        - value: 1
+    - find:
+        - selector: "#input-3012F9F8-E1FF-15AC-780D-51E059038981"
+          options:
+            wait: 30
     - javascript:
         - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });"
     - javascript:
