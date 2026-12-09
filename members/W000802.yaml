@@ -186,7 +186,7 @@ contact_form:
             - Armed Forces Pacific
     - javascript:
         - value: document.querySelector("#input_2_13").value = document.querySelector("#input_2_13").value.replace(/"/g, '');
-        - value: "document.querySelectorAll('.elementor-element-71a4f2e').forEach(function(el){ el.style.pointerEvents = 'none'; });"
+        - value: "(function(){ var sels = ['.elementor-element-71a4f2e', 'footer.elementor-location-footer', '.sticky-header', '.jet-popup']; for (var i = 0; i < sels.length; i++) { var els = document.querySelectorAll(sels[i]); for (var j = 0; j < els.length; j++) { els[j].style.pointerEvents = 'none'; } } var b = document.querySelector('#gform_submit_button_2'); if (b) { b.style.position = 'relative'; b.style.zIndex = '2147483647'; } })();"
     - click_on:
         - value: Submit
           selector: "#gform_submit_button_2"

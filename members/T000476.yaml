@@ -3,7 +3,7 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "http://www.tillis.senate.gov/public/index.cfm/email-me"
+    - visit: "https://www.tillis.senate.gov/email-me"
     - fill_in:
         - name: field_554EB441-1332-47D8-B817-87A030531FCC
           selector: "#field_554EB441-1332-47D8-B817-87A030531FCC"
@@ -51,7 +51,11 @@ contact_form:
             - Mrs.
             - Ms.
             - Mr. and Mrs.
+            - Mr. and Mr.
+            - "Mrs. and Mrs. "
             - Dr.
+            - Dr. and Dr.
+            - Dr. and Mr.
             - Dr. and Mrs.
             - Reverend
             - Sister
@@ -251,8 +255,10 @@ contact_form:
           required: true
           options:
             Aging: SEN
+            Agriculture: AGR
             Animal Welfare: ANI
             Banking: BNK
+            Budget and Spending: BUD
             Education: EDU
             Energy: ENE
             Environment: ENV
@@ -288,7 +294,7 @@ contact_form:
     - javascript:
         - value: document.querySelector("#field_279EFB03-F78D-4924-8599-F04AEB99A7A6").value = document.querySelector("#field_279EFB03-F78D-4924-8599-F04AEB99A7A6").value.replace(/"/g, '');
     - javascript:
-        - value: 'el = document.querySelector("#g-recaptcha-response"); el.style.position = "absolute"; el.style.bottom = "200px";'
+        - value: '(function(){ var el = document.querySelector("#g-recaptcha-response"); el.style.position = "absolute"; el.style.bottom = "200px"; })()'
     - click_on:
         - value: Submit
           selector: input.btn.btn-primary

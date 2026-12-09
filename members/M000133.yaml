@@ -10,6 +10,10 @@ contact_form:
             wait: 30
     - javascript:
         - value: Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });
+    - find:
+        - selector: "#message-topic"
+          options:
+            wait: 20
     - select:
       - name: topic
         selector: "#message-topic"

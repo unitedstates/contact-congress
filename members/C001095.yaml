@@ -168,6 +168,8 @@ contact_form:
             - Women's Issues
     - javascript:
         - value: document.querySelector("#input_2_12").value = document.querySelector("#input_2_12").value.replace(/"/g, '');
+    - javascript:
+        - value: (function(){ var e = document.querySelector("#input_2_6"); var d = e.value.replace(/\D/g, ''); if (d.length == 11 && d.charAt(0) == '1') { e.value = d.slice(1); } })()
     - click_on:
         - value: Submit
           selector: "#gform_submit_button_2"
@@ -177,4 +179,4 @@ contact_form:
     headers:
       status: 200
     body:
-      contains: Thank You
+      contains: gform_confirmation_message
