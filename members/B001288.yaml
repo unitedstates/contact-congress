@@ -4,10 +4,12 @@ contact_form:
   action: "/?p=contact&clear_cache=1"
   steps:
     - visit: "https://www.booker.senate.gov/contact/write-to-cory/form"
-    - wait:
-        - value: 3
+    - find:
+        - selector: "#firstName"
+          options:
+            wait: 20
     - fill_in:
-        - name: input_2AB4269B-0EFC-EB00-9186-5B08A34143C5
+        - name: input_A3B5C3F6-0758-1F2C-6399-3FA9C6D30112
           selector: "#firstName"
           value: $NAME_FIRST
           required: true
@@ -72,6 +74,7 @@ contact_form:
             - Lieutenant
             - Lieutenant Colonel
             - Master Sergeant
+            - Rabbi
             - Reverend
             - Sergeant
             - Second Lieutenant
@@ -101,7 +104,7 @@ contact_form:
             "Georgia ": GA
             "Hawaii ": HI
             "Idaho ": ID
-            "Illinois ": MT
+            "Illinois ": IL
             "Indiana ": IN
             "Iowa ": IA
             "Kansas ": KS
@@ -153,6 +156,7 @@ contact_form:
             - Children
             - Civil Rights
             - Consumer Protection
+            - Criminal Justice
             - Economy
             - Education
             - Energy
@@ -168,6 +172,7 @@ contact_form:
             - Judiciary Issues
             - Labor
             - Medicare and Medicaid
+            - Mental Health
             - National Security
             - Postal Service
             - Science and Technology
@@ -176,6 +181,7 @@ contact_form:
             - Telecommunications
             - Trade
             - Transportation
+            - Voting Rights
             - Women's Health
         - name: input-A4A7AD6F-B8A5-7709-B67F-D49D5FB0D77C
           selector: "#input-A4A7AD6F-B8A5-7709-B67F-D49D5FB0D77C"
