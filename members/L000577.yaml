@@ -1,56 +1,123 @@
 bioguide:  L000577
 contact_form:
   method: post
-  action: ""
+  action: "https://www.lee.senate.gov/contact/email-the-senator/"
   steps:
-    - visit: "https://www.lee.senate.gov/public/index.cfm/contact"
-    - javascript:
-        - value: document.querySelector(".header-top").remove()
+    - visit: "https://www.lee.senate.gov/contact/email-the-senator/"
+    - find:
+        - selector: "#gform_3"
     - fill_in:
-        - name: field_6FA377A2-2FA6-4442-822F-DEECDDF5E8BD
-          selector: "#field_6FA377A2-2FA6-4442-822F-DEECDDF5E8BD"
+        - name: input_1
+          selector: "#input_3_1"
+          value: $NAME_PREFIX
+        - name: input_2
+          selector: "#input_3_2"
           value: $NAME_FIRST
           required: true
-        - name: field_808885CA-37DE-497C-B398-D689ACDFC0CA
-          selector: "#field_808885CA-37DE-497C-B398-D689ACDFC0CA"
+        - name: input_3
+          selector: "#input_3_3"
           value: $NAME_LAST
           required: true
-        - name: field_CFDBB27C-9BC5-4B32-AC1A-5B1025485E01
-          selector: "#field_CFDBB27C-9BC5-4B32-AC1A-5B1025485E01"
+        - name: input_4
+          selector: "#input_3_4"
           value: $ADDRESS_STREET
           required: true
-        - name: field_444C3E89-0158-42E9-A2ED-BDBC5C8E65C2
-          selector: "#field_444C3E89-0158-42E9-A2ED-BDBC5C8E65C2"
+        - name: input_5
+          selector: "#input_3_5"
+          value: $ADDRESS_STREET_2
+        - name: input_6
+          selector: "#input_3_6"
           value: $ADDRESS_CITY
           required: true
-        - name: field_947E6987-9B90-4EC7-9ACF-38859EE6C61D
-          selector: "#field_947E6987-9B90-4EC7-9ACF-38859EE6C61D"
+        - name: input_8
+          selector: "#input_3_8"
           value: $ADDRESS_ZIP5
           required: true
-        - name: field_F43574B3-9C23-44A6-80D9-0E0D05E6269B
-          selector: "#field_F43574B3-9C23-44A6-80D9-0E0D05E6269B"
+        - name: input_9
+          selector: "#input_3_9"
           value: $EMAIL
           required: true
-        - name: field_E1F6236D-5A16-4C23-93B1-A9DD0132AD48
-          selector: "#field_E1F6236D-5A16-4C23-93B1-A9DD0132AD48"
+        - name: input_10
+          selector: "#input_3_10"
+          value: $PHONE
+        - name: input_12
+          selector: "#input_3_12"
           value: $MESSAGE
           required: true
-          options:
-            max_length: 5000
     - select:
-        - name: field_AB5653A3-EE2D-405A-B06F-3CB52793E7F7
-          selector: "#field_AB5653A3-EE2D-405A-B06F-3CB52793E7F7"
+        - name: input_7
+          selector: "#input_3_7"
+          value: $ADDRESS_STATE_FULL
+          required: true
+          options:
+            - AA
+            - AE
+            - AP
+            - Alabama
+            - Alaska
+            - Arizona
+            - Arkansas
+            - California
+            - Colorado
+            - Connecticut
+            - Delaware
+            - District of Columbia
+            - Florida
+            - Georgia
+            - Hawaii
+            - Idaho
+            - Illinois
+            - Indiana
+            - Iowa
+            - Kansas
+            - Kentucky
+            - Louisiana
+            - Maine
+            - Maryland
+            - Massachusetts
+            - Michigan
+            - Minnesota
+            - Mississippi
+            - Missouri
+            - Montana
+            - Nebraska
+            - Nevada
+            - New Hampshire
+            - New Jersey
+            - New Mexico
+            - New York
+            - North Carolina
+            - North Dakota
+            - Ohio
+            - Oklahoma
+            - Oregon
+            - Pennsylvania
+            - Rhode Island
+            - South Carolina
+            - South Dakota
+            - Tennessee
+            - Texas
+            - Utah
+            - Vermont
+            - Virginia
+            - Washington
+            - West Virginia
+            - Wisconsin
+            - Wyoming
+        - name: input_11
+          selector: "#input_3_11"
           value: $TOPIC
           required: true
           options:
             Agriculture/Forestry: AGR
             Appropriations: APPR
             Animal Issues: ANI
-            Arts  Humanities: ARTS
+            Arts Humanities: ARTS
             Banking: BANK
             Boy Scout Letter: BOYSCOUT
             Budget/Finance, Economy/Jobs: ECON
             Commerce: COMM
+            Coronavirus: CV
             Eagle Scout Letter: EAGSCOUT
             Education: EDU
             Energy Independence: ENERGY
@@ -82,26 +149,22 @@ contact_form:
             Transportation: TRA
             Veterans: VET
             Other: OTHER
-    - check:
-        - name: field_D42B86D9-04F0-4F57-AC0C-614B7B86E8AB
-          selector: "#field_D42B86D9-04F0-4F57-AC0C-614B7B86E8AB_0"
+    - choose:
+        - name: input_15
+          selector: "#choice_3_15_0"
           value: "N"
+          required: true
     - javascript:
-        - value: document.querySelector('.recaptcha').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
-    - javascript:
-        - value: document.querySelector("#g-recaptcha-response").style.display = "block";
-    - javascript:
-        - value: document.querySelector("#field_E1F6236D-5A16-4C23-93B1-A9DD0132AD48").value = document.querySelector("#field_E1F6236D-5A16-4C23-93B1-A9DD0132AD48").value.replace(/"/g, '');
+        - value: document.querySelector("#input_3_12").value = document.querySelector("#input_3_12").value.replace(/"/g, '');
     - recaptcha:
         - value: true
-    - javascript:
-        - value: document.querySelector("input.btn.btn-primary").click();
+    - click_on:
+        - value: Submit
+          selector: "#gform_submit_button_3"
     - wait:
         - value: 3
-    - find:
-        - selector: 'div#page-body-inner'
   success:
     headers:
       status: 200
     body:
-      contains: Thank you
+      contains: "Thank you"

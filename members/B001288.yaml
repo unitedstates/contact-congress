@@ -4,10 +4,17 @@ contact_form:
   action: "/?p=contact&clear_cache=1"
   steps:
     - visit: "https://www.booker.senate.gov/contact/write-to-cory/form"
+    - wait:
+        - value: 3
+    - javascript:
+        - value: "if (!document.querySelector('#firstName') && window.creativengine_forms_builder) { creativengine_forms_builder.init(); }"
+    - wait:
+        - value: 3
+    - javascript:
+        - value: "if (!document.querySelector('#firstName') && window.creativengine_forms_builder) { creativengine_forms_builder.init(); }"
     - find:
         - selector: "#firstName"
-          options:
-            wait: 20
+          timeout: 10
     - fill_in:
         - name: input_A3B5C3F6-0758-1F2C-6399-3FA9C6D30112
           selector: "#firstName"
@@ -27,7 +34,7 @@ contact_form:
           required: true
         - name: input-A3B5C438-CBC9-4E11-BB60-7931A4433674
           selector: "#input-A3B5C438-CBC9-4E11-BB60-7931A4433674"
-          value: $ADDRESS_ZIP5
+          value: $ADDRESS_ZIP_PLUS_4
           required: true
         - name: input-A3B5C492-C1FA-436F-B863-9D497858366F
           selector: "#input-A3B5C492-C1FA-436F-B863-9D497858366F"
@@ -147,6 +154,7 @@ contact_form:
           value: $TOPIC
           required: true
           options:
+            - Government Shutdown
             - Agriculture and Nutrition
             - Animal Welfare
             - Armed Services
@@ -175,7 +183,9 @@ contact_form:
             - Mental Health
             - National Security
             - Postal Service
+            - Requests for Letter from Sen. Booker
             - Science and Technology
+            - Senate and Capitol Tour Requests
             - Social Security
             - Taxes
             - Telecommunications
@@ -188,10 +198,8 @@ contact_form:
           value: "Yes"
           required: true
           options:
-            Yes: Y
-            No: N
-    - find:
-        - selector: "#newsletteraction"
+            - "Yes"
+            - "No"
     - javascript:
         - value: "document.querySelector('#newsletteraction-1').click();"
     - click_on:

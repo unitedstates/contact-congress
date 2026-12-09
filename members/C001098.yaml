@@ -4,6 +4,10 @@ contact_form:
     action: "/?p=form&id=16"
     steps:
         - visit: "https://www.cruz.senate.gov/contact/write-ted/form"
+        - find:
+              - selector: "#input-B03E04DB-4040-F985-52CD-18F332336F99"
+                options:
+                    wait: 30
         - javascript:
               - value: Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });
         - select:
@@ -12,36 +16,37 @@ contact_form:
                 value: $TOPIC
                 required: true
                 options:
-                    "Agriculture": "Agriculture"
-                    "Animal Welfare": "Animal Welfare"
-                    "Banking/Housing": "Banking/Housing"
-                    "Budget/Appropriations": "Budget/Appropriations"
-                    "Campaigns/Elections": "Campaigns/Elections"
-                    "Constitutional/Civil Rights": "Constitutional/Civil Rights"
-                    "Crime": "Crime"
-                    "Defense/National Security": "Defense/National Security"
-                    "Economy/Jobs": "Economy/Jobs"
-                    "Education": "Education"
-                    "Energy": "Energy"
-                    "Environment": "Environment"
-                    "Foreign Policy": "Foreign Policy"
-                    "Government Reform/Regulations": "Government Reform/Regulations"
-                    "Health Care": "Health Care"
-                    "Hurricane Harvey": "Hurricane Harvey"
-                    "Immigration": "Immigration"
-                    "Judiciary": "Judiciary"
-                    "Labor": "Labor"
-                    "NASA": "NASA"
-                    "Science/Technology": "Science/Technology"
-                    "Second Amendment": "Second Amendment"
-                    "Social Issues": "Social Issues"
-                    "Social Security": "Social Security"
-                    "Taxes": "Taxes"
-                    "Telecommunications": "Telecommunications"
-                    "Trade": "Trade"
-                    "Transportation": "Transportation"
-                    "Veterans": "Veterans"
-                    "Welfare": "Welfare"
+                    Write Ted - No Response Required: No Response Necessary
+                    Agriculture: Agriculture
+                    Animal Welfare: Animal Welfare
+                    Banking/Housing: Banking/Housing
+                    Border/Immigration: Border/Immigration
+                    Budget/Appropriations: Budget/Appropriations
+                    Campaigns/Elections: Campaigns/Elections
+                    Commerce/Telecommunications: Commerce/Telecommunications
+                    Commerce/Trade: Commerce/Trade
+                    Constitutional/Civil Rights: Constitutional/Civil Rights
+                    Crime: Crime
+                    Defense/Military: Defense/Military
+                    Economy/Jobs: Economy/Jobs
+                    Education: Education
+                    Energy: Energy
+                    Environment: Environment
+                    Foreign Policy: Foreign Policy
+                    Government Reform/Regulations: Government Reform/Regulations
+                    Health Care: Health Care
+                    Indian Affairs: Indian Affairs
+                    Judiciary: Judiciary
+                    Labor: Labor
+                    NASA: NASA
+                    Science/Technology: Science/Technology
+                    Second Amendment: Second Amendment
+                    Social Issues: Social Issues
+                    Social Security: Social Security
+                    Taxes: Taxes
+                    Transportation: Transportation
+                    Veterans Affairs: Veterans Affairs
+                    Welfare: Welfare
               - name: input_B03E0527-4040-F985-52CD-C0DD6BEF325F
                 selector: "#input-B03E0527-4040-F985-52CD-C0DD6BEF325F"
                 value: $NAME_PREFIX
