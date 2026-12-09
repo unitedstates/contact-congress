@@ -1,15 +1,17 @@
 bioguide:  C001047
 contact_form:
   method: post
-  action: "https://www.capito.senate.gov/contact/share-your-opinion"
+  action: "https://www.capito.senate.gov/contact/contact-my-office"
   steps:
-    - visit: "https://www.capito.senate.gov/contact/share-your-opinion"
+    - visit: "https://www.capito.senate.gov/contact/contact-my-office"
     - javascript:
         - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){try{ element.parentNode.removeChild(element) } catch(err){} });"
     - find:
         - selector: "#input-AB59F0AE-4040-F985-52CD-AA63153C7925"
+          options:
+            wait: 20
     - javascript:
-        - value: 'el = document.getElementsByClassName("SiteLayout__header"); el[0]?.remove();'
+        - value: '(function(){ var el = document.getElementsByClassName("SiteLayout__header"); if (el.length) { el[0].parentNode.removeChild(el[0]); } })()'
     - fill_in:
         - name: input-AB59F0AE-4040-F985-52CD-AA63153C7925
           selector: "#input-AB59F0AE-4040-F985-52CD-AA63153C7925"
@@ -266,6 +268,7 @@ contact_form:
             - Border Security
             - Budget
             - Business
+            - Cabinet Nominations
             - Campaign Finance
             - Children
             - Civil Rights
@@ -274,6 +277,7 @@ contact_form:
             - Congratulations
             - Constitution
             - Consumer Protection
+            - COVID-19
             - Crime
             - Cybersecurity
             - Death Penalty
@@ -289,7 +293,7 @@ contact_form:
             - Energy
             - Environment
             - Family
-            - Federal Survelliance
+            - Federal Surveillance
             - First Amendment Rights
             - Food Safety
             - Food Stamps
@@ -339,7 +343,7 @@ contact_form:
             - Telecommunications
             - Terrorism
             - Tobacco
-            - "Trade "
+            - Trade
             - Transportation
             - "Unemployment Issues "
             - Unions

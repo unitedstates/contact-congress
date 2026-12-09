@@ -52,6 +52,7 @@ contact_form:
             - Reverend
             - Sister
             - Pastor
+            - Other
         - name: field_A0A55B05-FE7B-4A1D-BA45-C5CE1FF522E5
           selector: "#field_A0A55B05-FE7B-4A1D-BA45-C5CE1FF522E5"
           value: $ADDRESS_STATE_POSTAL_ABBREV
@@ -116,7 +117,7 @@ contact_form:
     - javascript:
         - value: document.querySelector("#field_48423449-A5CB-4B5E-8AF8-6941AB24E7BC").value = document.querySelector("#field_48423449-A5CB-4B5E-8AF8-6941AB24E7BC").value.replace(/"/g, '');
     - javascript:
-        - value: document.querySelector('.recaptcha').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
+        - value: document.getElementById('g-recaptcha-response') || document.querySelector('.recaptcha').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
     - javascript:
         - value: document.querySelector("#g-recaptcha-response").style.display = "block";
     - recaptcha:
