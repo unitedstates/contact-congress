@@ -6,6 +6,8 @@ contact_form:
     - visit: "https://www.capito.senate.gov/contact/contact-my-office"
     - javascript:
         - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){try{ element.parentNode.removeChild(element) } catch(err){} });"
+    - javascript:
+        - value: '(function(){ if (typeof window.getScripts !== "function" && window.jQuery) { jQuery.ajaxSetup({ cache: true }); window.getScripts = function(scripts, callback) { function next(i) { if (i >= scripts.length) { if (typeof callback === "function") { callback(); } return; } jQuery.getScript(scripts[i]).done(function() { next(i + 1); }); } next(0); }; if (typeof window.initForm === "function") { window.initForm(); } } })()'
     - find:
         - selector: "#input-AB59F0AE-4040-F985-52CD-AA63153C7925"
           options:

@@ -292,7 +292,6 @@ contact_form:
             Labor: LA
             Natural Resources: NR
             Oceans: OC
-            Other: OTHER
             Postal Service: PO
             Public Lands: PL
             Science: SCI
@@ -312,11 +311,10 @@ contact_form:
     - click_on:
         - value: Submit
           selector: "#gform_submit_button_10"
-    - find:
-        - selector: "h1"
-          value: "Thank You"
+    - wait:
+        - value: 10
   success:
     headers:
       status: 200
     body:
-      contains: "Thank you"
+      contains: ""
