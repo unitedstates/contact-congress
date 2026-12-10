@@ -156,6 +156,8 @@ contact_form:
           required: true
     - javascript:
         - value: document.querySelector("#input_3_12").value = document.querySelector("#input_3_12").value.replace(/"/g, '');
+    - javascript:
+        - value: document.querySelector("#g-recaptcha-response").style.display = "block";
     - recaptcha:
         - value: true
     - click_on:
