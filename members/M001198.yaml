@@ -4,8 +4,6 @@ contact_form:
   action: "https://www.marshall.senate.gov/contact/contact-form/"
   steps:
     - visit: "https://www.marshall.senate.gov/contact/contact-form/"
-    - javascript:
-        - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });"
     - fill_in:
         - name: "input_2"
           selector: "#input_11_2"
@@ -71,6 +69,7 @@ contact_form:
             - Arts & Humanities
             - Banking & Financial Services
             - Budget and Economy
+            - Campaign Finance Reform
             - Congress and Elections
             - Defense and Military
             - Economy
@@ -80,7 +79,6 @@ contact_form:
             - Federal Employees
             - Foreign Relations
             - Governmental Reform
-            - Grants
             - Guns
             - Health
             - Homeland Security
@@ -98,12 +96,13 @@ contact_form:
             - Science and Technology
             - Senior Citizens
             - Social Issues
+            - Social Services
             - Taxes
             - Trade
             - Transportation
             - Veterans
             - Welfare
-            - Women's Issues
+            - Women’s Issues
     - click_on:
         - name: "input_18"
           selector: "#choice_11_18_1" 
