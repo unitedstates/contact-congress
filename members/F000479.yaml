@@ -5,10 +5,6 @@ contact_form:
   steps:
     - visit: "https://www.fetterman.senate.gov/contact/"
     - fill_in:
-        - name: input_1.2
-          selector: "#input_3_1_2"
-          value: $NAME_PREFIX
-          required: true
         - name: input_1.3
           selector: "#input_3_1_3"
           value: $NAME_FIRST
@@ -45,115 +41,134 @@ contact_form:
           selector: "#input_3_6"
           value: $MESSAGE
           required: true
-          max_length: 1200
+          options:
+            max_length: 1200
     - select:
+        - name: input_1.2
+          selector: "#input_3_1_2"
+          value: $NAME_PREFIX
+          required: false
+          options:
+            - Dr.
+            - Miss
+            - Mr.
+            - Mrs.
+            - Ms.
+            - Mx.
+            - Prof.
+            - Rabbi
+            - Rev.
         - name: input_2.4
           selector: "#input_3_2_4"
-          value: $ADDRESS_STATE_POSTAL_ABBREV
+          value: $ADDRESS_STATE_FULL
           required: true
           options:
-            Alabama: AL
-            Alaska: AK
-            Arizona: AZ
-            Arkansas: AR
-            California: CA
-            Colorado: CO
-            Connecticut: CT
-            Delaware: DE
-            District of Columbia: DC
-            Florida: FL
-            Georgia: GA
-            Hawaii: HI
-            Idaho: ID
-            Illinois: IL
-            Indiana: IN
-            Iowa: IA
-            Kansas: KS
-            Kentucky: KY
-            Louisiana: LA
-            Maine: ME
-            Maryland: MD
-            Massachusetts: MA
-            Michigan: MI
-            Minnesota: MN
-            Mississippi: MS
-            Missouri: MO
-            Montana: MT
-            Nebraska: NE
-            Nevada: NV
-            New Hampshire: NH
-            New Jersey: NJ
-            New Mexico: NM
-            New York: NY
-            North Carolina: NC
-            North Dakota: ND
-            Ohio: OH
-            Oklahoma: OK
-            Oregon: OR
-            Pennsylvania: PA
-            Rhode Island: RI
-            South Carolina: SC
-            South Dakota: SD
-            Tennessee: TN
-            Texas: TX
-            Utah: UT
-            Vermont: VT
-            Virginia: VA
-            Washington: WA
-            West Virginia: WV
-            Wisconsin: WI
-            Wyoming: WY
+            - Alabama
+            - Alaska
+            - American Samoa
+            - Arizona
+            - Arkansas
+            - California
+            - Colorado
+            - Connecticut
+            - Delaware
+            - District of Columbia
+            - Florida
+            - Georgia
+            - Guam
+            - Hawaii
+            - Idaho
+            - Illinois
+            - Indiana
+            - Iowa
+            - Kansas
+            - Kentucky
+            - Louisiana
+            - Maine
+            - Maryland
+            - Massachusetts
+            - Michigan
+            - Minnesota
+            - Mississippi
+            - Missouri
+            - Montana
+            - Nebraska
+            - Nevada
+            - New Hampshire
+            - New Jersey
+            - New Mexico
+            - New York
+            - North Carolina
+            - North Dakota
+            - Northern Mariana Islands
+            - Ohio
+            - Oklahoma
+            - Oregon
+            - Pennsylvania
+            - Puerto Rico
+            - Rhode Island
+            - South Carolina
+            - South Dakota
+            - Tennessee
+            - Texas
+            - Utah
+            - U.S. Virgin Islands
+            - Vermont
+            - Virginia
+            - Washington
+            - West Virginia
+            - Wisconsin
+            - Wyoming
+            - Armed Forces Americas
+            - Armed Forces Europe
+            - Armed Forces Pacific
         - name: input_9
           selector: "#input_3_9"
           value: $TOPIC
           required: true
           options:
-            Agriculture: "AGR"
+            Agriculture: AGR
             Animals: AN
-            Art and Humanities: ART
-            Banking and Finance: "BANK"
-            Budget and Economy: "BUD"
+            Appropriations/Budget: APPROPS
+            Arts and Humanities: ART
+            Banking: BANK
             Campaign Finance: CAMPFI
-            Campaign Finance Reform: "CFR"
-            Civil Rights/Humanities: "CIVIL"
-            Congress and Elections: "CONG"
+            Civil Rights/Humanities: CIVIL
             Child Tax Credit: CTC
-            Defense and Military: "DEF"
-            Economy: "ECON"
+            Climate Change: ENV.CC
+            Defense and Military: DEF
+            Economy: ECON
             Education: EDU
-            Energy: "ENE"
-            Climate Change: "ENE.CC"
-            Family/Marriage: "FAM"
-            Federal Employees: "FED"
-            Food Safety: "FOOD"
-            Foreign Relations: "FR"
-            Governmental Reform: "GOV"
-            Guns: "GUN"
+            Energy: ENE
+            Elections and Voting Rights: CONG
+            Family: FAM
+            Federal Employees: FED
+            Foreign Relations: FR
+            Guns: GUN
             Health: HEA
-            Homeland Security: "HOM"
+            Homeland Security: HOM
             Housing: HOUSING
             Immigration: IMM
             Infrastructure: INFRASTRUCTURE
-            International Relations: INT
-            IRS: "IRS"
+            Internal Revenue Service (IRS): IRS
             Jobs and the Economy: JOBS
             Judiciary: JUD
             Labor: LAB
-            LGBT: "LGBT"
-            Military: MIL
-            Post Office: "POST"
-            Science and Technology: "SCI"
-            Security: SEC
-            Senior Citizens: "SENIORS"
-            Small Business: "SM.BUS"
-            Social Issues: SOC
+            LGBT: LGBT
+            Manufacturing: MANU
+            Postal: POST
+            Science: SCI
+            Senior Citizens: SENIORS
+            Small Business: SM.BUS
             Social Services: SOC.SERVICES
             Social Security: SSEC
-            Taxes: TAX
-            Trade: TRADE
+            Tax: TAX
+            Telecommunications: TEL
+            Technology: TECH
             Transportation: TRA
-            Veterans: VET
-            Women's Issues: WOMEN
+            Trade: TRADE
+            Veterans Affairs: VET
+            "Women’s Issues": WOMEN
     - javascript:
         - value: document.querySelector("#input_3_6").value = document.querySelector("#input_3_6").value.replace(/"/g, '');
     - click_on:
@@ -162,4 +177,4 @@ contact_form:
     headers:
       status: 200
     body:
-      contains: ""
+      contains: "Thanks for contacting us!"
