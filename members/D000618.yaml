@@ -33,6 +33,10 @@ contact_form:
           selector: "#form-field-email"
           value: $EMAIL
           required: true
+        - name: form_fields[phone]
+          selector: "#form-field-phone"
+          value: $PHONE
+          required: true
         - name: form_fields[subject]
           selector: "#form-field-subject"
           value: $SUBJECT
@@ -110,8 +114,8 @@ contact_form:
             - Army - Private
             - Coast Guard - Admiral
             - Coast Guard - Vice Admiral
-            - "Coast Guard - Rear Admiral, Upper Half"
-            - "Coast Guard - Rear Admiral, Lower Half"
+            - Coast Guard - Rear Admiral Upper Half
+            - Coast Guard - Rear Admiral Lower Half
             - Coast Guard - Captain
             - Coast Guard - Commander
             - Coast Guard - Lieutenant Commander
@@ -121,7 +125,7 @@ contact_form:
             - Coast Guard - Chief Warrant Officer - 4
             - Coast Guard - Chief Warrant Officer - 3
             - Coast Guard - Chief Warrant Officer - 2
-            - Coast Guard - Master Chief Petty Officer of the Coast Guard
+            - Coast Guard - Master Chief Petty Officer of
             - Coast Guard - Master Chief Petty Officer
             - Coast Guard - Senior Chief Petty Officer
             - Coast Guard - Chief Petty Officer
@@ -160,8 +164,8 @@ contact_form:
             - Marine Corps - Private
             - Navy - Admiral
             - Navy - Vice Admiral
-            - "Navy - Rear Admiral, Upper Half"
-            - "Navy - Rear Admiral, Lower Half"
+            - Navy - Rear Admiral Upper Half
+            - Navy - Rear Admiral Lower Half
             - Navy - Captain
             - Navy - Commander
             - Navy - Lieutenant Commander
@@ -182,6 +186,63 @@ contact_form:
             - Navy - Seaman
             - Navy - Seaman Recruit
     - select:
+        - name: form_fields[state]
+          selector: "#form-field-state"
+          value: $ADDRESS_STATE_FULL
+          required: true
+          options:
+            - Alabama
+            - Alaska
+            - Arizona
+            - Arkansas
+            - California
+            - Colorado
+            - Connecticut
+            - Delaware
+            - District of Columbia
+            - Florida
+            - Georgia
+            - Hawaii
+            - Idaho
+            - Illinois
+            - Indiana
+            - Iowa
+            - Kansas
+            - Kentucky
+            - Louisiana
+            - Maine
+            - Maryland
+            - Massachusetts
+            - Michigan
+            - Minnesota
+            - Mississippi
+            - Missouri
+            - Montana
+            - Nebraska
+            - Nevada
+            - New Hampshire
+            - New Jersey
+            - New Mexico
+            - New York
+            - North Carolina
+            - North Dakota
+            - Ohio
+            - Oklahoma
+            - Oregon
+            - Pennsylvania
+            - Rhode Island
+            - South Carolina
+            - South Dakota
+            - Tennessee
+            - Texas
+            - Utah
+            - Vermont
+            - Virginia
+            - Washington
+            - West Virginia
+            - Wisconsin
+            - Wyoming
+    - select:
         - name: form_fields[topic]
           selector: "#form-field-topic"
           value: $TOPIC
@@ -196,7 +257,6 @@ contact_form:
             - Children
             - Civil Rights
             - Congratulations
-            - Congressional Issues
             - Crime
             - Defense
             - Drugs
@@ -207,7 +267,6 @@ contact_form:
             - Energy / Natural Resources
             - Environment
             - Foreign Affairs
-            - Government Reform
             - Healthcare
             - Housing
             - Immigration
@@ -216,7 +275,6 @@ contact_form:
             - Labor
             - Life Issues
             - Medicaid / Medicare
-            - Montana Values
             - NASA
             - Nutrition
             - Other
