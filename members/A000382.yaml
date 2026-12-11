@@ -3,159 +3,200 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://www.alsobrooks.senate.gov/share-your-opinion/"
+    - visit: "https://www.alsobrooks.senate.gov/contact/get-in-touch/"
     - wait:
         - value: 3
     - fill_in:
-        - name: form_fields[field_1d46919]
+        - name: input_2
           selector: "#input_2_2"
           value: $NAME_FIRST
           required: true
-        - name: form_fields[field_bdcaff9]
+        - name: input_3
           selector: "#input_2_3"
           value: $NAME_LAST
           required: true
-        - name: form_fields[field_00c2cf4]
+        - name: input_6.1
           selector: "#input_2_6_1"
           value: $ADDRESS_STREET
           required: true
-        - name: form_fields[field_5ce9e4e]
+        - name: input_6.3
           selector: "#input_2_6_3"
           value: $ADDRESS_CITY
           required: true
-        - name: form_fields[field_1037219]
+        - name: input_6.5
           selector: "#input_2_6_5"
           value: $ADDRESS_ZIP5
           required: true
-        - name: form_fields[email]
-          selector: "#input_2_42"
+        - name: input_64
+          selector: "#input_2_64"
           value: $EMAIL
           required: true
-        - name: form_fields[field_65932fe]
+        - name: input_64_2
+          selector: "#input_2_64_2"
+          value: $EMAIL
+          required: true
+        - name: input_11
           selector: "#input_2_11"
           value: $SUBJECT
           required: true
-        - name: form_fields[field_01539f0]
+        - name: input_12
           selector: "#input_2_12"
           value: $MESSAGE
           required: true
     - select:
-        - name: form_fields[message]
+        - name: input_17
           selector: "#input_2_17"
           value: $TOPIC
           required: true
           options:
-            Agriculture: AGR
-            Animals: AN
-            "Arts and Humanities": ART
-            Banking: BANK
-            "Budget and Economy": BUD
-            "Campaign Finance Reform": CFR
-            "Help with a Federal Agency": CASEWORK
-            "Child Tax Credit": CTC
-            "Civil Rights/Humanities": CIVIL
-            "Civil Service/Postal": CIVILSERV
-            Congress: CONG
-            "Defense and Military": DEF
-            Economy: ECON
-            Education: EDU
-            "Education Higher": ED.HIGH
-            Elections: ELECT
-            Energy: ENE
-            Environmental: ENV
-            "Family/Marriage": FAM
-            "Federal Employees": FED
-            "Flag Request": FLAG
-            "Food Safety": FOOD
-            "Foreign Relations": FR
-            "Governmental Reform": GOV
-            Grants: GRANTS
-            Guns: GUN
-            Health: HEA
-            "Homeland Security": HOM
-            Housing: HUD
-            Immigration: IMM
-            Infrastructure: INFRA
-            "International Relations": INT
-            "Internship Request": INTERNSHIP
-            Judiciary: JUD
-            Labor: LABOR
-            LGBT: LGBT
-            Life: LIFE
-            Other: OTHER
-            "Passport Casework": PASSPORTS
-            Postal: POST
-            "Science and Technology": SCI
-            "Senior Citizens": SENIORS
-            "Small Business": SM.BUS
-            "Social Issues": SOC
-            "Social Security": SSEC
-            "Taxes/IRS": TAX
-            Telecommunications: TELE
-            "Tour Request": TOURS
-            Trade: TRADE
-            Transportation: TRA
-            Veterans: VET
-            Welfare: WEL
-            "Women's Issues": WOMEN
-        - name: form_fields[field_dd4016c]
+            "Abortion": "ABO"
+            "Aging": "AGI"
+            "Agriculture": "AGR"
+            "Animal welfare": "ANI.WEL"
+            "Appropriations, Defense Budget": "APP.DEF"
+            "Appropriations, All Other": "APP.MIN"
+            "Army Corps": "ARM"
+            "Artificial intelligence": "AI"
+            "Banking": "BAN"
+            "Budget": "BUD"
+            "Children and families": "CHI"
+            "Civil Service": "FED.CIV"
+            "Civil Rights": "CIV"
+            "Coast Guard": "COA.GUA"
+            "Coastal zone management": "COA.ZONE"
+            "Commerce": "COM"
+            "Constituent Services": "Constituent Services"
+            "Cyber": "CYB"
+            "DC": "DC"
+            "Disability": "DIS"
+            "Economic Development Administration": "ECO"
+            "Economy": "ECO.GEN"
+            "Education": "EDU"
+            "Election security": "ELE"
+            "Energy": "ENE"
+            "Environment": "ENV"
+            "FAA": "FAA"
+            "Federal Agency Help": "Federal Agency Help"
+            "Federal Civil Service": "FED.CIV"
+            "Federal workers": "FED.WOR"
+            "FEMA": "FEM"
+            "Financial Services": "FIN"
+            "Fisheries": "FIS"
+            "Flag Requests": "Flag Requests"
+            "Flood Insurance/NFIP": "FLO"
+            "Food and Drug Administration": "FOO"
+            "Foreign affairs": "FOR"
+            "Global health": "GLO"
+            "Greetings Requests": "Greetings Requests"
+            "GSA": "GSA"
+            "Guns": "GUN"
+            "Health care": "HEA"
+            "Homeland Security": "HOM"
+            "Housing": "HOU"
+            "Humanities/Arts/Museums": "HUM"
+            "Immigration": "IMM"
+            "Indian affairs": "IND"
+            "Insurance": "INS"
+            "International economic issues": "INT.ECO"
+            "Internships": "Internships"
+            "Judiciary": "JUD"
+            "Law enforcement": "LAW"
+            "Military": "MIL"
+            "NASA": "NAS"
+            "Nutrition": "NUT"
+            "Nutrition in Schools": "NUT.SCH"
+            "Pensions/retirement": "PEN"
+            "Postal service": "POS"
+            "Public Broadcasting": "PUB"
+            "Rail": "RAI"
+            "Refugees": "REF.HHS"
+            "Scheduling Requests": "Scheduling Requests"
+            "Science": "SCI"
+            "Senate Page Program": "Senate Page"
+            "Small Businesses": "SM.BUS"
+            "SNAP": "SNA"
+            "Social Security": "SSEC"
+            "Sports": "SPO"
+            "Tariffs": "TAR"
+            "Tax": "TAX"
+            "Technology": "TEC"
+            "Tour Request": "Tour Request"
+            "Trade": "TRAD"
+            "Transit": "TRANSIT"
+            "Transportation": "TRAN"
+            "Unions": "UNI.LAB"
+            "Veterans": "VET"
+            "Voting rights": "VOT"
+            "Water": "WAT"
+            "Wildlife": "WIL"
+            "Workforce development": "WOR.DEV"
+            "Workforce protections": "WOR.PRO"
+        - name: input_6.4
           selector: "#input_2_6_4"
-          value: $ADDRESS_STATE_POSTAL_ABBREV
+          value: $ADDRESS_STATE_FULL
           required: true
           options:
-            Alabama: AL
-            Alaska: AK
-            Arizona: AZ
-            Arkansas: AR
-            California: CA
-            Colorado: CO
-            Connecticut: CT
-            Delaware: DE
-            "Washington DC": DC
-            Florida: FL
-            Georgia: GA
-            Hawaii: HI
-            Idaho: ID
-            Illinois: IL
-            Indiana: IN
-            Iowa: IA
-            Kansas: KS
-            Kentucky: KY
-            Louisiana: LA
-            Maine: ME
-            Maryland: MD
-            Massachusetts: MA
-            Michigan: MI
-            Minnesota: MN
-            Mississippi: MS
-            Missouri: MO
-            Montana: MT
-            Nebraska: NE
-            Nevada: NV
-            "New Hampshire": NH
-            "New Jersey": NJ
-            "New Mexico": NM
-            "New York": NY
-            "North Carolina": NC
-            "North Dakota": ND
-            Ohio: OH
-            Oklahoma: OK
-            Oregon: OR
-            Pennsylvania: PA
-            "Rhode Island": RI
-            "South Carolina": SC
-            "South Dakota": SD
-            Tennessee: TN
-            Texas: TX
-            Utah: UT
-            Vermont: VT
-            Virginia: VA
-            Washington: WA
-            "West Virginia": WV
-            Wisconsin: WI
-            Wyoming: WY
+            - "Alabama"
+            - "Alaska"
+            - "American Samoa"
+            - "Arizona"
+            - "Arkansas"
+            - "California"
+            - "Colorado"
+            - "Connecticut"
+            - "Delaware"
+            - "District of Columbia"
+            - "Florida"
+            - "Georgia"
+            - "Guam"
+            - "Hawaii"
+            - "Idaho"
+            - "Illinois"
+            - "Indiana"
+            - "Iowa"
+            - "Kansas"
+            - "Kentucky"
+            - "Louisiana"
+            - "Maine"
+            - "Maryland"
+            - "Massachusetts"
+            - "Michigan"
+            - "Minnesota"
+            - "Mississippi"
+            - "Missouri"
+            - "Montana"
+            - "Nebraska"
+            - "Nevada"
+            - "New Hampshire"
+            - "New Jersey"
+            - "New Mexico"
+            - "New York"
+            - "North Carolina"
+            - "North Dakota"
+            - "Northern Mariana Islands"
+            - "Ohio"
+            - "Oklahoma"
+            - "Oregon"
+            - "Pennsylvania"
+            - "Puerto Rico"
+            - "Rhode Island"
+            - "South Carolina"
+            - "South Dakota"
+            - "Tennessee"
+            - "Texas"
+            - "Utah"
+            - "U.S. Virgin Islands"
+            - "Vermont"
+            - "Virginia"
+            - "Washington"
+            - "West Virginia"
+            - "Wisconsin"
+            - "Wyoming"
+            - "Armed Forces Americas"
+            - "Armed Forces Europe"
+            - "Armed Forces Pacific"
     - javascript:
-        - value: document.querySelector("#form-field-field_01539f0").value = document.querySelector("#form-field-field_01539f0").value.replace(/"/g, '');
+        - value: document.querySelector("#input_2_12").value = document.querySelector("#input_2_12").value.replace(/"/g, '');
     - click_on:
         - selector: "#gform_submit_button_2"
     - wait:
@@ -164,4 +205,4 @@ contact_form:
     headers:
       status: 200
     body:
-      contains: ""
+      contains: "Your submission was successful"
