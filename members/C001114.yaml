@@ -3,151 +3,176 @@ contact_form:
   method: post
   action: ""
   steps: 
-  - visit: "https://www.curtis.senate.gov/share-your-opinion/"
+  - visit: "https://www.curtis.senate.gov/contact/share-your-opinion/"
   - fill_in:
-        - name: form_fields[name]
-          selector: "#form-field-name"
-          value: $NAME_PREFIX
-          required: true
-        - name: form_fields[field_1d46919]
-          selector: "#form-field-field_1d46919"
+        - name: input_2
+          selector: "#input_4_2"
           value: $NAME_FIRST
           required: true
-        - name: form_fields[field_bdcaff9]
-          selector: "#form-field-field_bdcaff9"
+        - name: input_3
+          selector: "#input_4_3"
           value: $NAME_LAST
           required: true
-        - name: form_fields[field_00c2cf4]
-          selector: "#form-field-field_00c2cf4"
+        - name: input_4
+          selector: "#input_4_4"
           value: $ADDRESS_STREET
           required: true
-        - name: form_fields[field_5ce9e4e]
-          selector: "#form-field-field_5ce9e4e"
+        - name: input_6
+          selector: "#input_4_6"
           value: $ADDRESS_CITY
           required: true
-        - name: form_fields[field_1037219]
-          selector: "#form-field-field_1037219"
+        - name: input_8
+          selector: "#input_4_8"
           value: $ADDRESS_ZIP5
           required: true
-        - name: form_fields[email]
-          selector: "#form-field-email"
+        - name: input_10
+          selector: "#input_4_10"
           value: $EMAIL
           required: true
-        - name: form_fields[field_65932fe]
-          selector: "#form-field-field_65932fe"
+        - name: input_12
+          selector: "#input_4_12"
           value: $SUBJECT
           required: true
-        - name: form_fields[field_01539f0]
-          selector: "#form-field-field_01539f0"
+        - name: input_13
+          selector: "#input_4_13"
           value: $MESSAGE
           required: true
   - select:
-      - name: form_fields[message]
-        selector: "#form-field-message"
+      - name: input_1
+        selector: "#input_4_1"
+        value: $NAME_PREFIX
+        required: false
+        options:
+          "Mr.": "Mr."
+          "Mrs.": "Mrs."
+          "Ms.": "Ms."
+          "Miss": "Miss"
+          "Dr.": "Dr."
+          "Rev.": "Rev."
+  - select:
+      - name: input_11
+        selector: "#input_4_11"
         value: $TOPIC
         required: true
         options:
-          Agriculture: AGR
-          Animal Welfare: AN
-          Arts, Museums, & Libraries: ART
-          Banking & Financial Services: BANK
-          Chemical Safety: CHEM
-          Civil Rights & Discrimination (including LGBTQ+): CIVIL
-          Consumer Product Safety: CONSUMER
-          Criminal Justice: CRIMJUS
-          Defense & Military: DEF
-          Disaster Response: DISARESP
-          Education: EDU
-          Election Reform & Voting Rights: ELECT
-          Endangered Species: ENDSPEC
-          Energy & Climate: ENE
-          Environment: ENV
-          Federal Court Nominations: FEDCOURT
-          Foreign Relations: FR
-          Foreign Trade: FT
-          Foster Care & Adoption: ADOPT
-          Gun Violence Prevention: GUN
-          Health Care: HEA
-          Housing: HOUSE
-          Immigration: IMM
-          Labor, Unions, & Workers: LAB
-          Nutrition: NUT
-          Postal Service: POST
-          Public Lands & Forestry: LANDS
-          Reproductive Freedom: REPRO
-          Science & Space Policy: SCI
-          Social Security: SSEC
-          Taxes: TAX
-          Telecommunications: TEL
-          Transportation: TRA
-          Tribal Communities/Native American Affairs: NATIVE
-          Veterans: VET
-          Water: WATER
+          "Agriculture": "Agriculture"
+          "Animals": "Animals"
+          "Arts and Humanities": "Arts and Humanities"
+          "Banking": "Banking"
+          "Budget and Economy": "Budget and Economy"
+          "Campaign Finance Reform": "Campaign Finance Reform"
+          "Child Tax Credit": "Child Tax Credit"
+          "Civil Rights/Humanities": "Civil Rights/Humanities"
+          "Civil Services/Postal": "Civil Services/Postal"
+          "Congress": "Congress"
+          "Defense and Military": "Defense and Military"
+          "Economy": "Economy"
+          "Education": "Education"
+          "Education Higher": "Education Higher"
+          "Elections": "Elections"
+          "Energy": "Energy"
+          "Environmental": "Environmental"
+          "Family/Marriage": "Family/Marriage"
+          "Federal Employees": "Federal Employees"
+          "Flag Request": "Flag Request"
+          "Food Safety": "Food Safety"
+          "Foreign Relations": "Foreign Relations"
+          "Governmental Reform": "Governmental Reform"
+          "Grants": "Grants"
+          "Guns": "Guns"
+          "Health": "Health"
+          "Homeland Security": "Homeland Security"
+          "Housing": "Housing"
+          "Immigration": "Immigration"
+          "Infrastructure": "Infrastructure"
+          "International Relations": "International Relations"
+          "Internship Request": "Internship Request"
+          "Judiciary": "Judiciary"
+          "Labor": "Labor"
+          "LGBT": "LGBT"
+          "Life": "Life"
+          "Other": "Other"
+          "Postal": "Postal"
+          "Science and Technology": "Science and Technology"
+          "Senior Citizens": "Senior Citizens"
+          "Small Business": "Small Business"
+          "Social Issues": "Social Issues"
+          "Social Security": "Social Security"
+          "Taxes/IRS": "Taxes/IRS"
+          "Telecommunications": "Telecommunications"
+          "Tour Request": "Tour Request"
+          "Trade": "Trade"
+          "Transportation": "Transportation"
+          "Veterans": "Veterans"
+          "Welfare": "Welfare"
+          "Women's Issues": "Women's Issues"
   - select:
-      - name: form_fields[field_dd4016c]
-        selector: "#form-field-field_dd4016c"
-        value: $ADDRESS_STATE_POSTAL_ABBREV
+      - name: input_7
+        selector: "#input_4_7"
+        value: $ADDRESS_STATE_FULL
         required: true
         options:
-          Alabama: AL
-          Alaska: AK
-          Arizona: AZ
-          Arkansas: AR
-          California: CA
-          Colorado: CO
-          Connecticut: CT
-          Delaware: DE
-          District of Columbia: DC
-          Florida: FL
-          Georgia: GA
-          Hawaii: HI
-          Idaho: ID
-          Illinois: IL
-          Indiana: IN
-          Iowa: IA
-          Kansas: KS
-          Kentucky: KY
-          Louisiana: LA
-          Maine: ME
-          Maryland: MD
-          Massachusetts: MA
-          Michigan: MI
-          Minnesota: MN
-          Mississippi: MS
-          Missouri: MO
-          Montana: MT
-          Nebraska: NE
-          Nevada: NV
-          New Hampshire: NH
-          New Jersey: NJ
-          New Mexico: NM
-          New York: NY
-          North Carolina: NC
-          North Dakota: ND
-          Ohio: OH
-          Oklahoma: OK
-          Oregon: OR
-          Pennsylvania: PA
-          Rhode Island: RI
-          South Carolina: SC
-          South Dakota: SD
-          Tennessee: TN
-          Texas: TX
-          Utah: UT
-          Vermont: VT
-          Virginia: VA
-          Washington: WA
-          West Virginia: WV
-          Wisconsin: WI
-          Wyoming: WY
+          "Alabama": "AL"
+          "Alaska": "AK"
+          "Arizona": "AZ"
+          "Arkansas": "AR"
+          "California": "CA"
+          "Colorado": "CO"
+          "Connecticut": "CT"
+          "Delaware": "DE"
+          "Florida": "FL"
+          "Georgia": "GA"
+          "Hawaii": "HI"
+          "Idaho": "ID"
+          "Illinois": "IL"
+          "Indiana": "IN"
+          "Iowa": "IA"
+          "Kansas": "KS"
+          "Kentucky": "KY"
+          "Louisiana": "LA"
+          "Maine": "ME"
+          "Maryland": "MD"
+          "Massachusetts": "MA"
+          "Michigan": "MI"
+          "Minnesota": "MN"
+          "Mississippi": "MS"
+          "Missouri": "MO"
+          "Montana": "MT"
+          "Nebraska": "NE"
+          "Nevada": "NV"
+          "New Hampshire": "NH"
+          "New Jersey": "NJ"
+          "New Mexico": "NM"
+          "New York": "NY"
+          "North Carolina": "NC"
+          "North Dakota": "ND"
+          "Ohio": "Ohio"
+          "Oklahoma": "OK"
+          "Oregon": "OR"
+          "Pennsylvania": "PA"
+          "Rhode Island": "RI"
+          "South Carolina": "SC"
+          "South Dakota": "SD"
+          "Tennessee": "TN"
+          "Texas": "TX"
+          "Utah": "Utah"
+          "Vermont": "VT"
+          "Virginia": "VA"
+          "Washington": "WA"
+          "West Virginia": "WV"
+          "Wisconsin": "WI"
+          "Wyoming": "WY"
+          "District of Columbia": "DC"
   - javascript:
-      - value: document.querySelector("#form-field-field_01539f0").value = document.querySelector("#form-field-field_01539f0").value.replace(/"/g, '');
+      - value: document.querySelector("#input_4_13").value = document.querySelector("#input_4_13").value.replace(/"/g, '');
+  - javascript:
+      - value: "document.querySelector('#g-recaptcha-response').style.cssText = 'display: block; margin-top: 5em;';"
+  - recaptcha:
+      - value: true
   - click_on:
-      - selector: button.elementor-button[type='submit']
+      - selector: "#gform_submit_button_4"
   - wait:
       - value: 3
-  - javascript:
-      - value: if (document.querySelector(".elementor-message-success")) { document.querySelector(".elementor-message-success").style.display = "block"; }
   success:
     headers:
       status: 200
