@@ -173,12 +173,8 @@ contact_form:
         - value: document.querySelector("#input_5_18").value = document.querySelector("#input_5_18").value.replace(/"/g, '');
     - click_on:
         - selector: "#gform_submit_button_5"
-    - find:
-        - selector: "#gform_confirmation_message_5"
-          options:
-            wait: 30
   success:
     headers:
       status: 200
     body:
-      contains: "Thank you"
+      contains: "Your message was sent"
