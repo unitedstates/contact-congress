@@ -1,160 +1,180 @@
 bioguide: K000394
 contact_form:
   method: post
-  action: ""
+  action: "/contact/"
   steps:
-    - visit: "https://outreach.senate.gov/iqextranet/EForm.aspx?__cid=SenKim&__fid=100008&iframe=Y"
+    - visit: "https://www.kim.senate.gov/contact/"
+    - find:
+        - selector: "#input_5_3_3"
+          options:
+            wait: 30
     - fill_in:
-        - name: qi_1_prefix
-          selector: "#qi_1_prefix"
+        - name: input_26
+          selector: "#input_5_26"
           value: $NAME_PREFIX
-          required: true
-        - name: qi_1_first_name
-          selector: "#qi_1_first_name" 
+          required: false
+        - name: input_3.3
+          selector: "#input_5_3_3"
           value: $NAME_FIRST
           required: true
-        - name: qi_1_last_name
-          selector: "#qi_1_last_name"
+        - name: input_3.6
+          selector: "#input_5_3_6"
           value: $NAME_LAST
           required: true
-        - name: qi_1_addr_1
-          selector: "#qi_1_addr_1"
+        - name: input_5
+          selector: "#input_5_5"
           value: $ADDRESS_STREET
           required: true
-        - name: qi_1_city
-          selector: "#qi_1_city"
+        - name: input_6
+          selector: "#input_5_6"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_7
+          selector: "#input_5_7"
           value: $ADDRESS_CITY
           required: true
-        - name: qi_1_zip
-          selector: "#qi_1_zip"
+        - name: input_11
+          selector: "#input_5_11"
           value: $ADDRESS_ZIP5
           required: true
-        - name: qi_1_hphone
-          selector: "#qi_1_hphone"
-          value: $PHONE
-          required: true
-        - name: qi_1_email
-          selector: "#qi_1_email"
+        - name: input_12
+          selector: "#input_5_12"
           value: $EMAIL
           required: true
-        - name: qi_3
-          selector: "#qi_3"
+        - name: input_12_2
+          selector: "#input_5_12_2"
+          value: $EMAIL
+          required: true
+        - name: input_13
+          selector: "#input_5_13"
+          value: $PHONE
+          required: false
+        - name: input_21
+          selector: "#input_5_21"
           value: $SUBJECT
           required: true
-        - name: qi_4
-          selector: "#qi_4"
+        - name: input_18
+          selector: "#input_5_18"
           value: $MESSAGE
           required: true
     - select:
-        - name: qi_1_state
-          selector: "#qi_1_state"
-          value: $ADDRESS_STATE_POSTAL_ABBREV
+        - name: input_25
+          selector: "#input_5_25"
+          value: $ADDRESS_STATE_FULL
           required: true
           options:
-            Alabama: "0_AL"
-            Alaska: "1_AK"
-            Arizona: "2_AZ"
-            Arkansas: "3_AR"
-            California: "4_CA"
-            Colorado: "5_CO"
-            Connecticut: "6_CT"
-            District of Columbia: "7_DC"
-            Delaware: "8_DE"
-            Florida: "9_FL"
-            Georgia: "10_GA"
-            Hawaii: "11_HI"
-            Idaho: "12_ID"
-            Illinois: "13_IL"
-            Indiana: "14_IN"
-            Iowa: "15_IA"
-            Kansas: "16_KS"
-            Kentucky: "17_KY"
-            Louisiana: "18_LA"
-            Maine: "19_ME"
-            Maryland: "20_MD"
-            Massachusetts: "21_MA"
-            Michigan: "22_MI"
-            Minnesota: "23_MN"
-            Mississippi: "24_MS"
-            Missouri: "25_MO"
-            Montana: "26_MT"
-            Nebraska: "27_NE"
-            Nevada: "28_NV"
-            New Hampshire: "29_NH"
-            New Jersey: "30_NJ"
-            New Mexico: "31_NM"
-            New York: "32_NY"
-            North Carolina: "33_NC"
-            North Dakota: "34_ND"
-            Ohio: "35_OH"
-            Oklahoma: "36_OK"
-            Oregon: "37_OR"
-            Pennsylvania: "38_PA"
-            Rhode Island: "39_RI"
-            South Carolina: "40_SC"
-            South Dakota: "41_SD"
-            Tennessee: "42_TN"
-            Texas: "43_TX"
-            Utah: "44_UT"
-            Vermont: "45_VT"
-            Virginia: "46_VA"
-            Washington: "47_WA"
-            West Virginia: "48_WV"
-            Wisconsin: "49_WI"
-            Wyoming: "50_WY"
-        - name: qi_2
-          selector: "#qi_2"
+            - "Alabama"
+            - "Alaska"
+            - "American Samoa"
+            - "Arizona"
+            - "Arkansas"
+            - "California"
+            - "Colorado"
+            - "Connecticut"
+            - "Delaware"
+            - "District of Columbia"
+            - "Florida"
+            - "Georgia"
+            - "Guam"
+            - "Hawaii"
+            - "Idaho"
+            - "Illinois"
+            - "Indiana"
+            - "Iowa"
+            - "Kansas"
+            - "Kentucky"
+            - "Louisiana"
+            - "Maine"
+            - "Maryland"
+            - "Massachusetts"
+            - "Michigan"
+            - "Minnesota"
+            - "Mississippi"
+            - "Missouri"
+            - "Montana"
+            - "Nebraska"
+            - "Nevada"
+            - "New Hampshire"
+            - "New Jersey"
+            - "New Mexico"
+            - "New York"
+            - "North Carolina"
+            - "North Dakota"
+            - "Northern Mariana Islands"
+            - "Ohio"
+            - "Oklahoma"
+            - "Oregon"
+            - "Pennsylvania"
+            - "Puerto Rico"
+            - "Rhode Island"
+            - "South Carolina"
+            - "South Dakota"
+            - "Tennessee"
+            - "Texas"
+            - "Utah"
+            - "U.S. Virgin Islands"
+            - "Vermont"
+            - "Virginia"
+            - "Washington"
+            - "West Virginia"
+            - "Wisconsin"
+            - "Wyoming"
+            - "Armed Forces Americas"
+            - "Armed Forces Europe"
+            - "Armed Forces Pacific"
+        - name: input_17
+          selector: "#input_5_17"
           value: $TOPIC
           required: true
           options:
-            Agriculture: "0_AG"
-            Animals: "1_AN"
-            Appropriations/Budget: "2_APPROPS"
-            Arts and Humanities: "3_ART"
-            Banking: "4_BANK"
-            Campaign Finance: "5_CAMPFI"
-            Child Tax Credit: "6_CTC"
-            Civil Rights: "7_CIVIL"
-            Climate Change: "8_ENV.CC"
-            Congress: "9_CONG"
-            Defense and Military: "10_DEF"
-            Economy: "11_ECON"
-            Education: "12_EDU"
-            Energy: "13_EN"
-            Family: "14_FAM"
-            Federal Employees: "15_FED"
-            Foreign Relations: "16_FR"
-            Guns: "17_GUN"
-            Health: "18_HEA"
-            Homeland Security: "19_HOM"
-            Housing: "20_HOUSING"
-            Immigration: "21_IMM"
-            Infrastructure: "22_INFRASTRUCTURE"
-            Interior: "23_INT"
-            Internal Revenue Service (IRS): "24_IRS"
-            Jobs and the Economy: "25_JOBS"
-            Judiciary: "26_JUD"
-            Labor: "27_LAB"
-            LGBT: "28_LGBT"
-            Manufacturing: "29_MANU"
-            Postal: "30_POST"
-            Science: "31_SCI"
-            Senior Citizens: "32_SENIORS"
-            Small Business: "33_SM.BUS"
-            Social Services: "34_SOC.SERVICES"
-            Social Security: "35_SSEC"
-            Tax: "36_TAX"
-            Telecommunications: "37_TEL.COMMS"
-            Technology: "38_TECH"
-            Transportation: "39_TRA"
-            Trade: "40_TRADE"
-            Veterans Affairs: "41_VA"
-    - recaptcha:
-        - value: true
+            "Agriculture": "Agriculture"
+            "Animals": "Animals"
+            "Appropriations/Budget": "Appropriations/Budget"
+            "Arts and Humanities": "Arts and Humanities"
+            "Banking": "Banking"
+            "Campaign Finance": "Campaign Finance"
+            "Child Tax Credit": "Child Tax Credit"
+            "Civil Rights": "Civil Rights"
+            "Climate Change": "Climate Change"
+            "Congressional Reform / Ethics": "Congressional Reform / Ethics"
+            "Defense and Military": "Defense and Military"
+            "Economy": "Economy"
+            "Education": "Education"
+            "Energy": "Energy"
+            "Family": "Family"
+            "Federal Employees": "Federal Employees"
+            "Foreign Relations": "Foreign Relations"
+            "Guns": "Guns"
+            "Health": "Health"
+            "Homeland Security": "Homeland Security"
+            "Housing": "Housing"
+            "Immigration": "Immigration"
+            "Infrastructure": "Infrastructure"
+            "Interior": "Interior"
+            "Internal Revenue Service (IRS)": "Internal Revenue Service (IRS)"
+            "Jobs and the Economy": "Jobs and the Economy"
+            "Judiciary": "Judiciary"
+            "Labor": "Labor"
+            "LGBT+": "LGBT+"
+            "Manufacturing": "Manufacturing"
+            "Postal": "Postal"
+            "Science": "Science"
+            "Senior Citizens": "Senior Citizens"
+            "Small Business": "Small Business"
+            "Social Services": "Social Services"
+            "Social Security": "Social Security"
+            "Tax": "Tax"
+            "Telecommunications": "Telecommunications"
+            "Technology": "Technology"
+            "Transportation": "Transportation"
+            "Trade": "Trade"
+            "Veterans Affairs": "Veterans Affairs"
+    - javascript:
+        - value: document.querySelector("#input_5_18").value = document.querySelector("#input_5_18").value.replace(/"/g, '');
     - click_on:
-        - selector: "#btn_submit"
+        - selector: "#gform_submit_button_5"
   success:
     headers:
       status: 200
     body:
-      contains: ""
+      contains: "Your message was sent"
