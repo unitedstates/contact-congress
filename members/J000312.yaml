@@ -3,171 +3,202 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://www.justice.senate.gov/share-your-opinion/"
+    - visit: "https://www.justice.senate.gov/contact/write-to-jim/"
+    - find:
+        - selector: "#input_2_2"
+          options:
+            wait: 30
     - fill_in:
-        - name: form_fields[name]
-          selector: "#form-field-name"
-          value: $NAME_PREFIX
-          required: true
-        - name: form_fields[field_1d46919]
-          selector: "#form-field-field_1d46919"
+        - name: input_2
+          selector: "#input_2_2"
           value: $NAME_FIRST
           required: true
-        - name: form_fields[field_bdcaff9]
-          selector: "#form-field-field_bdcaff9"
+        - name: input_3
+          selector: "#input_2_3"
           value: $NAME_LAST
           required: true
-        - name: form_fields[field_00c2cf4]
-          selector: "#form-field-field_00c2cf4"
+        - name: input_6.1
+          selector: "#input_2_6_1"
           value: $ADDRESS_STREET
           required: true
-        - name: form_fields[field_5ce9e4e]
-          selector: "#form-field-field_5ce9e4e"
+        - name: input_6.2
+          selector: "#input_2_6_2"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_6.3
+          selector: "#input_2_6_3"
           value: $ADDRESS_CITY
           required: true
-        - name: form_fields[field_1037219]
-          selector: "#form-field-field_1037219"
+        - name: input_6.5
+          selector: "#input_2_6_5"
           value: $ADDRESS_ZIP5
           required: true
-        - name: form_fields[field_9411e2b]
-          selector: "#form-field-field_9411e2b"
+        - name: input_41
+          selector: "#input_2_41"
           value: $PHONE
           required: true
-        - name: form_fields[email]
-          selector: "#form-field-email"
+        - name: input_9
+          selector: "#input_2_9"
           value: $EMAIL
           required: true
-        - name: form_fields[field_65932fe]
-          selector: "#form-field-field_65932fe"
+        - name: input_11
+          selector: "#input_2_11"
           value: $SUBJECT
           required: true
-        - name: form_fields[field_01539f0]
-          selector: "#form-field-field_01539f0"
+        - name: input_12
+          selector: "#input_2_12"
           value: $MESSAGE
           required: true
     - select:
-        - name: form_fields[field_dd4016c]
-          selector: "#form-field-field_dd4016c"
-          value: $ADDRESS_STATE_POSTAL_ABBREV
+        - name: input_39
+          selector: "#input_2_39"
+          value: $NAME_PREFIX
           required: true
           options:
-            "Alabama": AL
-            "Alaska": AK
-            "Arizona": AZ
-            "Arkansas": AR
-            "California": CA
-            "Colorado": CO
-            "Connecticut": CT
-            "Delaware": DE
-            "Washington DC": DC
-            "Florida": FL
-            "Georgia": GA
-            "Hawaii": HI
-            "Idaho": ID
-            "Illinois": IL
-            "Indiana": IN
-            "Iowa": IA
-            "Kansas": KS
-            "Kentucky": KY
-            "Louisiana": LA
-            "Maine": ME
-            "Maryland": MD
-            "Massachusetts": MA
-            "Michigan": MI
-            "Minnesota": MN
-            "Mississippi": MS
-            "Missouri": MO
-            "Montana": MT
-            "Nebraska": NE
-            "Nevada": NV
-            "New Hampshire": NH
-            "New Jersey": NJ
-            "New Mexico": NM
-            "New York": NY
-            "North Carolina": NC
-            "North Dakota": ND
-            "Ohio": OH
-            "Oklahoma": OK
-            "Oregon": OR
-            "Pennsylvania": PA
-            "Rhode Island": RI
-            "South Carolina": SC
-            "South Dakota": SD
-            "Tennessee": TN
-            "Texas": TX
-            "Utah": UT
-            "Vermont": VT
-            "Virginia": VA
-            "Washington": WA
-            "West Virginia": WV
-            "Wisconsin": WI
-            "Wyoming": WY
-        - name: form_fields[message]
-          selector: "#form-field-message"
+            - "Mr."
+            - "Mrs."
+            - "Prefer not to identify"
+            - "M."
+            - "Mx."
+            - "Ms."
+            - "Miss"
+            - "Professor"
+            - "Dean"
+            - "The Honorable"
+            - "Dr."
+        - name: input_6.4
+          selector: "#input_2_6_4"
+          value: $ADDRESS_STATE_FULL
+          required: true
+          options:
+            "Alabama": "Alabama"
+            "Alaska": "Alaska"
+            "American Samoa": "American Samoa"
+            "Arizona": "Arizona"
+            "Arkansas": "Arkansas"
+            "California": "California"
+            "Colorado": "Colorado"
+            "Connecticut": "Connecticut"
+            "Delaware": "Delaware"
+            "District of Columbia": "District of Columbia"
+            "Florida": "Florida"
+            "Georgia": "Georgia"
+            "Guam": "Guam"
+            "Hawaii": "Hawaii"
+            "Idaho": "Idaho"
+            "Illinois": "Illinois"
+            "Indiana": "Indiana"
+            "Iowa": "Iowa"
+            "Kansas": "Kansas"
+            "Kentucky": "Kentucky"
+            "Louisiana": "Louisiana"
+            "Maine": "Maine"
+            "Maryland": "Maryland"
+            "Massachusetts": "Massachusetts"
+            "Michigan": "Michigan"
+            "Minnesota": "Minnesota"
+            "Mississippi": "Mississippi"
+            "Missouri": "Missouri"
+            "Montana": "Montana"
+            "Nebraska": "Nebraska"
+            "Nevada": "Nevada"
+            "New Hampshire": "New Hampshire"
+            "New Jersey": "New Jersey"
+            "New Mexico": "New Mexico"
+            "New York": "New York"
+            "North Carolina": "North Carolina"
+            "North Dakota": "North Dakota"
+            "Northern Mariana Islands": "Northern Mariana Islands"
+            "Ohio": "Ohio"
+            "Oklahoma": "Oklahoma"
+            "Oregon": "Oregon"
+            "Pennsylvania": "Pennsylvania"
+            "Puerto Rico": "Puerto Rico"
+            "Rhode Island": "Rhode Island"
+            "South Carolina": "South Carolina"
+            "South Dakota": "South Dakota"
+            "Tennessee": "Tennessee"
+            "Texas": "Texas"
+            "Utah": "Utah"
+            "U.S. Virgin Islands": "U.S. Virgin Islands"
+            "Vermont": "Vermont"
+            "Virginia": "Virginia"
+            "Washington": "Washington"
+            "West Virginia": "West Virginia"
+            "Wisconsin": "Wisconsin"
+            "Wyoming": "Wyoming"
+            "Armed Forces Americas": "Armed Forces Americas"
+            "Armed Forces Europe": "Armed Forces Europe"
+            "Armed Forces Pacific": "Armed Forces Pacific"
+        - name: input_17
+          selector: "#input_2_17"
           value: $TOPIC
           required: true
           options:
-            "Agriculture": AGR
-            "Animals": AN
-            "Arts and Humanities": ART
-            "Banking": BANK
-            "Budget and Economy": BUD
-            "Campaign Finance Reform": CFR
-            "Help with a Federal Agency": CASEWORK
-            "Child Tax Credit": CTC
-            "Civil Rights/Humanities": CIVIL
-            "Civil Service/Postal": CIVILSERV
-            "Congress": CONG
-            "Defense and Military": DEF
-            "Economy": ECON
-            "Education": EDU
-            "Education Higher": ED.HIGH
-            "Elections": ELECT
-            "Energy": ENE
-            "Environmental": ENV
-            "Family/Marriage": FAM
-            "Federal Employees": FED
-            "Flag Request": FLAG
-            "Food Safety": FOOD
-            "Foreign Relations": FR
-            "Governmental Reform": GOV
-            "Grants": GRANTS
-            "Guns": GUN
-            "Health": HEA
-            "Homeland Security": HOM
-            "Housing": HUD
-            "Immigration": IMM
-            "Infrastructure": INFRA
-            "International Relations": INT
-            "Internship Request": INTERNSHIP
-            "Judiciary": JUD
-            "Labor": LABOR
-            "LGBT": LGBT
-            "Life": LIFE
-            "Other": OTHER
-            "Passport Casework": PASSPORTS
-            "Postal": POST
-            "Science and Technology": SCI
-            "Senior Citizens": SENIORS
-            "Small Business": SM.BUS
-            "Social Issues": SOC
-            "Social Security": SSEC
-            "Taxes/IRS": TAX
-            "Telecommunications": TELE
-            "Tour Request": TOURS
-            "Trade": TRADE
-            "Transportation": TRA
-            "Veterans": VET
-            "Welfare": WEL
-            "Women's Issues": WOMEN
+            "Agriculture": "Agriculture"
+            "Animals": "Animals"
+            "Arts and Humanities": "Arts and Humanities"
+            "Banking": "Banking"
+            "Budget and Economy": "Budget and Economy"
+            "Campaign Finance Reform": "Campaign Finance Reform"
+            "Help With A Federal Agency": "Help With A Federal Agency"
+            "Child Tax Credit": "Child Tax Credit"
+            "Civil Rights/Humanities": "Civil Rights/Humanities"
+            "Civil Service/Postal": "Civil Service/Postal"
+            "Congress": "Congress"
+            "Defense and Military": "Defense and Military"
+            "Economy": "Economy"
+            "Education": "Education"
+            "Education Higher": "Education Higher"
+            "Elections": "Elections"
+            "Energy": "Energy"
+            "Environmental": "Environmental"
+            "Family/Marriage": "Family/Marriage"
+            "Federal Employees": "Federal Employees"
+            "Flag Request": "Flag Request"
+            "Food Safety": "Food Safety"
+            "Foreign Relations": "Foreign Relations"
+            "Governmental Reform": "Governmental Reform"
+            "Grants": "Grants"
+            "Guns": "Guns"
+            "Health": "Health"
+            "Homeland Security": "Homeland Security"
+            "Housing": "Housing"
+            "Immigration": "Immigration"
+            "Infrastructure": "Infrastructure"
+            "International Relations": "International Relations"
+            "Internship Request": "Internship Request"
+            "Judiciary": "Judiciary"
+            "Labor": "Labor"
+            "LGBT": "LGBT"
+            "Life": "Life"
+            "Other": "Other"
+            "Passport Casework": "Passport Casework"
+            "Postal": "Postal"
+            "Science and Technology": "Science and Technology"
+            "Senior Citizens": "Senior Citizens"
+            "Small Business": "Small Business"
+            "Social Issues": "Social Issues"
+            "Social Security": "Social Security"
+            "Taxes/IRS": "Taxes/IRS"
+            "Telecommunications": "Telecommunications"
+            "Tour Request": "Tour Request"
+            "Trade": "Trade"
+            "Transportation": "Transportation"
+            "Veterans": "Veterans"
+            "Welfare": "Welfare"
+            "Women's Issues": "Women's Issues"
     - javascript:
-        - value: document.querySelector("#form-field-field_01539f0").value = document.querySelector("#form-field-field_01539f0").value.replace(/"/g, '');
+        - value: document.querySelector("#input_2_12").value = document.querySelector("#input_2_12").value.replace(/"/g, '');
     - click_on:
-        - selector: button.elementor-button[type='submit']
-    - javascript:
-        - value: if (document.querySelector(".elementor-message-success")) { document.querySelector(".elementor-message-success").style.display = "block"; }
+        - value: Submit
+          selector: "#gform_submit_button_2"
+    - find:
+        - selector: "#gform_confirmation_message_2"
+          options:
+            wait: 30
   success:
     headers:
       status: 200
     body:
-      contains: "Your submission was successful"
+      contains: "Thank you for contacting my office"
