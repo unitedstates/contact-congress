@@ -3,7 +3,11 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://www.rickscott.senate.gov/contact/contact"
+    - visit: "https://www.rickscott.senate.gov/contact/share-your-opinion"
+    - find:
+        - selector: "#field_62365EF3-160E-48BE-8C70-15452D4481B5"
+          options:
+            wait: 30
     - fill_in:
         - name: "field_62365EF3-160E-48BE-8C70-15452D4481B5"
           selector: "#field_62365EF3-160E-48BE-8C70-15452D4481B5"
@@ -13,7 +17,7 @@ contact_form:
           selector: "#field_6CF97ED3-2504-4098-92DD-B39A205604EB"
           value: $NAME_LAST
           required: true
-        - name: "field_6CF97ED3-2504-4098-92DD-B39A205604EB"
+        - name: "field_F9546BB3-8580-4460-ADCF-3C59E4FE0874"
           selector: "#field_F9546BB3-8580-4460-ADCF-3C59E4FE0874"
           value: $ADDRESS_STREET
           required: true
@@ -52,6 +56,7 @@ contact_form:
           required: true
           options:
             "Mr.": "Mr."
+            "Miss": "Miss"
             "Mrs.": "Mrs."
             "Ms.": "Ms."
             "Mr. and Mrs.": "Mr. and Mrs."
@@ -71,12 +76,13 @@ contact_form:
             "Aging": "AGING"
             "Agriculture": "AGR"
             "Animal Welfare": "ANML"
-            "Appropriations": "APPROP"
+            "Appropriations/Budget": "APPROP"
             "Banking": "BANK"
+            "Border Security": "BDR SEC"
             "Campaign Finance": "CFR"
+            "Censorship": "Censorship"
             "Civil Rights": "CIVIL"
             "Commerce": "COMM"
-            "Coronavirus": "COVID-19"
             "Defense": "DEF"
             "Disaster Relief": "DISAST"
             "Economy": "ECON"
@@ -85,6 +91,7 @@ contact_form:
             "Elections": "ELEC"
             "Energy": "ENE"
             "Environment": "ENV"
+            "Fentanyl": "Fentanyl"
             "Foreign Affairs": "FR"
             "Government Reform": "GOV"
             "Health": "HEA"
@@ -108,9 +115,14 @@ contact_form:
             "Transportation": "TRA"
             "Veterans": "VET"
             "Welfare": "WELFARE"
+            "Wildlife": "WILD"
+    - javascript:
+        - value: document.querySelector("#g-recaptcha-response").style.display = "block";
+    - recaptcha:
+        - value: true
     - click_on:
-        - value: Send message
-          selector: ".btn-primary"
+        - value: Submit
+          selector: "#form_4D9DB023-EA8A-405F-963C-075D81F179A7 input[type=\"submit\"]"
   success:
     headers:
       status: 200
