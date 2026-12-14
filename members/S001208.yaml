@@ -70,24 +70,25 @@ contact_form:
           Housing and Urban Development: 24_HUD
           Immigration: 25_IMM
           Interior: 26_INTERIOR
-          Judiciary: 27_JUD
-          Labor: 28_LAB
-          National Security: 29_NATSEC
-          Post Office: 30_POST
-          Science and Technology: 31_SCI
-          Service Academies: 32_SERVICE ACADEMIES
-          Small Business: 33_SBA
-          Social Security: 34_SSEC
-          Telecommunications: 35_TEL
-          Tour Request: 36_TOURS
-          Trade: 37_TRADE
-          Transportation: 38_TRA
-          Veterans: 39_VET
-          Congratulations and Well Wishes: 40_WELL WISHES
+          Invitation/Meeting Request: 27_MEETING REQUEST
+          Judiciary: 28_JUD
+          Labor: 29_LAB
+          National Security: 30_NATSEC
+          Post Office: 31_POST
+          Science and Technology: 32_SCI
+          Service Academies: 33_SERVICE ACADEMIES
+          Small Business: 34_SBA
+          Social Security: 35_SSEC
+          Telecommunications: 36_TEL
+          Tour Request: 37_TOURS
+          Trade: 38_TRADE
+          Transportation: 39_TRA
+          Veterans: 40_VET
+          Congratulations and Well Wishes: 41_WELL WISHES
   - select:
       - name: qi_1_state
         selector: "#qi_1_state"
-        value: $ADDRESS_STATE_POSTAL_ABBREV
+        value: "28_MI"
         required: true
         options:
           Alabama: 0_AL
@@ -153,6 +154,8 @@ contact_form:
           Wyoming: 61_WY
   - javascript:
       - value: document.querySelector("#qi_4").value = document.querySelector("#qi_4").value.replace(/"/g, '');
+  - recaptcha:
+      - value: true
   - click_on:
       - selector: "#btn_submit"
   - wait:
