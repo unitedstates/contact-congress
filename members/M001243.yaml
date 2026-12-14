@@ -177,12 +177,10 @@ contact_form:
     - click_on:
         - value: Submit
           selector: "#gform_submit_button_2"
-    - find:
-        - selector: "#gform_confirmation_message_2"
-          options:
-            wait: 30
+    - wait:
+        - value: 5
   success:
     headers:
       status: 200
     body:
-      contains: "Thank you for contacting my office"
+      contains: "Thank you for contacting me and sharing your thoughts"
