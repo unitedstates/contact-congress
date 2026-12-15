@@ -118,7 +118,19 @@ contact_form:
           selector: "#choice_3_12_1"
           value: "no"
     - javascript:
-        - value: document.querySelector("#g-recaptcha-response").style.display = "block";
+        - value: |
+            (function () {
+              var container = document.querySelector("#input_3_13");
+              if (!container) return;
+              var response = container.querySelector('textarea[name="g-recaptcha-response"]');
+              if (!response) {
+                // PhantomJS needs a field for the offline reCAPTCHA step.
+                response = document.createElement("textarea");
+                response.id = response.name = "g-recaptcha-response";
+                container.appendChild(response);
+              }
+              response.style.display = "block";
+            })();
     - recaptcha:
         - value: true
     - click_on:
