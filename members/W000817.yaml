@@ -4,6 +4,8 @@ contact_form:
   action: "https://www.warren.senate.gov/contact/share-your-opinion/"
   steps:
     - visit: "https://www.warren.senate.gov/contact/share-your-opinion/"
+    - javascript:
+        - value: document.body.style.visibility = "visible";
     - find:
         - selector: "#input_12_4"
     - fill_in:
@@ -217,6 +219,8 @@ contact_form:
     - click_on:
         - value: Submit
           selector: "#gform_submit_button_12"
+    - javascript:
+        - value: document.body.style.visibility = "visible";
     - find:
         - selector: "#gform_confirmation_message_12"
   success:
