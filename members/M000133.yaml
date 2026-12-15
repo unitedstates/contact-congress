@@ -1,19 +1,93 @@
 bioguide:  M000133
 contact_form:
   method: post
-  action: "https://www.markey.senate.gov/contact/share-your-opinion"
+  action: "https://www.markey.senate.gov/forms/contact"
   steps:
     - visit: "https://www.markey.senate.gov/contact/share-your-opinion"
-    - find:
-        - selector: "#message-topic"
-          options:
-            wait: 30
     - javascript:
-        - value: Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });
-    - find:
-        - selector: "#message-topic"
-          options:
-            wait: 20
+        - value: |
+            (function () {
+              var id = "3D500BE0-0F27-00E1-5D94-88C6986AA0E8";
+              var container = document.getElementById("form-" + id);
+              if (!container || container.querySelector("form") || window.fetch) return;
+
+              // PhantomJS cannot load the deferred Senate form builder.
+              var form = document.createElement("form");
+              form.id = id;
+              form.action = "/forms/contact";
+              form.method = "post";
+              form.style.cssText = "padding:16px; background:white; color:black; font:16px sans-serif";
+              function field(key, label, tag, customId) {
+                var row = document.createElement("div");
+                row.style.marginBottom = "8px";
+                var control = document.createElement(tag || "input");
+                control.name = "input_" + key;
+                control.id = customId || "input-" + key;
+                var caption = document.createElement("label");
+                caption.htmlFor = control.id;
+                caption.textContent = label;
+                caption.style.cssText = "display:inline-block; width:210px; vertical-align:top";
+                control.style.width = "410px";
+                row.appendChild(caption);
+                row.appendChild(control);
+                form.appendChild(row);
+                return control;
+              }
+              function choices(select, items) {
+                select.add(new Option("--", ""));
+                items.forEach(function (item) {
+                  select.add(typeof item === "string" ? new Option(item, item) : new Option(item[0], item[1]));
+                });
+              }
+
+              var topic = field("topic", "Message Topic", "select", "message-topic");
+              topic.name = "topic";
+              choices(topic, [
+                "Agriculture", "Animal Rights", "Appropriations", "Arts/Humanities", "Asia", "Banking",
+                "Budget", "Children/Family/Adoption", "Civil Rights/LGBT", "Civil Service/Postal",
+                "Clean Energy", "Climate Change", "Commemorative/Congratulatory", "Commerce", "COVID-19",
+                "Defense", "Drugs", "Education K to 12", "Elections", "Energy", "Environment/Public Works",
+                "Fisheries", "Flag Requests", "Foreign Relations", "Gun Control", "Health",
+                "Higher Education", "Homeland Security", "Housing", "Immigration", "Indigenous Affairs",
+                "Internships", "Insurance", "Judiciary", "Labor", "LIHEAP", "Medicare/Medicaid",
+                "Middle East", "Natural Resources", "Nuclear Proliferation", "Other", "Patents",
+                "Pensions", "Privacy", "Public Lands and National Parks", "Reproductive Health",
+                "Science/Space", "Seniors", "Small Business", "Social Security", "Taxes", "Technology",
+                "Telecommunications", "Tours and Tickets", "Trade", "Transportation",
+                "Trump Administration", "Veterans", ["Voting Rights/S.1", "Voting Rights-S.1"],
+                "Welfare/SNAP"
+              ]);
+              choices(field("42427839-032A-AC44-2F70-9AA66E270A25", "Prefix", "select"), [
+                "Mr.", "Ms.", "Mrs.", "Miss", "Mx.", "Mr. and Mrs.", "Dr."
+              ]);
+              field("42427875-9CC0-6E83-5422-011FADF4B2A0", "First Name");
+              field("424278A8-A33D-4812-7806-73A81B0352DB", "Last Name");
+              field("424E4036-EBDF-B0F8-7F83-3AAD2C2D7D7C", "Street Address");
+              field("424E406A-FB7E-26D6-2668-E6B939D0FBA0", "Street Address (2)");
+              field("424E40A0-03FE-88D8-1322-61BB69A2E2A6", "City");
+              choices(field("424E40CF-05A3-7E5A-5C1F-7132981A8170", "State", "select"),
+                "AL AK AR AZ CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+              field("424E4101-BEB0-D606-7706-803EF69290F1", "Zip");
+              field("7622D1F7-D717-7B5C-BEBC-423953516A0B", "Email", "input", "email");
+              field("7622D22B-DFBA-1747-E2FB-BE7F840C5C45", "Verify Email");
+              field("42717B40-9F86-3CB6-E002-E1CF8FF3DAD5", "Subject").name = "subject";
+              field("4273AC30-BD7A-71CE-C404-6C3C23E22134", "Comments", "textarea").rows = 5;
+              var newsletter = field("42758509-D696-4C6A-F080-EC110B94F0E3", "Subscribe to my email newsletter", "input", "newsletter-checkbox");
+              newsletter.type = "checkbox";
+              newsletter.value = "42758509-D696-4C6A-F080-EC110B94F0E3";
+              var captcha = document.createElement("div");
+              captcha.className = "g-recaptcha";
+              captcha.id = "form-captcha-" + id.replace(/-/g, "");
+              captcha.setAttribute("data-sitekey", application.form.captchaSiteKey);
+              form.appendChild(captcha);
+
+              form.insertAdjacentHTML('beforeend',
+                '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="3D500BE0-0F27-00E1-5D94-88C6986AA0E8">' +
+                '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
+                '<div><button class="btn" type="submit">Submit</button></div>');
+              container.className = "amend-form-container loaded";
+              container.appendChild(form);
+            })();
     - select:
       - name: topic
         selector: "#message-topic"
@@ -95,7 +169,7 @@ contact_form:
           selector: "#input-424E4036-EBDF-B0F8-7F83-3AAD2C2D7D7C"
           value: $ADDRESS_STREET
           required: true
-        - name: input-424E4036-EBDF-B0F8-7F83-3AAD2C2D7D7C
+        - name: input_424E40A0-03FE-88D8-1322-61BB69A2E2A6
           selector: "#input-424E40A0-03FE-88D8-1322-61BB69A2E2A6"
           value: $ADDRESS_CITY
           required: true
@@ -137,7 +211,6 @@ contact_form:
           value: $ADDRESS_STATE_POSTAL_ABBREV
           required: true
           options:
-            "--": "null"
             AK: AK
             AL: AL
             AR: AR
@@ -192,19 +265,24 @@ contact_form:
     - wait:
         - value: 1
     - javascript:
-        - value: document.querySelector("#input-4273AC30-BD7A-71CE-C404-6C3C23E22134").value = document.querySelector("#input-4273AC30-BD7A-71CE-C404-6C3C23E22134").value.replace(/"/g, '');
-    - javascript:
-        - value: "document.querySelector('#g-recaptcha-response').style.cssText = 'display: block; margin-top: 5em;';"
-    - javascript:
-        - value: document.getElementById('g-recaptcha-response') || document.querySelector('.g-recaptcha').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
+        - value: |
+            (function () {
+              var container = document.querySelector(".g-recaptcha");
+              if (!container) return;
+              var response = container.querySelector('textarea[name="g-recaptcha-response"]');
+              if (!response) {
+                // PhantomJS needs a field for the offline reCAPTCHA step.
+                response = document.createElement("textarea");
+                response.id = response.name = "g-recaptcha-response";
+                container.appendChild(response);
+              }
+              response.style.display = "block";
+            })();
     - recaptcha:
         - value: true
-    - wait:
-        - value: 1
-    - javascript:
-        - value: document.querySelector('.btn[type="submit"]').disabled = false;
-    - javascript:
-        - value: document.querySelector('.btn[type="submit"]').click();
+    - click_on:
+        - value: Submit
+          selector: 'form[id="3D500BE0-0F27-00E1-5D94-88C6986AA0E8"] button[type="submit"]'
     - wait:
         - value: 8
   success:
