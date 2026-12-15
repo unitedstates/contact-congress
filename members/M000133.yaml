@@ -276,6 +276,8 @@ contact_form:
     - wait:
         - value: 1
     - javascript:
+        - value: document.querySelector("#input-4273AC30-BD7A-71CE-C404-6C3C23E22134").value = document.querySelector("#input-4273AC30-BD7A-71CE-C404-6C3C23E22134").value.replace(/"/g, '');
+    - javascript:
         - value: |
             (function () {
               var container = document.querySelector(".g-recaptcha");
