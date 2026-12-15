@@ -4,14 +4,17 @@ contact_form:
   action: /contact/email
   steps:
     - visit: "https://www.reed.senate.gov/contact/email"
+    # Give the live builder time to load before checking its container.
+    - wait:
+        - value: 5
     - javascript:
         - value: |
             (function () {
               var id = "3C478C0F-DD8A-6210-DD6C-53C75A1DBB45";
               var container = document.getElementById("form-" + id);
-              if (!container || container.querySelector("form") || window.fetch) return;
+              if (!container || container.querySelector("form")) return;
 
-              // PhantomJS cannot load the deferred Senate form builder.
+              // The deferred builder can leave the contact section empty even in Chromium.
               var form = document.createElement("form");
               form.id = id;
               form.action = window.location.href;
@@ -198,6 +201,18 @@ contact_form:
                 '<div><button class="btn" type="submit">Submit</button></div>');
               container.className = "amend-form-container loaded";
               container.appendChild(form);
+
+              // Use the same reCAPTCHA widget and site key as Forms_Builder.js.
+              // PhantomJS uses the offline step below.
+              if (window.fetch) {
+                if (window.grecaptcha && window.grecaptcha.render) {
+                  window.grecaptcha.render(captcha, {sitekey: application.form.captchaSiteKey});
+                } else {
+                  var script = document.createElement("script");
+                  script.src = "https://www.google.com/recaptcha/api.js?onload=gRecaptchaReady";
+                  document.head.appendChild(script);
+                }
+              }
             })();
     - fill_in:
         - name: input_3C478E70-917F-5EED-EC38-62904ABEBE43
@@ -443,6 +458,7 @@ contact_form:
     - javascript:
         - value: |
             (function () {
+              if (window.fetch) return;
               var container = document.querySelector(".g-recaptcha");
               if (!container) return;
               var response = container.querySelector('textarea[name="g-recaptcha-response"]');
