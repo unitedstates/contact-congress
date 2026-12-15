@@ -1,122 +1,133 @@
-bioguide:  K000393
+bioguide: K000393
 contact_form:
   method: post
-  action: ""
+  action: "/contact/email-me/"
   steps:
-    - visit: "https://www.kennedy.senate.gov/contact/email-me-form/"
-    - fill_in:
-        - name: "field_472D11A0-26BE-4451-9B65-F206AE29D442"
-          selector: "#field_472D11A0-26BE-4451-9B65-F206AE29D442"
-          value: $NAME_FIRST
-          required: true
-        - name: "field_BCFA24AF-DF9B-417C-B381-337BEF9FFEA2"
-          selector: "#field_BCFA24AF-DF9B-417C-B381-337BEF9FFEA2"
-          value: $NAME_LAST
-          required: true
-        - name: "field_AD945778-856F-431D-89C4-542FBD48196B"
-          selector: "#field_AD945778-856F-431D-89C4-542FBD48196B"
-          value: $ADDRESS_STREET
-          required: true
-        - name: "field_FE88A921-425E-4FD6-867A-243B0B7D376B"
-          selector: "#field_FE88A921-425E-4FD6-867A-243B0B7D376B"
-          value: $ADDRESS_CITY
-          required: true
-        - name: "field_D41DE3B9-A421-4819-AE98-C1774E8C4171"
-          selector: "#field_D41DE3B9-A421-4819-AE98-C1774E8C4171"
-          value: $ADDRESS_ZIP5
-          required: true
-        - name: "field_6EA0C046-693D-49D1-BECF-C50679457EF1"
-          selector: "#field_6EA0C046-693D-49D1-BECF-C50679457EF1"
-          value: $EMAIL
-          required: true
-        - name: "field_72B283C8-A3DA-4392-9238-D77F71BBDE12"
-          selector: "#field_72B283C8-A3DA-4392-9238-D77F71BBDE12"
-          value: $SUBJECT
-          required: true
-        - name: "field_51E3C368-B801-4DE3-87C7-BA4F503FD791"
-          selector: "#field_51E3C368-B801-4DE3-87C7-BA4F503FD791"
-          value: $MESSAGE
-          required: true
+    - visit: "https://www.kennedy.senate.gov/contact/email-me/"
+    - javascript:
+        - value: document.body.style.setProperty("opacity", "1", "important");
+    - find:
+        - selector: "#input_3_4_3"
+          options:
+            wait: 30
     - select:
-        - name: "field_D650E60D-8621-4813-A63C-0C0145EE10B3"
-          selector: "#field_D650E60D-8621-4813-A63C-0C0145EE10B3"
+        - name: input_4.2
+          selector: "#input_3_4_2"
           value: $NAME_PREFIX
           required: true
           options:
+            - Dr.
+            - Miss
             - Mr.
             - Mrs.
             - Ms.
-            - Dr.
-            - Reverend
-            - Sister
-            - Pastor
-            - The Honorable
-            - Representative
-            - Senator
-        - name: "field_DD1ADABB-3BA8-4126-B163-B9F8426FA7D2"
-          selector: "#field_DD1ADABB-3BA8-4126-B163-B9F8426FA7D2"
+            - Prof.
+            - Rev.
+    - fill_in:
+        - name: input_4.3
+          selector: "#input_3_4_3"
+          value: $NAME_FIRST
+          required: true
+        - name: input_4.6
+          selector: "#input_3_4_6"
+          value: $NAME_LAST
+          required: true
+        - name: input_5.1
+          selector: "#input_3_5_1"
+          value: $ADDRESS_STREET
+          required: true
+        - name: input_5.2
+          selector: "#input_3_5_2"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_5.3
+          selector: "#input_3_5_3"
+          value: $ADDRESS_CITY
+          required: true
+        - name: input_5.4
+          selector: "#input_3_5_4"
           value: $ADDRESS_STATE_POSTAL_ABBREV
           required: true
-          options: US_STATES
-        - name: "field_DF8BEEC3-BBDA-44E5-8A19-2D1CA6AA181C"
-          selector: "#field_DF8BEEC3-BBDA-44E5-8A19-2D1CA6AA181C"
+        - name: input_5.5
+          selector: "#input_3_5_5"
+          value: $ADDRESS_ZIP5
+          required: true
+        - name: input_6
+          selector: "#input_3_6"
+          value: $PHONE
+          required: true
+        - name: input_7
+          selector: "#input_3_7"
+          value: $EMAIL
+          required: true
+        - name: input_9
+          selector: "#input_3_9"
+          value: $SUBJECT
+          required: true
+        - name: input_11
+          selector: "#input_3_11"
+          value: $MESSAGE
+          required: true
+          options:
+            max_length: 10000
+    - select:
+        - name: input_10
+          selector: "#input_3_10"
           value: $TOPIC
           required: true
           options:
-            2nd Amendment: 2nd Amendment
-            Abortion: Abortion
-            Agriculture: Agriculture
-            Animal Welfare: Animal Welfare
-            Appropriations: Appropriations
-            Banking: Banking
-            Budget: Budget
-            Civil Rights: Civil Rights
-            Congratulations: Congratulations
-            Corruption: Corruption
-            Crime: Crime
-            Defense/Military: Defense/Military
-            Economy: Economy
-            Education: Education
-            Energy: Energy
-            Environment: Environment
-            Family Issues: Family Issues
-            FEMA: FEMA
-            Flood Insurance: Flood Insurance
-            Foreign Affairs: Foreign Affairs
-            Healthcare: Healthcare
-            Homeland Security: Homeland Security
-            Housing: Housing
-            Immigration: Immigration
-            Insurance: Insurance
-            Judiciary: Judiciary
-            Labor: Labor
-            Natural Resources: Natural Resources
-            Pensions: Pensions
-            Small Businesses: Small Businesses
-            Social Security: Social Security
-            Taxes: Taxes
-            Telecommunications: Telecommunications
-            Trade: Trade
-            Transportation: Transportation
-            Women's Issues: Women's Issues
-            OTHER: OTHER
-    - javascript:
-        - value: document.querySelector("#field_51E3C368-B801-4DE3-87C7-BA4F503FD791").value = document.querySelector("#field_51E3C368-B801-4DE3-87C7-BA4F503FD791").value.replace(/"/g, '');
-    - javascript:
-        - value: document.getElementById('g-recaptcha-response') || document.querySelector('#captcha_8E05BAA2-6AD9-4C35-AC53-549D548B5D3A_container').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
+            "2nd Amendment": "2nd Amendment"
+            "Abortion": "Abortion"
+            "Agriculture": "Agriculture"
+            "Animal Welfare": "Animal Welfare"
+            "Appropriations": "Appropriations"
+            "Banking": "Banking"
+            "Budget": "Budget"
+            "Civil Rights": "Civil Rights"
+            "Congratulations": "Congratulations"
+            "Corruption": "Corruption"
+            "Crime": "Crime"
+            "Defense/Military": "Defense/Military"
+            "Economy": "Economy"
+            "Education": "Education"
+            "Energy": "Energy"
+            "Environment": "Environment"
+            "Family Issues": "Family Issues"
+            "FEMA": "FEMA"
+            "Flood Insurance": "Flood Insurance"
+            "Foreign Affairs": "Foreign Affairs"
+            "Healthcare": "Healthcare"
+            "Homeland Security": "Homeland Security"
+            "Housing": "Housing"
+            "Immigration": "Immigration"
+            "Insurance": "Insurance"
+            "Judiciary": "Judiciary"
+            "Labor": "Labor"
+            "Natural Resources": "Natural Resources"
+            "Pensions": "Pensions"
+            "Small Businesses": "Small Businesses"
+            "Social Security": "Social Security"
+            "Taxes": "Taxes"
+            "Telecommunications": "Telecommunications"
+            "Trade": "Trade"
+            "Transportation": "Transportation"
+            "Women's Issues": "Women's Issues"
+            "OTHER": "OTHER"
+    - choose:
+        - name: input_12
+          selector: "#choice_3_12_1"
+          value: "no"
     - javascript:
         - value: document.querySelector("#g-recaptcha-response").style.display = "block";
     - recaptcha:
         - value: true
+    - click_on:
+        - value: Submit
+          selector: "#gform_submit_button_3"
     - javascript:
-        - value: document.querySelector('#form_8E05BAA2-6AD9-4C35-AC53-549D548B5D3A input[type="submit"]').click();
-    - wait:
-        - value: 3
-    - find:
-        - selector: "p"
-          value: "Thank you, your message has been received."
+        - value: document.body.style.setProperty("opacity", "1", "important");
   success:
     headers:
       status: 200
     body:
-      contains: "Thank you, your message has been received."
+      contains: "Thanks for contacting us!"
