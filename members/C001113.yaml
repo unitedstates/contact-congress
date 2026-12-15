@@ -3,15 +3,31 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://www.cortezmasto.senate.gov/contact/connect"
+    - visit: "https://www.cortezmasto.senate.gov/contact/connect/"
     - javascript:
-        - value: "(function(){function strip(){Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(el){ try{ el.parentNode.removeChild(el) } catch(err){} });} strip(); setInterval(strip, 300);})()"
-    - javascript:
-        - value: "document.body.style.visibility = 'inherit'; var w = document.querySelector('#gform_wrapper_2'); if (w) { w.style.display = 'block'; w.style.visibility = 'visible'; w.style.opacity = '1'; } var f = document.querySelector('#gform_wrapper_2 form'); if (f) { f.style.opacity = '1'; f.style.visibility = 'visible'; }"
-    - javascript:
-        - value: document.querySelector('[data-elementor-type="header"]').remove()
-    - click_on:
-        - selector: "#e-n-tab-title-2666457161"
+        - value: |
+            (function () {
+              // The "Share your opinion" tab handler adds this class.
+              var tab = document.querySelector("#js-flagTabs .js-formtab");
+              if (tab) tab.classList.add("js-ActiveTab");
+              var form = document.getElementById("gform_2");
+              if (!form) return;
+              // Without Gravity Forms JS the iframe response stays hidden. Use its normal postback.
+              if (!window.fetch) {
+                // Elementor keeps the tab hidden when its scripts fail in QtWebKit.
+                Array.prototype.forEach.call(document.querySelectorAll('style, link[rel="stylesheet"]'), function (style) {
+                  style.parentNode.removeChild(style);
+                });
+                form.removeAttribute("target");
+                var ajax = form.querySelector('input[name="gform_ajax"]');
+                if (ajax) ajax.parentNode.removeChild(ajax);
+                var method = form.querySelector('input[name="gform_submission_method"]');
+                if (method) method.value = "postback";
+                document.body.style.visibility = "visible";
+                var header = document.querySelector('[data-elementor-type="header"]');
+                if (header) header.parentNode.removeChild(header);
+              }
+            })();
     - find:
         - selector: "#input_2_2"
           options:
@@ -57,6 +73,25 @@ contact_form:
           selector: "#input_2_12"
           value: $MESSAGE
           required: true
+    - javascript:
+        - value: |
+            (function () {
+              // Older jobs still supply the previous topic codes. Match them by label,
+              // but submit only a current option value.
+              var topics = document.getElementById("input_2_17");
+              var codes = {Budget: "BUD", "Energy/Environment": "ENERVY/ENVIRONMENT",
+                Judiciary: "JUD", Labor: "LAB", Defense: "MILITARY", Taxes: "TAX", Veterans: "VETS"};
+              var count = topics.options.length;
+              for (var i = 0; i < count; i++) {
+                var value = topics.options[i].value;
+                // The menu has no general category. Route legacy OTH alongside legal and civil rights issues.
+                if (value === "Judiciary") topics.add(new Option("OTH", value));
+                var code = codes[value] || value.toUpperCase();
+                if (value && !topics.querySelector('option[value="' + code + '"]')) {
+                  topics.add(new Option(code, value));
+                }
+              }
+            })();
     - select:
         - name: "input_6.4"
           selector: "#input_2_6_4"
@@ -164,10 +199,26 @@ contact_form:
     - click_on:
         - value: Submit
           selector: "#gform_submit_button_2"
-    - wait:
-        - value: 10
+    - javascript:
+        - value: |
+            (function () {
+              // The "Share your opinion" tab handler adds this class.
+              var tab = document.querySelector("#js-flagTabs .js-formtab");
+              if (tab) tab.classList.add("js-ActiveTab");
+              if (window.fetch) return;
+              document.body.style.visibility = "visible";
+              Array.prototype.forEach.call(document.querySelectorAll('style, link[rel="stylesheet"]'), function (style) {
+                style.parentNode.removeChild(style);
+              });
+            })();
+    # Submitting leads to a separate thank-you page, not an inline confirmation.
+    - find:
+        - selector: "body"
+          value: "We will work to provide a response as soon as possible."
+          options:
+            wait: 30
   success:
     headers:
       status: 200
     body:
-      contains: "Email Catherine"
+      contains: "We will work to provide a response as soon as possible."
