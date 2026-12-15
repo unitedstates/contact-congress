@@ -198,7 +198,7 @@ contact_form:
               form.insertAdjacentHTML('beforeend',
                 '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="3C478C0F-DD8A-6210-DD6C-53C75A1DBB45">' +
                 '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
-                '<div><button class="btn" type="submit">Submit</button></div>');
+                '<div><button class="btn" type="submit">Send My Message</button></div>');
               container.className = "amend-form-container loaded";
               container.appendChild(form);
 
@@ -473,7 +473,7 @@ contact_form:
     - recaptcha:
         - value: true
     - click_on:
-        - value: Submit
+        - value: Send My Message
           selector: 'form[id="3C478C0F-DD8A-6210-DD6C-53C75A1DBB45"] button[type="submit"]'
   success:
     headers:
