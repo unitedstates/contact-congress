@@ -4,6 +4,14 @@ contact_form:
   action: ""
   steps:
     - visit: https://www.dgraham.senate.gov/
+    - javascript:
+        - value: |
+            (function () {
+              // Elementor hides the section containing the contact form at every breakpoint.
+              var section = document.getElementById("gform_3");
+              while (section && section.tagName !== "SECTION") section = section.parentNode;
+              if (section) section.style.setProperty("display", "block", "important");
+            })();
     - fill_in:
         - name: "input_5"
           selector: "#input_3_5"
@@ -191,6 +199,18 @@ contact_form:
             - Armed Forces Pacific
     - click_on:
         - selector: "#gform_submit_button_3"
+    # The confirmation replaces the form inside the same hidden section.
+    - javascript:
+        - value: |
+            (function () {
+              var section = document.getElementById("gform_confirmation_message_3");
+              while (section && section.tagName !== "SECTION") section = section.parentNode;
+              if (section) section.style.setProperty("display", "block", "important");
+            })();
+    - find:
+        - selector: "#gform_confirmation_message_3"
+          options:
+            wait: 10
   success:
     headers:
       status: 200
