@@ -1,19 +1,112 @@
 bioguide: S001194
 contact_form:
   method: post
-  action: /contact
+  action: "https://www.schatz.senate.gov/contact/share-your-thoughts/form"
   steps:
     - visit: "https://www.schatz.senate.gov/contact/share-your-thoughts/form"
+    - javascript:
+        - value: |
+            (function () {
+              // Keep the fixed headers clear of the controls.
+              Array.prototype.forEach.call(document.querySelectorAll(".SiteHeader, .MobileHeader"), function (header) {
+                header.style.display = "none";
+              });
+              var id = "2FD3BE59-FB41-D824-19A0-5E7461576DB6";
+              var container = document.getElementById("form-" + id);
+              if (!container || container.querySelector("form")) return;
+
+              // PhantomJS cannot load the deferred Senate form builder.
+              var form = document.createElement("form");
+              form.id = id;
+              form.action = window.location.href;
+              form.method = "post";
+              form.style.cssText = "padding:16px; background:white; color:black; font:16px sans-serif";
+              function field(key, label, tag, customId) {
+                var row = document.createElement("div");
+                row.style.marginBottom = "8px";
+                var control = document.createElement(tag || "input");
+                control.name = "input_" + key;
+                control.id = customId || "input-" + key;
+                var caption = document.createElement("label");
+                caption.htmlFor = control.id;
+                caption.textContent = label;
+                caption.style.cssText = "display:inline-block; width:210px; vertical-align:top";
+                control.style.width = "410px";
+                row.appendChild(caption);
+                row.appendChild(control);
+                form.appendChild(row);
+                return control;
+              }
+              function choices(select, items) {
+                select.add(new Option("--", ""));
+                items.forEach(function (item) {
+                  select.add(typeof item === "string" ? new Option(item, item) : new Option(item[0], item[1]));
+                });
+              }
+
+              choices(field("3014F950-07E6-309C-4FC0-3FE72DF6CBFB", "Prefix", "select"), [
+                ["None", "null"], "Mr.", "Ms.", "Mrs.", "Miss", "Dr.", "Prof.", "Hon.", "Fr.", "Sister", "Rabbi",
+                "Reverend", "Fleet Admiral", "Admiral", "Vice Admiral", "Rear Admiral (upper half)",
+                "Rear Admiral (lower half)", "Captain", "Commander", "Lieutenant Commander", "Lieutenant",
+                "Lieutenant, Junior Grade", "Ensign", "Master Chief Petty Officer of the Navy",
+                "Master Chief Petty Officer", "Senior Chief Petty Officer", "Chief Petty Officer",
+                "Petty Officer First Class", "Petty Officer Second Class", "Petty Officer Third Class", "Seaman",
+                "Seaman Apprentice", "Seaman Recruit", "Chief Warrant Officer", "Warrant Officer",
+                "Sgt Major Of The Corps", "Sergeant Major", "Master Gunnery Sgt", "First Sergeant",
+                "Master Sergeant", "Gunnery Sergeant", "Sergeant First Class", "Staff Sergeant", "Sergeant",
+                "Corporal", "Lance Corporal", "Private First Class", "Private", "General of the Air Force",
+                "General", "Lieutenant General", "Major General", "Brigadier General", "Colonel",
+                "Lieutenant Colonel", "Major", "First Lieutenant", "Second Lieutenant",
+                "Chief Master Sergeant of the Air Force", "Command Chief Master Sergeant",
+                "Chief Master Sergeant", "Senior Master Sergeant", "Technical Sergeant", "Senior Airman",
+                "Airman First Class", "Airman"
+              ]);
+              field("3012F9F8-E1FF-15AC-780D-51E059038981", "First Name");
+              field("3019E679-D896-A600-EA99-2AFF6192202B", "Last Name");
+              field("3028D193-DFD8-C4F5-9EA9-18136ADF4E5D", "Street Address");
+              field("3028D200-C0AF-E2EA-97B7-AC1A28A47AA7", "Street Address (2)");
+              field("3028D249-0458-5091-56F5-8F95636CE606", "City");
+              choices(field("3028D290-F31A-BE8C-EB6D-7013B1311662", "State", "select"),
+                "AL AK AR AZ CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+              field("3028D2F9-A2B6-52F8-2ACC-1060ED58A2B7", "Zip");
+              field("302BB54B-04DD-6592-A3CA-950B84CBEB21", "Home Phone");
+              field("302BB57E-D4A5-5E2B-8E9A-46963D782DEF", "Work Phone");
+              field("303460C7-B721-12AF-15EA-2EDF7EAEA5A6", "Email", "input", "email");
+              field("3034610B-FC23-1553-E7D8-920486264617", "Verify Email");
+              choices(field("303B886D-E11C-0D7F-3CAC-DF75CA98AC0D", "Message Topic", "select"), [
+                ["Aging/early development/family", "FAM"], ["Agriculture", "AGR"], ["Animal Welfare", "ANIMAL"],
+                ["Antitrust", "ANT"], ["Arts and Humanities", "ART"], ["Aviation", "AVIATION"],
+                ["Banking", "BANKS"], ["Budget", "BUD"], ["Census", "CENSUS"], ["Civil Rights", "CIV"],
+                ["Climate Change", "ENV"], ["Technology/Telecommunications", "COMM"], ["Defense", "DEF"],
+                ["Education", "EDU"], ["Elections and Campaign Finance and Congress", "ELECT"], ["Energy", "ENE"],
+                ["Environment", "ENV"], ["Federal Workforce", "FEDWORK"], ["Foreign Relations", "FORAFF"],
+                ["Gender", "GENDER"], ["Grants", "GRANTS"], ["Gun Control", "GUN"],
+                ["Native Hawaiians", "HAWAIIAN"], ["Health", "HEA"], ["Help With a Federal Agency", "CASEWORK"],
+                ["Homeland Security", "HOM"], ["Housing", "HOUSING"], ["Immigration", "IMM"],
+                ["Native Americans and Indigenous Peoples", "INDIAN"], ["Intellectual Property", "INT PROP"],
+                ["Intelligence", "INTEL"], ["Judiciary", "JUD"], ["Labor", "LABOR"], ["Maritime", "MARITIME"],
+                ["Natural Resources", "NATURALRES"], ["Nutrition", "NUTRITION"],
+                ["Oceans and Fisheries", "OCEANS"], ["Postal Service", "POSTAL"], ["Religion", "RELIGION"],
+                ["Science and Space", "SCIENCE"], ["Small Business and Economic Development", "BUS"],
+                ["Social Security", "SSEC"], ["Sports", "SPORTS"], ["Tax", "TAX"], ["Tourism", "TOURISM"],
+                ["Transportation & Infrastructure", "TRA"], ["Trade", "TRADE"], ["Veterans", "VET"],
+                ["Welfare", "WEL"]
+              ]);
+              field("30403D9F-9D8B-E1D8-02F8-5D7C17B516E7", "Comments", "textarea").rows = 5;
+
+              form.appendChild(document.createTextNode("Would you like a response from the Senator? "));
+              form.insertAdjacentHTML('beforeend',
+                '<label style="display:none"><input type="checkbox" id="newsletter-signup" name="input_30455DA9-93F4-B265-50D3-AB58079D4837" value="30455DA9-93F4-B265-50D3-AB58079D4837">Subscribe to my email newsletter</label>' +
+                '<label><input type="radio" id="input-3048820B-A361-6166-70F4-2D74C1E208F4" name="input_304881BC-D73E-2C0B-0971-3FFDD099B014" value="3048820B-A361-6166-70F4-2D74C1E208F4"> Yes</label> ' +
+                '<label><input type="radio" id="input-304D723E-E465-F351-C393-0335B659ADDB" name="input_304881BC-D73E-2C0B-0971-3FFDD099B014" value="304D723E-E465-F351-C393-0335B659ADDB"> No</label> ' +
+                '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="2FD3BE59-FB41-D824-19A0-5E7461576DB6">' +
+                '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
+                '<div><button class="btn" type="submit">Submit</button></div>');
+              container.className = "amend-form-container loaded";
+              container.appendChild(form);
+            })();
     - find:
         - selector: "#input-3012F9F8-E1FF-15AC-780D-51E059038981"
-          options:
-            wait: 30
-    - javascript:
-        - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });"
-    - javascript:
-        - value: "(function(){ var el = document.querySelector('.SiteHeader'); if (el) { el.parentNode.removeChild(el); } })()"
-    - javascript:
-        - value: "(function(){ var el = document.querySelector('.MobileHeader'); if (el) { el.parentNode.removeChild(el); } })()"
     - fill_in:
         - name: input_3012F9F8-E1FF-15AC-780D-51E059038981
           selector: "#input-3012F9F8-E1FF-15AC-780D-51E059038981"
@@ -27,6 +120,10 @@ contact_form:
           selector: "#input-3028D193-DFD8-C4F5-9EA9-18136ADF4E5D"
           value: $ADDRESS_STREET
           required: true
+        - name: input_3028D200-C0AF-E2EA-97B7-AC1A28A47AA7
+          selector: "#input-3028D200-C0AF-E2EA-97B7-AC1A28A47AA7"
+          value: $ADDRESS_STREET_2
+          required: false
         - name: input_3028D249-0458-5091-56F5-8F95636CE606
           selector: "#input-3028D249-0458-5091-56F5-8F95636CE606"
           value: $ADDRESS_CITY
@@ -62,6 +159,67 @@ contact_form:
             "Ms.": "Ms."
             "Mrs.": "Mrs."
             "Miss": "Miss"
+            "Dr.": "Dr."
+            "Prof.": "Prof."
+            "Hon.": "Hon."
+            "Fr.": "Fr."
+            "Sister": "Sister"
+            "Rabbi": "Rabbi"
+            "Reverend": "Reverend"
+            "Fleet Admiral": "Fleet Admiral"
+            "Admiral": "Admiral"
+            "Vice Admiral": "Vice Admiral"
+            "Rear Admiral (upper half)": "Rear Admiral (upper half)"
+            "Rear Admiral (lower half)": "Rear Admiral (lower half)"
+            "Captain": "Captain"
+            "Commander": "Commander"
+            "Lieutenant Commander": "Lieutenant Commander"
+            "Lieutenant": "Lieutenant"
+            "Lieutenant, Junior Grade": "Lieutenant, Junior Grade"
+            "Ensign": "Ensign"
+            "Master Chief Petty Officer of the Navy": "Master Chief Petty Officer of the Navy"
+            "Master Chief Petty Officer": "Master Chief Petty Officer"
+            "Senior Chief Petty Officer": "Senior Chief Petty Officer"
+            "Chief Petty Officer": "Chief Petty Officer"
+            "Petty Officer First Class": "Petty Officer First Class"
+            "Petty Officer Second Class": "Petty Officer Second Class"
+            "Petty Officer Third Class": "Petty Officer Third Class"
+            "Seaman": "Seaman"
+            "Seaman Apprentice": "Seaman Apprentice"
+            "Seaman Recruit": "Seaman Recruit"
+            "Chief Warrant Officer": "Chief Warrant Officer"
+            "Warrant Officer": "Warrant Officer"
+            "Sgt Major Of The Corps": "Sgt Major Of The Corps"
+            "Sergeant Major": "Sergeant Major"
+            "Master Gunnery Sgt": "Master Gunnery Sgt"
+            "First Sergeant": "First Sergeant"
+            "Master Sergeant": "Master Sergeant"
+            "Gunnery Sergeant": "Gunnery Sergeant"
+            "Sergeant First Class": "Sergeant First Class"
+            "Staff Sergeant": "Staff Sergeant"
+            "Sergeant": "Sergeant"
+            "Corporal": "Corporal"
+            "Lance Corporal": "Lance Corporal"
+            "Private First Class": "Private First Class"
+            "Private": "Private"
+            "General of the Air Force": "General of the Air Force"
+            "General": "General"
+            "Lieutenant General": "Lieutenant General"
+            "Major General": "Major General"
+            "Brigadier General": "Brigadier General"
+            "Colonel": "Colonel"
+            "Lieutenant Colonel": "Lieutenant Colonel"
+            "Major": "Major"
+            "First Lieutenant": "First Lieutenant"
+            "Second Lieutenant": "Second Lieutenant"
+            "Chief Master Sergeant of the Air Force": "Chief Master Sergeant of the Air Force"
+            "Command Chief Master Sergeant": "Command Chief Master Sergeant"
+            "Chief Master Sergeant": "Chief Master Sergeant"
+            "Senior Master Sergeant": "Senior Master Sergeant"
+            "Technical Sergeant": "Technical Sergeant"
+            "Senior Airman": "Senior Airman"
+            "Airman First Class": "Airman First Class"
+            "Airman": "Airman"
         - name: input_3028D290-F31A-BE8C-EB6D-7013B1311662
           selector: "#input-3028D290-F31A-BE8C-EB6D-7013B1311662"
           value: $ADDRESS_STATE_POSTAL_ABBREV
@@ -123,67 +281,78 @@ contact_form:
           value: $TOPIC
           required: true
           options:
-            "Aging/early development/family": FAM
-            "Agriculture": AGR
-            "Animal Welfare": ANIMAL
-            "Antitrust": ANT
-            "Arts and Humanities": ART
-            "Aviation": AVIATION
-            "Banking": BANKS
-            "Budget": BUD
-            "Census": CENSUS
-            "Civil Rights": CIV
-            "Environment": ENV
-            "Technology/Telecommunications": COMM
-            "Defense": DEF
-            "Education": EDU
-            "Elections and Campaign Finance and Congress": ELECT
-            "Energy": ENE
-            "Federal Workforce": FEDWORK
-            "Foreign Relations": FORAFF
-            "Gender": GENDER
-            "Grants": GRANTS
-            "Gun Control": GUN
-            "Native Hawaiians": HAWAIIAN
-            "Health": HEA
-            "Help With a Federal Agency": CASEWORK
-            "Homeland Security": HOM
-            "Housing": HOUSING
-            "Immigration": IMM
-            "Native Americans and Indigenous Peoples": INDIAN
+            "Aging/early development/family": "FAM"
+            "Agriculture": "AGR"
+            "Animal Welfare": "ANIMAL"
+            "Antitrust": "ANT"
+            "Arts and Humanities": "ART"
+            "Aviation": "AVIATION"
+            "Banking": "BANKS"
+            "Budget": "BUD"
+            "Census": "CENSUS"
+            "Civil Rights": "CIV"
+            "Climate Change": "ENV"
+            "Technology/Telecommunications": "COMM"
+            "Defense": "DEF"
+            "Education": "EDU"
+            "Elections and Campaign Finance and Congress": "ELECT"
+            "Energy": "ENE"
+            "Environment": "ENV"
+            "Federal Workforce": "FEDWORK"
+            "Foreign Relations": "FORAFF"
+            "Gender": "GENDER"
+            "Grants": "GRANTS"
+            "Gun Control": "GUN"
+            "Native Hawaiians": "HAWAIIAN"
+            "Health": "HEA"
+            "Help With a Federal Agency": "CASEWORK"
+            "Homeland Security": "HOM"
+            "Housing": "HOUSING"
+            "Immigration": "IMM"
+            "Native Americans and Indigenous Peoples": "INDIAN"
             "Intellectual Property": "INT PROP"
-            "Intelligence": INTEL
-            "Judiciary": JUD
-            "Labor": LABOR
-            "Maritime": MARITIME
-            "Natural Resources": NATURALRES
-            "Nutrition": NUTRITION
-            "Oceans and Fisheries": OCEANS
-            "Postal Service": POSTAL
-            "Religion": RELIGION
-            "Science and Space": SCIENCE
-            "Small Business and Economic Development": BUS
-            "Social Security": SSEC
-            "Sports": SPORTS
-            "Tax": TAX
-            "Tourism": TOURISM
-            "Transportation & Infrastructure": TRA
-            "Trade": TRADE
-            "Veterans": VET
-            "Welfare": WEL
-    - check:
+            "Intelligence": "INTEL"
+            "Judiciary": "JUD"
+            "Labor": "LABOR"
+            "Maritime": "MARITIME"
+            "Natural Resources": "NATURALRES"
+            "Nutrition": "NUTRITION"
+            "Oceans and Fisheries": "OCEANS"
+            "Postal Service": "POSTAL"
+            "Religion": "RELIGION"
+            "Science and Space": "SCIENCE"
+            "Small Business and Economic Development": "BUS"
+            "Social Security": "SSEC"
+            "Sports": "SPORTS"
+            "Tax": "TAX"
+            "Tourism": "TOURISM"
+            "Transportation & Infrastructure": "TRA"
+            "Trade": "TRADE"
+            "Veterans": "VET"
+            "Welfare": "WEL"
+    - choose:
         - name: input_304881BC-D73E-2C0B-0971-3FFDD099B014
           selector: "#input-3048820B-A361-6166-70F4-2D74C1E208F4"
           value: "3048820B-A361-6166-70F4-2D74C1E208F4"
           required: true
-    - javascript:
-        - value: document.querySelector("#input-30403D9F-9D8B-E1D8-02F8-5D7C17B516E7").value = document.querySelector("#input-30403D9F-9D8B-E1D8-02F8-5D7C17B516E7").value.replace(/"/g, '');
-    - javascript:
-        - value: document.querySelector('.btn').click();
+    - click_on:
+        - value: Submit
+          selector: 'form[id="2FD3BE59-FB41-D824-19A0-5E7461576DB6"] button[type="submit"]'
     - wait:
         - value: 3
+    # Use the same server field as Forms_Builder.js. The builder cannot render
+    # its confirmation in PhantomJS, and introductory text can match a thank-you.
+    - javascript:
+        - value: |
+            (function () {
+              var result = window.application && window.application.form;
+              if (!result || !result.processed || result.processed === "null") return;
+              var status = document.createElement("div");
+              status.textContent = "application.form.processed = " + result.processed;
+              document.body.appendChild(status);
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: "Your message has been received"
+      contains: "application.form.processed = 2FD3BE59-FB41-D824-19A0-5E7461576DB6"
