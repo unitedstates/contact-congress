@@ -113,10 +113,12 @@ contact_form:
     - click_on:
         - selector: "button[type='submit'].btn"
     - find:
-        - selector: h2
-          value: "Thank You"
+        - selector: "body"
+          value: "Thank you for submitting your Request to our office."
+          options:
+            wait: 30
   success:
     headers:
       status: 200
     body:
-      contains: Thank you
+      contains: "Thank you for submitting your Request to our office."
