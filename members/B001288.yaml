@@ -1,42 +1,121 @@
 bioguide:  B001288
 contact_form:
   method: post
-  action: "/?p=contact&clear_cache=1"
+  action: "https://www.booker.senate.gov/contact/write-to-cory/form"
   steps:
     - visit: "https://www.booker.senate.gov/contact/write-to-cory/form"
-    - wait:
-        - value: 3
     - javascript:
-        - value: "if (!document.querySelector('#firstName') && window.creativengine_forms_builder) { creativengine_forms_builder.init(); }"
-    - wait:
-        - value: 3
-    - javascript:
-        - value: "if (!document.querySelector('#firstName') && window.creativengine_forms_builder) { creativengine_forms_builder.init(); }"
+        - value: |
+            (function () {
+              var id = "A3B5C321-D12C-8E6E-88CB-0573BC32917A";
+              var container = document.getElementById("form-" + id);
+              if (!container || container.querySelector("form")) return;
+
+              // PhantomJS cannot load the deferred Senate form builder.
+              var form = document.createElement("form");
+              form.id = id;
+              form.action = window.location.href;
+              form.method = "post";
+              form.style.cssText = "padding:16px; background:white; color:black; font:16px sans-serif";
+              function field(key, label, tag, customId) {
+                var row = document.createElement("div");
+                row.style.marginBottom = "8px";
+                var control = document.createElement(tag || "input");
+                control.name = "input_" + key;
+                control.id = customId || "input-" + key;
+                var caption = document.createElement("label");
+                caption.htmlFor = control.id;
+                caption.textContent = label;
+                caption.style.cssText = "display:inline-block; width:210px; vertical-align:top";
+                control.style.width = "410px";
+                row.appendChild(caption);
+                row.appendChild(control);
+                form.appendChild(row);
+                return control;
+              }
+              function choices(select, items) {
+                select.add(new Option("--", ""));
+                items.forEach(function (item) {
+                  select.add(typeof item === "string" ? new Option(item, item) : new Option(item[0], item[1]));
+                });
+              }
+
+              choices(field("A3B5C462-01BC-34E6-87C8-15D2EED5DDFC", "Prefix", "select"), [
+                "Mr.", "Mrs.", "Ms.", "Mx.", "Mr. and Mrs.", "Miss", "Dr.", "Dr. and Mrs.", "Dr. and Mr.",
+                "Admiral", "Captain", "Chief Master Sergeant", "Colonel", "Commander", "Corporal", "Father",
+                "Lieutenant", "Lieutenant Colonel", "Master Sergeant", "Rabbi", "Reverend", "Sergeant",
+                "Second Lieutenant", "Sergeant Major", "Sister", "Technical Sergeant"
+              ]);
+              field("A3B5C3F6-0758-1F2C-6399-3FA9C6D30112", "First Name", "input", "firstName");
+              field("A3B5C52C-F8A8-2710-DF6D-651F4FF92ABE", "Last Name");
+              field("A3B5C5C7-D513-430A-A98C-9A0FE8E83F28", "Street Address");
+              field("A3B5C362-0B8D-FF38-0C29-EF3135773953", "Street Address (2)");
+              field("A3B5C5A2-96F9-1BAA-94C4-EE080A0F884B", "City");
+              choices(field("A3B5C41D-BFD6-427A-4278-903BADB8265F", "State", "select"),
+                "AL AK AR AZ CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+              field("A3B5C438-CBC9-4E11-BB60-7931A4433674", "Zip");
+              field("A3B5C3EA-02FA-2506-3AA5-CE26D8BBC756", "Email", "input", "email");
+              field("A3B5C3D6-9F71-E948-98DB-2C2BEB416530", "Verify Email");
+              field("A3B5C492-C1FA-436F-B863-9D497858366F", "Phone Number");
+              choices(field("A3B5C4CD-CB5C-9121-A811-F002447DF25C", "Topic", "select", "topic"), [
+                "Government Shutdown", ["Agriculture and Nutrition", "AGR"], ["Animal Welfare", "AN"],
+                ["Armed Services", "AS"], "Banking and Financial Services", "Budget", "Census",
+                ["Children", "CHILD"], ["Civil Rights", "CIVIL"], ["Consumer Protection", "CP"],
+                "Criminal Justice", ["Economy", "ECON"], ["Education", "EDU"], ["Energy", "ENE"],
+                ["Environment", "ENV"], ["Ethics", "ETH"], ["Foreign Relations", "FR"],
+                ["Government Oversight", "GOV"], "Grants", ["Guns and Crime", "GUN"], ["Healthcare", "HEA"],
+                ["Housing", "HSE"], "Immigration", "Judiciary Issues", "Labor", ["Medicare and Medicaid", "MED"],
+                "Mental Health", ["National Security", "NS"], "Postal Service",
+                ["Requests for Letter from Sen. Booker", "LREQ"], "Science and Technology",
+                "Senate and Capitol Tour Requests", "Social Security", "Taxes", "Telecommunications",
+                ["Trade", "TRADE"], "Transportation", ["Voting Rights", "VTR"], ["Women's Health", "Women"]
+              ]);
+              field("A3B5C4BA-9AFE-6121-C1DE-4FF4D0589435", "Message Subject");
+              field("A3B5C42A-BE5B-1B61-0E80-7E5EA0E4E23A", "Message", "textarea").rows = 5;
+              choices(field("A4A7AD6F-B8A5-7709-B67F-D49D5FB0D77C", "Would you like a response to your comment", "select"), [
+                ["Yes", "Y"], ["No", "N"]
+              ]);
+
+              form.appendChild(document.createTextNode("Subscribe to the newsletter? "));
+              form.insertAdjacentHTML('beforeend',
+                '<input type="hidden" id="affl" name="input_A3FF08D1-99FD-94C5-1343-CDFAF30EFC20" value="">' +
+                '<input type="hidden" id="affldel" name="input_A3FFF22E-AF9E-81E0-A692-BD46C018EB5A" value="">' +
+                '<label><input type="radio" id="newsletteraction-0" name="input_A3B5C389-98BC-3445-B635-A12C38ADA73D" value="A3B5C57B-C80B-5A04-B788-31188CA216F0"> Yes</label> ' +
+                '<label><input type="radio" id="newsletteraction-1" name="input_A3B5C389-98BC-3445-B635-A12C38ADA73D" value="A3B5C565-F736-F1A3-4F84-2FB5788BE10B"> No</label> ' +
+                '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="A3B5C321-D12C-8E6E-88CB-0573BC32917A">' +
+                '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
+                '<div><button class="btn" type="submit">Submit</button></div>');
+              container.className = "amend-form-container loaded";
+              container.appendChild(form);
+            })();
     - find:
         - selector: "#firstName"
-          timeout: 10
     - fill_in:
         - name: input_A3B5C3F6-0758-1F2C-6399-3FA9C6D30112
           selector: "#firstName"
           value: $NAME_FIRST
           required: true
-        - name: input-A3B5C52C-F8A8-2710-DF6D-651F4FF92ABE
+        - name: input_A3B5C52C-F8A8-2710-DF6D-651F4FF92ABE
           selector: "#input-A3B5C52C-F8A8-2710-DF6D-651F4FF92ABE"
           value: $NAME_LAST
           required: true
-        - name: input-A3B5C5C7-D513-430A-A98C-9A0FE8E83F28
+        - name: input_A3B5C5C7-D513-430A-A98C-9A0FE8E83F28
           selector: "#input-A3B5C5C7-D513-430A-A98C-9A0FE8E83F28"
           value: $ADDRESS_STREET
           required: true
-        - name: input-A3B5C5A2-96F9-1BAA-94C4-EE080A0F884B
+        - name: input_A3B5C362-0B8D-FF38-0C29-EF3135773953
+          selector: "#input-A3B5C362-0B8D-FF38-0C29-EF3135773953"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_A3B5C5A2-96F9-1BAA-94C4-EE080A0F884B
           selector: "#input-A3B5C5A2-96F9-1BAA-94C4-EE080A0F884B"
           value: $ADDRESS_CITY
           required: true
-        - name: input-A3B5C438-CBC9-4E11-BB60-7931A4433674
+        - name: input_A3B5C438-CBC9-4E11-BB60-7931A4433674
           selector: "#input-A3B5C438-CBC9-4E11-BB60-7931A4433674"
           value: $ADDRESS_ZIP_PLUS_4
           required: true
-        - name: input-A3B5C492-C1FA-436F-B863-9D497858366F
+        - name: input_A3B5C492-C1FA-436F-B863-9D497858366F
           selector: "#input-A3B5C492-C1FA-436F-B863-9D497858366F"
           value: $PHONE
           required: true
@@ -44,20 +123,20 @@ contact_form:
           selector: "#email"
           value: $EMAIL
           required: true
-        - name: input-A3B5C3D6-9F71-E948-98DB-2C2BEB416530
+        - name: input_A3B5C3D6-9F71-E948-98DB-2C2BEB416530
           selector: "#input-A3B5C3D6-9F71-E948-98DB-2C2BEB416530"
           value: $EMAIL
           required: true
-        - name: input-A3B5C4BA-9AFE-6121-C1DE-4FF4D0589435
+        - name: input_A3B5C4BA-9AFE-6121-C1DE-4FF4D0589435
           selector: "#input-A3B5C4BA-9AFE-6121-C1DE-4FF4D0589435"
           value: $SUBJECT
           required: true
-        - name: input-A3B5C42A-BE5B-1B61-0E80-7E5EA0E4E23A
+        - name: input_A3B5C42A-BE5B-1B61-0E80-7E5EA0E4E23A
           selector: "#input-A3B5C42A-BE5B-1B61-0E80-7E5EA0E4E23A"
           value: $MESSAGE
           required: true
     - select:
-        - name: input-A3B5C462-01BC-34E6-87C8-15D2EED5DDFC
+        - name: input_A3B5C462-01BC-34E6-87C8-15D2EED5DDFC
           selector: "#input-A3B5C462-01BC-34E6-87C8-15D2EED5DDFC"
           value: $NAME_PREFIX
           required: true
@@ -88,12 +167,11 @@ contact_form:
             - Sergeant Major
             - Sister
             - Technical Sergeant
-        - name: input-A3B5C41D-BFD6-427A-4278-903BADB8265F
+        - name: input_A3B5C41D-BFD6-427A-4278-903BADB8265F
           selector: "#input-A3B5C41D-BFD6-427A-4278-903BADB8265F"
           value: $ADDRESS_STATE_POSTAL_ABBREV
           required: true
           options:
-            "----States---- ": " "
             "Alabama ": AL
             "Alaska ": AK
             "Arizona ": AZ
@@ -145,64 +223,85 @@ contact_form:
             "West Virginia ": WV
             "Wisconsin ": WI
             "Wyoming ": WY
-        - name: input-A3B5C4CD-CB5C-9121-A811-F002447DF25C
+        - name: input_A3B5C4CD-CB5C-9121-A811-F002447DF25C
           selector: "#topic"
           value: $TOPIC
           required: true
           options:
-            - Government Shutdown
-            - Agriculture and Nutrition
-            - Animal Welfare
-            - Armed Services
-            - Banking and Financial Services
-            - Budget
-            - Census
-            - Children
-            - Civil Rights
-            - Consumer Protection
-            - Criminal Justice
-            - Economy
-            - Education
-            - Energy
-            - Environment
-            - Ethics
-            - Foreign Relations
-            - Government Oversight
-            - Grants
-            - Guns and Crime
-            - Healthcare
-            - Housing
-            - Immigration
-            - Judiciary Issues
-            - Labor
-            - Medicare and Medicaid
-            - Mental Health
-            - National Security
-            - Postal Service
-            - Requests for Letter from Sen. Booker
-            - Science and Technology
-            - Senate and Capitol Tour Requests
-            - Social Security
-            - Taxes
-            - Telecommunications
-            - Trade
-            - Transportation
-            - Voting Rights
-            - Women's Health
-        - name: input-A4A7AD6F-B8A5-7709-B67F-D49D5FB0D77C
+            "Government Shutdown": "Government Shutdown"
+            "Agriculture and Nutrition": "AGR"
+            "Animal Welfare": "AN"
+            "Armed Services": "AS"
+            "Banking and Financial Services": "Banking and Financial Services"
+            "Budget": "Budget"
+            "Census": "Census"
+            "Children": "CHILD"
+            "Civil Rights": "CIVIL"
+            "Consumer Protection": "CP"
+            "Criminal Justice": "Criminal Justice"
+            "Economy": "ECON"
+            "Education": "EDU"
+            "Energy": "ENE"
+            "Environment": "ENV"
+            "Ethics": "ETH"
+            "Foreign Relations": "FR"
+            "Government Oversight": "GOV"
+            "Grants": "Grants"
+            "Guns and Crime": "GUN"
+            "Healthcare": "HEA"
+            "Housing": "HSE"
+            "Immigration": "Immigration"
+            "Judiciary Issues": "Judiciary Issues"
+            "Labor": "Labor"
+            "Medicare and Medicaid": "MED"
+            "Mental Health": "Mental Health"
+            "National Security": "NS"
+            "Postal Service": "Postal Service"
+            "Requests for Letter from Sen. Booker": "LREQ"
+            "Science and Technology": "Science and Technology"
+            "Senate and Capitol Tour Requests": "Senate and Capitol Tour Requests"
+            "Social Security": "Social Security"
+            "Taxes": "Taxes"
+            "Telecommunications": "Telecommunications"
+            "Trade": "TRADE"
+            "Transportation": "Transportation"
+            "Voting Rights": "VTR"
+            "Women's Health": "Women"
+        - name: input_A4A7AD6F-B8A5-7709-B67F-D49D5FB0D77C
           selector: "#input-A4A7AD6F-B8A5-7709-B67F-D49D5FB0D77C"
-          value: "Yes"
+          value: "Y"
           required: true
           options:
-            - "Yes"
-            - "No"
+            "Yes": "Y"
+            "No": "N"
     - javascript:
-        - value: "document.querySelector('#newsletteraction-1').click();"
+        - value: |
+            (function () {
+              var optOut = document.getElementById("newsletteraction-1");
+              optOut.style.setProperty("display", "inline-block", "important");
+              optOut.style.setProperty("opacity", "1", "important");
+            })();
+    - choose:
+        - name: input_A3B5C389-98BC-3445-B635-A12C38ADA73D
+          selector: "#newsletteraction-1"
+          value: "A3B5C565-F736-F1A3-4F84-2FB5788BE10B"
+          required: true
     - click_on:
         - value: Submit
-          selector: .btn
+          selector: 'form[id="A3B5C321-D12C-8E6E-88CB-0573BC32917A"] button[type="submit"]'
+    # Use the same server field as Forms_Builder.js. The builder cannot render
+    # its confirmation in PhantomJS, and introductory text can match a thank-you.
+    - javascript:
+        - value: |
+            (function () {
+              var result = window.application && window.application.form;
+              if (!result || !result.processed || result.processed === "null") return;
+              var status = document.createElement("div");
+              status.textContent = "application.form.processed = " + result.processed;
+              document.body.appendChild(status);
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: "Thank you for reaching out"
+      contains: "application.form.processed = A3B5C321-D12C-8E6E-88CB-0573BC32917A"
