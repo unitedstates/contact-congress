@@ -1,9 +1,107 @@
 bioguide:  H001042
 contact_form:
   method: post
-  action: "https://www.hirono.senate.gov/share-your-opinion"
+  action: "https://www.hirono.senate.gov/contact/email-me-about-an-issue"
   steps:
-    - visit: "https://www.hirono.senate.gov/share-your-opinion"
+    - visit: "https://www.hirono.senate.gov/contact/email-me-about-an-issue"
+    - javascript:
+        - value: |
+            (function () {
+              var id = "B03E03FC-4040-F985-52CD-BCD7E00A8A6C";
+              var container = document.getElementById("form-" + id);
+              if (window.fetch || !container || container.querySelector("form")) return;
+
+              // PhantomJS cannot parse the arrow function in the page's getScripts loader.
+              var form = document.createElement("form");
+              form.id = id;
+              form.method = "post";
+              form.action = window.location.href;
+              form.style.cssText = "padding:16px; background:white; color:black; font:16px sans-serif";
+              function field(key, label, tag, customId) {
+                var control = document.createElement(tag || "input");
+                control.name = "input_" + key;
+                control.id = customId || "input-" + key;
+                if (!label) {
+                  control.type = "hidden";
+                  form.appendChild(control);
+                  return control;
+                }
+                var row = document.createElement("div");
+                var caption = document.createElement("label");
+                caption.htmlFor = control.id;
+                caption.textContent = label;
+                caption.style.cssText = "display:inline-block; width:210px; vertical-align:top";
+                control.style.width = "410px";
+                row.appendChild(caption);
+                row.appendChild(control);
+                form.appendChild(row);
+                return control;
+              }
+              function choices(select, placeholder, items) {
+                select.add(new Option(placeholder, ""));
+                items.forEach(function (item) {
+                  select.add(typeof item === "string" ? new Option(item, item) : new Option(item[0], item[1]));
+                });
+              }
+
+              var prefix = field("12C2808C-E0C7-DA0A-DFCF-38E6561302AB", null, "input", "mainprefix");
+              var title = field("12C28095-E145-948E-6B6B-B0F8C75A80D2", "Title", "select", "title");
+              choices(title, "-- Please Select A Title or Make a Selection Below --", [
+                "Mr.", "Mrs.", "Ms.", "Miss", "Mx.", "Ind.", "Misc.", "Professor", "Dean",
+                "The Honorable", "Dr.", ["None", "none"]
+              ]);
+              title.onchange = function () { prefix.value = title.value; };
+              form.onsubmit = function () {
+                if (title.value === "none") title.value = "";
+                prefix.value = title.value;
+              };
+              // The standard title path posts empty military and ecclesiastical fields.
+              field("12C280BC-F8CE-48B3-6098-C015AC569D94", null, "input", "milval3");
+              field("12C280D1-AB30-B431-05C3-1B3FDF7A5FF9", null, "input", "milval2");
+              field("12C280E6-DE86-FC73-D414-352266192F18", null, "input", "milval");
+              field("12C2810D-AE6D-8B0D-1561-526C86A26990", null, "input", "eccleval");
+
+              field("B03E05C4-4040-F985-52CD-9CA44623DE5E", "First Name");
+              field("B03E04BD-4040-F985-52CD-48E090E769DA", "Last Name");
+              field("B03E05F1-4040-F985-52CD-A580E72A7D41", "Street Address");
+              field("B03E0518-4040-F985-52CD-CF33EF97DA3A", "Street Address (2)");
+              field("B03E0595-4040-F985-52CD-C572364023FE", "City");
+              var state = field("B03E0669-4040-F985-52CD-11B231195172", "State", "select");
+              choices(state, "--", "AL AK AR AZ CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+              state.value = "HI";
+              field("B03E04CC-4040-F985-52CD-4DDB58DA474A", "Zip");
+              field("B03E046E-4040-F985-52CD-A2F10450D58D", "Phone Number");
+              field("B03E060F-4040-F985-52CD-AAFEC51D6525", "Alternate Phone Number");
+              field("B03E0536-4040-F985-52CD-AFE12CDE8D31", "Email", "input", "email");
+              field("B03E05A4-4040-F985-52CD-730C08912F4F", "Verify Email");
+              var topic = field("B03E04DB-4040-F985-52CD-18F332336F99", "Message Topic", "select");
+              choices(topic, "--Select an Issue--", [
+                "Federal Agency Assistance", "Agriculture", "Animal Welfare",
+                ["Armed Services/Defense/Military Affairs", "Armed Services Defense Military Affairs"],
+                ["Arts/Culture/History", "Arts Culture History"],
+                ["Civil Rights/Liberties/Minority Issues/Religion", "Civil Rights Liberties Minority Issues Religion"],
+                "Governmental Operations and Congressional Procedures", "Crime and Law Enforcement", "Cybersecurity",
+                ["Economy - Banking and Finance", "Economy Banking and Finance"], "Economy - Budget",
+                ["Economy - Small Business and Job Creation", "Economy Small Business and Job Creation"],
+                "Economy - Taxes", "Education", "Energy and Climate",
+                ["Environmental/Wildlife Protection", "Environment Wildlife Protection"],
+                "Foreign Affairs", "Health", "Homeland Security and Emergency Management", "Housing",
+                "Immigration", "Inauguration", "Labor", ["Medicare/Medicaid", "Medicare Medicaid"],
+                "Native Hawaiians and Native Americans", "Public Lands and National Parks", "Reproductive Health",
+                "Science and Technology", "Social Welfare Programs", "Social Security",
+                "Telecommunications/Broadband/Digital Equity", "Trade", "Tourism", "Veterans", "Transportation"
+              ]);
+              field("12E6845B-D83C-EBAC-69D8-8880243D4E21", "Subject");
+              field("B03E05B4-4040-F985-52CD-8DF0BC10EEE2", "Message", "textarea");
+
+              // Unchecked newsletter, shutdown and alternate title boxes send no values.
+              form.insertAdjacentHTML("beforeend",
+                '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="' + id + '">' +
+                '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
+                '<div><button class="btn" type="submit">Submit</button></div>');
+              container.className = "amend-form-container loaded";
+              container.appendChild(form);
+            })();
     - find:
         - selector: "#input-B03E05C4-4040-F985-52CD-9CA44623DE5E"
     - fill_in:
@@ -58,11 +156,18 @@ contact_form:
             Ms.: Ms.
             Miss: Miss
             Mx.: Mx.
+            Ind.: Ind.
+            Misc.: Misc.
             Professor: Professor
             Dean: Dean
             The Honorable: The Honorable
             Dr.: Dr.
             None: none
+        - name: input_B03E0669-4040-F985-52CD-11B231195172
+          selector: "#input-B03E0669-4040-F985-52CD-11B231195172"
+          value: $ADDRESS_STATE_POSTAL_ABBREV
+          required: true
+          options: US_STATES
         - name: input_B03E04DB-4040-F985-52CD-18F332336F99
           selector: "#input-B03E04DB-4040-F985-52CD-18F332336F99"
           value: $TOPIC
@@ -71,6 +176,7 @@ contact_form:
             Arts/Culture/History: Arts Culture History
             Armed Services/Defense/Military Affairs: Armed Services Defense Military Affairs
             Agriculture: Agriculture
+            Federal Agency Assistance: Federal Agency Assistance
             Animal Welfare: Animal Welfare
             Civil Rights/Liberties/Minority Issues/Religion: Civil Rights Liberties Minority Issues Religion
             Crime and Law Enforcement: Crime and Law Enforcement
@@ -111,14 +217,20 @@ contact_form:
     - javascript:
         - value: document.querySelector("#input-B03E046E-4040-F985-52CD-A2F10450D58D").value=document.querySelector("#input-B03E046E-4040-F985-52CD-A2F10450D58D").value.substr(0,7)+'-'+document.querySelector("#input-B03E046E-4040-F985-52CD-A2F10450D58D").value.substr(7, 4);
     - click_on:
-        - selector: "button[type='submit'].btn"
-    - find:
-        - selector: "body"
-          value: "Thank you for submitting your Request to our office."
-          options:
-            wait: 30
+        - selector: "form#B03E03FC-4040-F985-52CD-BCD7E00A8A6C button[type='submit']"
+    # Forms_Builder shows the confirmation only for the processed form ID.
+    # Surface that server result even when the builder cannot run.
+    - javascript:
+        - value: |
+            (function () {
+              var result = window.application && window.application.form;
+              if (!result || !result.processed || result.processed === "null") return;
+              var status = document.createElement("div");
+              status.textContent = "application.form.processed = " + result.processed;
+              document.body.appendChild(status);
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: "Thank you for submitting your Request to our office."
+      contains: "application.form.processed = B03E03FC-4040-F985-52CD-BCD7E00A8A6C"
