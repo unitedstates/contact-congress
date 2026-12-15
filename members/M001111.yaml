@@ -102,8 +102,13 @@ contact_form:
         - selector: .elementor-labels-above button[type='submit']
     - javascript:
         - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });"
+    - find:
+        - selector: "body"
+          value: "Thank you, your form has been submitted."
+          options:
+            wait: 30
   success:
     headers:
       status: 200
     body:
-      contains: ""
+      contains: "Thank you, your form has been submitted."
