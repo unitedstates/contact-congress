@@ -209,8 +209,10 @@ contact_form:
                 style.parentNode.removeChild(style);
               });
             })();
+    # Submitting leads to a separate thank-you page, not an inline confirmation.
     - find:
-        - selector: "#gform_confirmation_message_2"
+        - selector: "body"
+          value: "We will work to provide a response as soon as possible."
           options:
             wait: 30
   success:
