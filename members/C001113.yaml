@@ -7,6 +7,9 @@ contact_form:
     - javascript:
         - value: |
             (function () {
+              // The "Share your opinion" tab handler adds this class.
+              var tab = document.querySelector("#js-flagTabs .js-formtab");
+              if (tab) tab.classList.add("js-ActiveTab");
               var form = document.getElementById("gform_2");
               if (!form) return;
               // Without Gravity Forms JS the iframe response stays hidden. Use its normal postback.
@@ -197,6 +200,9 @@ contact_form:
     - javascript:
         - value: |
             (function () {
+              // The "Share your opinion" tab handler adds this class.
+              var tab = document.querySelector("#js-flagTabs .js-formtab");
+              if (tab) tab.classList.add("js-ActiveTab");
               if (window.fetch) return;
               document.body.style.visibility = "visible";
               Array.prototype.forEach.call(document.querySelectorAll('style, link[rel="stylesheet"]'), function (style) {
