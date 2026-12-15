@@ -84,6 +84,8 @@ contact_form:
               var count = topics.options.length;
               for (var i = 0; i < count; i++) {
                 var value = topics.options[i].value;
+                // The menu has no general category. Route legacy OTH alongside legal and civil rights issues.
+                if (value === "Judiciary") topics.add(new Option("OTH", value));
                 var code = codes[value] || value.toUpperCase();
                 if (value && !topics.querySelector('option[value="' + code + '"]')) {
                   topics.add(new Option(code, value));
