@@ -3,194 +3,209 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://www.warner.senate.gov/public/index.cfm/contactpage#form_f9db6196-2dc7-4cda-8add-f8435a71318a"
+    - visit: "https://www.warner.senate.gov/contact/write-to-mark/"
+    - find:
+        - selector: "#input_2_2"
+          options:
+            wait: 30
     - fill_in:
-        - name: field_DB042583-9E58-4B92-8979-A28769F48DB6
-          selector: "#field_DB042583-9E58-4B92-8979-A28769F48DB6"
+        - name: input_2
+          selector: "#input_2_2"
           value: $NAME_FIRST
           required: true
-        - name: field_B5EC1754-A087-456B-8ADB-7D3B19CF9997
-          selector: "#field_B5EC1754-A087-456B-8ADB-7D3B19CF9997"
+        - name: input_3
+          selector: "#input_2_3"
           value: $NAME_LAST
           required: true
-        - name: field_35ED0D76-065E-41F1-B5C8-5F8DE89ECF90
-          selector: "#field_35ED0D76-065E-41F1-B5C8-5F8DE89ECF90"
+        - name: input_6.1
+          selector: "#input_2_6_1"
           value: $ADDRESS_STREET
           required: true
-        - name: field_3D314FC8-C88D-42F9-843E-163AD337D87C
-          selector: "#field_3D314FC8-C88D-42F9-843E-163AD337D87C"
+        - name: input_6.2
+          selector: "#input_2_6_2"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_6.3
+          selector: "#input_2_6_3"
           value: $ADDRESS_CITY
           required: true
-        - name: field_0F85608E-FB00-4C2C-A32A-82B202F738C9
-          selector: "#field_0F85608E-FB00-4C2C-A32A-82B202F738C9"
+        - name: input_6.5
+          selector: "#input_2_6_5"
           value: $ADDRESS_ZIP5
           required: true
-        - name: field_050C394F-5F4C-40FD-92C0-5DD66961745D
-          selector: "#field_050C394F-5F4C-40FD-92C0-5DD66961745D"
+        - name: input_41
+          selector: "#input_2_41"
           value: $PHONE
           required: true
-        - name: field_9C7D925D-CFD3-40BC-9CF6-961FC04333D6
-          selector: "#field_9C7D925D-CFD3-40BC-9CF6-961FC04333D6"
+        - name: input_42
+          selector: "#input_2_42"
           value: $EMAIL
           required: true
-        - name: field_7A0144EC-734E-4C09-8992-734AC3E6E337
-          selector: "#field_7A0144EC-734E-4C09-8992-734AC3E6E337"
+        - name: input_11
+          selector: "#input_2_11"
           value: $SUBJECT
           required: true
-        - name: field_6FA5F44F-28CA-45FD-9142-3C29C257B186
-          selector: "#field_6FA5F44F-28CA-45FD-9142-3C29C257B186"
+        - name: input_12
+          selector: "#input_2_12"
           value: $MESSAGE
           required: true
-          options:
-            max_length: 500
     - select:
-        - name: field_EEC119B6-F19D-4F37-8035-F4A46C2D7C2F
-          selector: "#field_EEC119B6-F19D-4F37-8035-F4A46C2D7C2F"
+        - name: input_39
+          selector: "#input_2_39"
           value: $NAME_PREFIX
+          required: false
+          options:
+            - "Mr."
+            - "Ms."
+            - "Mrs."
+            - "Mx."
+            - "Professor"
+            - "Dr."
+            - "Father"
+            - "Sister"
+            - "Rabbi"
+            - "Reverend"
+            - "Admiral"
+            - "Airman"
+            - "Airman First Class"
+            - "Airman Basic"
+            - "Brigadier General"
+            - "Cadet"
+            - "Captain"
+            - "Chaplain"
+            - "Chief Master Sergeant"
+            - "Chief Petty Officer"
+            - "Chief Warrant Officer"
+            - "Chief Warrant Officer Two"
+            - "Chief Warrant Officer Three"
+            - "Chief Warrant Officer Four"
+            - "Chief Warrant Officer Five"
+            - "Colonel"
+            - "Commander"
+            - "Command Chief Master Sergeant"
+            - "Command Sergeant Major"
+            - "Commodore Admiral"
+            - "Corporal"
+            - "Ensign"
+            - "Father"
+            - "First Lieutenant"
+            - "First Sergeant"
+            - "Fleet Admiral"
+            - "General"
+            - "Gunnery Sergeant"
+            - "Lance Corporal"
+            - "Lieutenant"
+            - "Lieutenant Colonel"
+            - "Lieutenant Commander"
+            - "Lieutenant General"
+            - "Lieutenant Junior Grade"
+            - "Major"
+            - "Major General"
+            - "Master Chief Petty Officer"
+            - "Master Gunnery Sergeant"
+            - "Master Sergeant"
+            - "Midshipman"
+            - "Petty Officer First Class"
+            - "Petty Officer Second Class"
+            - "Petty Officer Third Class"
+            - "Private"
+            - "Private First Class"
+            - "Rear Admiral"
+            - "Seaman"
+            - "Seaman Apprentice"
+            - "Seaman Recruit"
+            - "Second Lieutenant"
+            - "Senior Airman"
+            - "Senior Chief Petty Officer"
+            - "Senior Master Sergeant"
+            - "Sergeant"
+            - "Sergeant First Class"
+            - "Sergeant Major"
+            - "Specialist"
+            - "Staff Sergeant"
+            - "Technical Sergeant"
+            - "Vice Admiral"
+            - "Warrant Officer"
+        - name: input_6.4
+          selector: "#input_2_6_4"
+          value: $ADDRESS_STATE_FULL
           required: true
           options:
-            Mr.: Mr.
-            Ms.: Ms.
-            Miss.: Miss.
-            Mrs.: Mrs.
-            Mr. & Mrs.: Mr. & Mrs.
-            Mx.: Mx.
-            Mx. & Mrs.: Mx. & Mrs.
-            Mx. & Mr.: Mx. & Mr.
-            Mx. & Mx.: Mx. & Mx.
-            Dr.: Dr.
-            Dr. & Mrs.: Dr. & Mrs.
-            Dr. & Mr.: Dr. & Mr.
-            Misc.: Misc.
-            Ind.: Ind.
-            Reverend: Reverend
-            Pastor: Pastor
-            Sister: Sister
-            Rabbi: RABBI
-            Imam: Imam
-            -----Military Ranks-----: OTHMIL
-            Admiral: ADMIRAL
-            Airman: AIRMAN
-            Airman Basic: AIRMANBASIC
-            Airman First Class: AIRMAN1
-            Brigadier General: BRIGADIERGENERAL
-            Captain: CAPTAIN
-            Chief Master Sergeant: CHIEFMASTERSERGEANT
-            Chief Master Sergeant of the Air Force: CHIEFMASTERSGTAF
-            Chief Petty Officer : CHIEFPETTYOFFICER
-            Chief Warrant Officer: CHIEFWARRENTOFFICER
-            Colonel: COLONEL
-            Command Chief Master Sergeant: CMDCHIEFMASTERSGT
-            Command Sergeant Major: COMMANDSERGEANTMAJOR
-            Commander: COMMANDER
-            Corporal: CORPORAL
-            Ensign: ENSIGN
-            First Lieutenant: FIRSTLIEUTENANT
-            First Sergeant: FIRSTSERGEANT
-            General: GENERAL
-            Gunnery Sergeant: GUNNERYSERGEANT
-            Lance Corporal: LANCECORPORAL
-            Lieutenant: LIEUTENANT
-            Lieutenant Colonel: LIEUTENANTCOLONEL
-            Lieutenant Commander: LIEUTENANTCOMMANDER
-            Lieutenant General: LIEUTENANTGENERAL
-            Lieutenant, Junior Grade: LIEUTENANTJRGRD
-            Major: MAJOR
-            Major General: MAJORGENERAL
-            Master Chief Petty Officer: MASTERCHIEFPETTYOFFICER
-            Master Chief Petty Officer of the Navy: MSTCHIEFPETTYOFCNAVY
-            Master Gunnery Sergeant: MASTERGUNNERYSERGEANT
-            Master Sergeant: MASTERSERGEANT
-            Petty Officer First Class: PETTYOFFICER1
-            Petty Officer Second Class: PETTYOFFICER2
-            Petty Officer Third Class: PETTYOFFICER3
-            Private: PRIVATE
-            Private First Class: PRIVATE1
-            Rear Admiral (lower half): REARADMLOWER
-            Rear Admiral (upper half): REARADMUPPER
-            Seaman: SEAMAN
-            Seaman Apprentice: SEAMANAPPRENTICE
-            Seaman Recruit: SEAMANRECRUIT
-            Second Lieutenant: SECLIEUTENANT
-            Senior Airman: SENIORAIRMAN
-            Senior Chief Petty Officer: SENIORCHIEFPETTYOFFICER
-            Senior Master Sergeant: SENIORMASTERSERGEANT
-            Sergeant: SERGEANT
-            Sergeant First Class : SERGEANT1
-            Sergeant Major: SERGEANTMAJOR
-            Sergeant Major of the Army : SERGEANTMAJORA
-            Sergeant Major of the Corps: SERGEANTMAJORC
-            Specialist : SPECIALIS
-            Staff Sergeant: STAFFSERGEANT
-            Technical Sergeant: TECHNICALSERGEANT
-            Vice Admiral: VICEADMIRA
-            Warrant Officer: WARRANTOFFICER
-        - name: field_ABEC110B-7E92-4B85-B94A-5CCC8A7A046D
-          selector: "#field_ABEC110B-7E92-4B85-B94A-5CCC8A7A046D"
-          value: $TOPIC
-          required: true
-          options:
-            Agriculture: Agr
-            Animal Welfare: Anim
-            Arts and Humanities: Arts
-            Banking and Financial Services: FINC
-            Budget: bud
-            Campaign Finance: campfinc
-            Civil Rights: civrgt
-            Civil Service: fed.wkr
-            Climate Change: Clim
-            Defense: Def
-            Deficit Reduction: Bud
-            Drugs: Drugs
-            Education K-12: Edu
-            Education - Higher Ed: Edu.Hi
-            Education - Student Loans: EDU.LOAN
-            Energy: Ene
-            Environment: Env
-            Foreign Affairs: fr
-            Guns: gun
-            Healthcare Reform: hc.ref
-            Health and Wellness: hc
-            High Technology: hi.tech
-            Housing: Hous
-            Immigration: Imm
-            Intellectual Property: ip
-            Iraq: fr.Iraq
-            Jobs and Entrepreneurship: emp
-            Labor: Lab
-            Medicare/Medicaid: mcar.caid
-            NASA: NASA
-            National Security: natsec
-            Nominations: Nom
-            Postal: pstl
-            Reproductive Health: rephe
-            Small Business: biz.sm
-            Social Security: ssec
-            Supreme Court: JUD
-            Taxes: Tax
-            Telecommunications: comm.telc
-            Tour: Tour
-            Trade: fr.trd
-            Transportation: Tra
-            Veterans: Vet
-            Voting Rights: VOTE
-            Opt out of communications: OptOut
-        - name: field_4815620B-0631-45D2-B52E-A9420A813DE5
-          selector: "#field_4815620B-0631-45D2-B52E-A9420A813DE5"
+            - "Alabama"
+            - "Alaska"
+            - "American Samoa"
+            - "Arizona"
+            - "Arkansas"
+            - "California"
+            - "Colorado"
+            - "Connecticut"
+            - "Delaware"
+            - "District of Columbia"
+            - "Florida"
+            - "Georgia"
+            - "Guam"
+            - "Hawaii"
+            - "Idaho"
+            - "Illinois"
+            - "Indiana"
+            - "Iowa"
+            - "Kansas"
+            - "Kentucky"
+            - "Louisiana"
+            - "Maine"
+            - "Maryland"
+            - "Massachusetts"
+            - "Michigan"
+            - "Minnesota"
+            - "Mississippi"
+            - "Missouri"
+            - "Montana"
+            - "Nebraska"
+            - "Nevada"
+            - "New Hampshire"
+            - "New Jersey"
+            - "New Mexico"
+            - "New York"
+            - "North Carolina"
+            - "North Dakota"
+            - "Northern Mariana Islands"
+            - "Ohio"
+            - "Oklahoma"
+            - "Oregon"
+            - "Pennsylvania"
+            - "Puerto Rico"
+            - "Rhode Island"
+            - "South Carolina"
+            - "South Dakota"
+            - "Tennessee"
+            - "Texas"
+            - "Utah"
+            - "U.S. Virgin Islands"
+            - "Vermont"
+            - "Virginia"
+            - "Washington"
+            - "West Virginia"
+            - "Wisconsin"
+            - "Wyoming"
+            - "Armed Forces Americas"
+            - "Armed Forces Europe"
+            - "Armed Forces Pacific"
+        - name: input_44
+          selector: "#input_2_44"
           value: "Yes"
           required: true
           options:
-            "Yes": "Yes"
-            "No": "No"
+            - "Yes"
+            - "No"
     - javascript:
-        - value: document.querySelector("#field_6FA5F44F-28CA-45FD-9142-3C29C257B186").value = document.querySelector("#field_6FA5F44F-28CA-45FD-9142-3C29C257B186").value.replace(/"/g, '');
-    - javascript:
-        - value: document.querySelector("#g-recaptcha-response").style.display = "block";
-    - recaptcha:
-        - value: true
+        - value: document.querySelector("#input_2_12").value = document.querySelector("#input_2_12").value.replace(/"/g, '');
     - click_on:
         - value: Submit
-          selector: div.buttonHolder input
+          selector: "#gform_submit_button_2"
+    - find:
+        - selector: "#gform_confirmation_message_2"
+          options:
+            wait: 30
   success:
     headers:
       status: 200
