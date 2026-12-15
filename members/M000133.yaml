@@ -84,10 +84,17 @@ contact_form:
               form.insertAdjacentHTML('beforeend',
                 '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="3D500BE0-0F27-00E1-5D94-88C6986AA0E8">' +
                 '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
-                '<div><button class="btn" type="submit">Submit</button></div>');
+                '<div><button class="btn" type="submit">Send</button></div>');
               container.className = "amend-form-container loaded";
               container.appendChild(form);
             })();
+    - find:
+        - selector: "#message-topic"
+          options:
+            wait: 30
+    # The live builder resets the topic while attaching its change handler.
+    - wait:
+        - value: 2
     - select:
       - name: topic
         selector: "#message-topic"
@@ -156,6 +163,10 @@ contact_form:
           - Welfare/SNAP
     - wait:
       - value: 1
+    - find:
+        - selector: "#input-42427875-9CC0-6E83-5422-011FADF4B2A0"
+          options:
+            wait: 10
     - fill_in:
         - name: input_42427875-9CC0-6E83-5422-011FADF4B2A0
           selector: "#input-42427875-9CC0-6E83-5422-011FADF4B2A0"
@@ -281,7 +292,7 @@ contact_form:
     - recaptcha:
         - value: true
     - click_on:
-        - value: Submit
+        - value: Send
           selector: 'form[id="3D500BE0-0F27-00E1-5D94-88C6986AA0E8"] button[type="submit"]'
     - wait:
         - value: 8
