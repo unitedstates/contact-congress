@@ -104,6 +104,12 @@ contact_form:
             })();
     - find:
         - selector: "#input-B03E05C4-4040-F985-52CD-9CA44623DE5E"
+    # The live builder initializes again when the datepicker loads, replacing
+    # the first form. Let it settle and find the new fields before filling.
+    - wait:
+        - value: 2
+    - find:
+        - selector: "form#B03E03FC-4040-F985-52CD-BCD7E00A8A6C button[type='submit']"
     - fill_in:
         - name: input_B03E05C4-4040-F985-52CD-9CA44623DE5E
           selector: "#input-B03E05C4-4040-F985-52CD-9CA44623DE5E"
