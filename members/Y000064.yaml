@@ -47,6 +47,16 @@ contact_form:
           selector: "#input_1_13"
           value: $MESSAGE
           required: true
+    - javascript:
+        - value: |
+            (function () {
+              // Queued letters can still use the retired topic. Keep the live value on submission.
+              var topics = document.getElementById("input_1_15");
+              if (topics && topics.querySelector('option[value="Welfare"]') &&
+                  !topics.querySelector('option[value="Adoption"]')) {
+                topics.add(new Option("Adoption", "Welfare"));
+              }
+            })();
     - select:
         - name: "input_3"
           selector: "#input_1_3"
@@ -237,4 +247,4 @@ contact_form:
     headers:
       status: 200
     body:
-      contains: "Contact"
+      contains: "Thank you for sharing your opinion with me."
