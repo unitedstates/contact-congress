@@ -141,11 +141,11 @@ contact_form:
         - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });"
     - find:
         - selector: ".elementor-form .elementor-message-success"
-          value: "Thank you, your form has been submitted."
+          value: "Your submission was successful."
           options:
             wait: 30
   success:
     headers:
       status: 200
     body:
-      contains: "Thank you, your form has been submitted."
+      contains: "Your submission was successful."
