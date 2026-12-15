@@ -286,20 +286,45 @@ contact_form:
             Veterans: VET
             Welfare: WEL
     - javascript:
-        - value: document.querySelector('.recaptcha').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
-    - javascript:
-        - value: document.querySelector("#g-recaptcha-response").style.display = "block";
+        - value: |
+            (function () {
+              var container = document.querySelector(".recaptcha .g-recaptcha");
+              if (!container) return;
+              var response = container.querySelector('textarea[name="g-recaptcha-response"]');
+              if (!response) {
+                // PhantomJS needs a field for the offline reCAPTCHA step.
+                response = document.createElement("textarea");
+                response.id = response.name = "g-recaptcha-response";
+                container.appendChild(response);
+              }
+              response.style.display = "block";
+            })();
     - recaptcha:
         - value: true
     - javascript:
         - value: document.querySelector("#field_279EFB03-F78D-4924-8599-F04AEB99A7A6").value = document.querySelector("#field_279EFB03-F78D-4924-8599-F04AEB99A7A6").value.replace(/"/g, '');
-    - javascript:
-        - value: '(function(){ var el = document.querySelector("#g-recaptcha-response"); el.style.position = "absolute"; el.style.bottom = "200px"; })()'
     - click_on:
         - value: Submit
           selector: input.btn.btn-primary
+    # The introductory retirement notice already says "Thank you for your understanding."
+    # Require a thank-you in the form area after the input form has gone away.
+    - javascript:
+        - value: |
+            (function () {
+              var area = document.getElementById("content");
+              if (!area || area.querySelector('form[id^="form_"]')) return;
+              var text = area.innerText.replace("Thank you for your understanding.", "");
+              var confirmation = text.match(/Thank you[^\n]*/);
+              if (!confirmation) return;
+              var status = document.createElement("div");
+              status.id = "form-confirmation";
+              status.textContent = "Form confirmation: " + confirmation[0];
+              area.appendChild(status);
+            })();
+    - find:
+        - selector: "#form-confirmation"
   success:
     headers:
       status: 200
     body:
-      contains: Thank you
+      contains: "Form confirmation: Thank you"
