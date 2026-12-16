@@ -4,6 +4,13 @@ contact_form:
   action: ""
   steps:
     - visit: "https://www.moran.senate.gov/contact-jerry/email-jerry/"
+    - javascript:
+        - value: |
+            (function () {
+              // Gravity Forms leaves the entire form hidden when its scripts fail in PhantomJS.
+              var wrapper = document.getElementById("gform_wrapper_1");
+              if (wrapper && !window.fetch) wrapper.style.display = "block";
+            })();
     - find:
         - selector: "#input_1_1"
           options:
