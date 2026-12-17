@@ -1,283 +1,199 @@
-bioguide:  B000944
+bioguide: B000944
 contact_form:
   method: post
-  action: /contact/email
+  action: /
   steps:
-    - visit: "https://www.brown.senate.gov/contact/email"
+    - visit: "https://www.brown.senate.gov/"
     - wait:
         - value: 2
     - fill_in:
-        - name: input_466BAE61-E646-3957-206E-507B30B9CC9C
-          selector: "#input-466BAE61-E646-3957-206E-507B30B9CC9C"
+        - name: input_5
+          selector: "#input_4_5"
           value: $NAME_FIRST
           required: true
-        - name: input_466BB01B-E6B3-9F1C-54B0-74E30CA82B2D
-          selector: "#input-466BB01B-E6B3-9F1C-54B0-74E30CA82B2D"
+        - name: input_6
+          selector: "#input_4_6"
           value: $NAME_LAST
           required: true
-        - name: input_466BB093-0EAA-2677-1803-E60F9B546F10
-          selector: "#input-466BB093-0EAA-2677-1803-E60F9B546F10"
+        - name: input_7.1
+          selector: "#input_4_7_1"
           value: $ADDRESS_STREET
           required: true
-        - name: input_466BAF41-DCE2-090F-69A1-41453548801A
-          selector: "#input-466BAF41-DCE2-090F-69A1-41453548801A"
+        - name: input_7.2
+          selector: "#input_4_7_2"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_7.3
+          selector: "#input_4_7_3"
           value: $ADDRESS_CITY
           required: true
-        - name: input_466BAFD3-D303-F40F-7B90-EA775BDDE7E9
-          selector: "#input-466BAFD3-D303-F40F-7B90-EA775BDDE7E9"
+        - name: input_7.5
+          selector: "#input_4_7_5"
           value: $ADDRESS_ZIP5
           required: true
-        - name: input_466BAEDF-9909-1516-3A5D-5B6223C4EB34
-          selector: "#email"
-          value: $EMAIL
-          required: true
-        - name: input_466BB064-CC30-C031-4ED8-761B6CA19A3B
-          selector: "#input-466BB064-CC30-C031-4ED8-761B6CA19A3B"
-          value: $EMAIL
-          required: true
-        - name: input_466BAEC8-071D-301C-5A55-C90E1AB5F66C
-          selector: "#input-466BAEC8-071D-301C-5A55-C90E1AB5F66C"
+        - name: input_8
+          selector: "#input_4_8"
           value: $PHONE
+          required: false
+        - name: input_9
+          selector: "#input_4_9"
+          value: $EMAIL
           required: true
-        - name: input_46FB1CCB-BE54-C379-D785-A4F0D5700E52
-          selector: "#input-46FB1CCB-BE54-C379-D785-A4F0D5700E52"
+        - name: input_12
+          selector: "#input_4_12"
+          value: $SUBJECT
+          required: true
+        - name: input_11
+          selector: "#input_4_11"
           value: $MESSAGE
           required: true
     - select:
-        - name: input_466BAFA0-D277-8380-464E-5B0ED2A514DE
-          selector: "#input-466BAFA0-D277-8380-464E-5B0ED2A514DE"
+        - name: input_3
+          selector: "#input_4_3"
           value: $NAME_PREFIX
+          required: false
+          options:
+            - "Mr."
+            - "Mrs."
+            - "Ms."
+            - "Miss"
+            - "Mr. and Mrs."
+            - "X."
+            - "Dr."
+            - "Reverend"
+            - "Rabbi"
+            - "Honorable"
+        - name: input_7.4
+          selector: "#input_4_7_4"
+          value: $ADDRESS_STATE_FULL
           required: true
           options:
-            - Mr.
-            - Mrs.
-            - Ms.
-            - Miss
-            - Mx.
-            - Mr. and Mrs.
-            - Mr. and Mr.
-            - Mrs. and Mrs.
-            - Dr.
-            - Prof.
-            - Hon.
-            - Fr.
-            - Pastor
-            - Sister
-            - Rabbi
-            - Reverend
-            - Chaplain
-            - Private
-            - Private First Class
-            - Private E-2
-            - Specialist
-            - Specialist 4
-            - Specialist 5
-            - Specialist 6
-            - Specialist 7
-            - Lance Corporal
-            - Corporal
-            - Sergeant
-            - Platoon Sergeant
-            - Staff Sergeant
-            - Gunnery Sergeant
-            - Sergeant First Class
-            - Master Sergeant
-            - First Sergeant
-            - Master Gunnery Sergeant
-            - Sergeant Major
-            - Sergeant Major of the Army
-            - Sergeant Major of the Marine Corps
-            - Command Sergeant Major
-            - Warrant Officer
-            - Chief Warrant Officer
-            - Chief Warrant Officer Two
-            - Chief Warrant Officer Three
-            - Chief Warrant Officer Four
-            - Chief Warrant Officer Five
-            - Ensign
-            - Lieutenant
-            - Lieutenant Junior Grade
-            - Second Lieutenant
-            - First Lieutenant
-            - Lieutenant Commander
-            - Commander
-            - Captain
-            - Major
-            - Lieutenant Colonel
-            - Colonel
-            - Brigadier General
-            - Major General
-            - Lieutenant General
-            - General
-            - Rear Admiral
-            - Rear Admiral (Upper Half)
-            - Rear Admiral (Lower Half)
-            - Vice Admiral
-            - Admiral
-            - Seaman
-            - Petty Officer
-            - Petty Officer First Class
-            - Petty Officer Second Class
-            - Petty Officer Third Class
-            - Chief Petty Officer
-            - Senior Chief Petty Officer
-            - Master Chief Petty Officer
-            - Master Chief Petty Officer of the Navy
-            - Master Chief Petty Officer of the Command
-            - Fleet Command Master Chief Petty Officer
-            - Force Command Master Chief Petty Officer
-            - Master Chief Petty Officer of the Fleet
-            - Force Master Chief Petty Officer
-            - Master Chief Petty Officer of the Coast Guard
-            - Airman
-            - Airman First Class
-            - Senior Airman
-            - Technical Sergeant
-            - Senior Master Sergeant
-            - Command Chief Master Sergeant
-            - Command Master Chief
-            - Chief Master Sergeant
-            - Fireman
-            - Dentalman
-            - Hospitalman
-            - Constructionman
-            - LCDR
-        - name: input_466BAF59-AAC9-47F2-18BA-98950482489A
-          selector: "#input-466BAF59-AAC9-47F2-18BA-98950482489A"
-          value: $ADDRESS_COUNTY
-          required: true
-          options:
-            - Adams
-            - Allen
-            - Ashland
-            - Ashtabula
-            - Athens
-            - Auglaize
-            - Belmont
-            - Brown
-            - Butler
-            - Carroll
-            - Champaign
-            - Clark
-            - Clermont
-            - Clinton
-            - Columbiana
-            - Coshocton
-            - Crawford
-            - Cuyahoga
-            - Darke
-            - Defiance
-            - Delaware
-            - Erie
-            - Fairfield
-            - Fayette
-            - Franklin
-            - Fulton
-            - Gallia
-            - Geauga
-            - Greene
-            - Guernsey
-            - Hamilton
-            - Hancock
-            - Hardin
-            - Harrison
-            - Henry
-            - Highland
-            - Hocking
-            - Holmes
-            - Huron
-            - Jackson
-            - Jefferson
-            - Knox
-            - Lake
-            - Lawrence
-            - Licking
-            - Logan
-            - Lorain
-            - Lucas
-            - Madison
-            - Mahoning
-            - Marion
-            - Medina
-            - Meigs
-            - Mercer
-            - Miami
-            - Monroe
-            - Montgomery
-            - Morgan
-            - Morrow
-            - Muskingum
-            - Noble
-            - Ottawa
-            - Paulding
-            - Perry
-            - Pickaway
-            - Pike
-            - Portage
-            - Preble
-            - Putnam
-            - Richland
-            - Ross
-            - Sandusky
-            - Scioto
-            - Seneca
-            - Shelby
-            - Stark
-            - Summit
-            - Trumbull
-            - Tuscarawas
-            - Union
-            - Van Wert
-            - Vinton
-            - Warren
-            - Washington
-            - Wayne
-            - Williams
-            - Wood
-            - Wyandot
-        - name: input_46F6701D-DBF3-F1BC-4FBB-0AF957025DE8
-          selector: "#input-46F6701D-DBF3-F1BC-4FBB-0AF957025DE8"
+            - "Alabama"
+            - "Alaska"
+            - "American Samoa"
+            - "Arizona"
+            - "Arkansas"
+            - "California"
+            - "Colorado"
+            - "Connecticut"
+            - "Delaware"
+            - "District of Columbia"
+            - "Florida"
+            - "Georgia"
+            - "Guam"
+            - "Hawaii"
+            - "Idaho"
+            - "Illinois"
+            - "Indiana"
+            - "Iowa"
+            - "Kansas"
+            - "Kentucky"
+            - "Louisiana"
+            - "Maine"
+            - "Maryland"
+            - "Massachusetts"
+            - "Michigan"
+            - "Minnesota"
+            - "Mississippi"
+            - "Missouri"
+            - "Montana"
+            - "Nebraska"
+            - "Nevada"
+            - "New Hampshire"
+            - "New Jersey"
+            - "New Mexico"
+            - "New York"
+            - "North Carolina"
+            - "North Dakota"
+            - "Northern Mariana Islands"
+            - "Ohio"
+            - "Oklahoma"
+            - "Oregon"
+            - "Pennsylvania"
+            - "Puerto Rico"
+            - "Rhode Island"
+            - "South Carolina"
+            - "South Dakota"
+            - "Tennessee"
+            - "Texas"
+            - "Utah"
+            - "U.S. Virgin Islands"
+            - "Vermont"
+            - "Virginia"
+            - "Washington"
+            - "West Virginia"
+            - "Wisconsin"
+            - "Wyoming"
+            - "Armed Forces Americas"
+            - "Armed Forces Europe"
+            - "Armed Forces Pacific"
+        - name: input_10
+          selector: "#input_4_10"
           value: $TOPIC
           required: true
           options:
-            "Arts & Humanities": Arts and Humanities
-            Animal Welfare: Animal Welfare
-            Agriculture: Agriculture
-            Auto Industry: Auto Industry
-            Civil Rights: Civil Rights
-            Manufacturing and Consumer Protection: Manufacturing and Consumer Protection
-            "Defense & Military": Defense and Military
-            Economic Recovery: Economic Recovery
-            Education: Education
-            "Election & Campaign Finance Reform": Election and Campaign Finance Reform
-            Energy: Energy
-            Environment: Environment
-            Federal Budget: Federal Budget
-            "Financial Regulation & Banking": Financial Regulation and Banking
-            Foreign Policy: Foreign Policy
-            Gun Control: Gun Control
-            Healthcare Policy: Healthcare Policy
-            Homeland Security: Homeland Security
-            Housing: Housing
-            Immigration: Immigration
-            "Judiciary & Government Oversight": Judiciary and Government Oversight
-            Labor: Labor
-            Law Enforcement: Law Enforcement
-            Pensions: Pensions
-            Postal Services: Postal Services
-            "Science & NASA": Science NASA
-            Taxes: Taxes
-            Telecommunications: Telecommunications
-            Trade: Trade
-            Transportation: Transportation
-            Veterans Policy: Veterans Policy
-            "Welfare & Poverty": Welfare and Poverty
+            "Agriculture": "AGR"
+            "Animals": "AN"
+            "Arts and Humanities": "ART"
+            "Banking": "BANK"
+            "Budget": "BUD"
+            "Casework/Help with a Federal Agency": "CASEWORK"
+            "Campaign Finance Reform": "CFR"
+            "Civil Rights": "CIVIL"
+            "Civil Service": "CIVILSERV"
+            "Congress": "CONG"
+            "Child Tax Credit": "CTC"
+            "Defense and Military": "DEF"
+            "Economy": "ECON"
+            "Education Higher": "ED.HIGH"
+            "Education": "EDU"
+            "Elections": "ELECT"
+            "Energy": "ENE"
+            "Environmental": "ENV"
+            "Family/Marriage": "FAM"
+            "Federal Employees": "FED"
+            "Flag Request": "FLAG"
+            "Food Safety": "FOOD"
+            "Foreign Relations": "FR"
+            "Governmental Reform": "GOV"
+            "Grant Requests": "GRANTS"
+            "Guns": "GUN"
+            "Health": "HEA"
+            "Homeland Security": "HOM"
+            "Housing": "HUD"
+            "Immigration": "IMM"
+            "Infrastructure": "INFRA"
+            "Internship Request": "INTERNSHIP"
+            "Judiciary": "JUD"
+            "Labor": "LAB"
+            "LGBT": "LGBT"
+            "Life": "LIFE"
+            "Other": "OTHER"
+            "Passport Casework": "PASSPORTS"
+            "Postal": "POST"
+            "Science and Technology": "SCI"
+            "Senior Citizens": "SENIORS"
+            "Small Business": "SM.BUS"
+            "Social Issues": "SOC"
+            "Social Security": "SSEC"
+            "Taxes/IRS": "TAX"
+            "Telecommunications": "TELE"
+            "Tour Request": "TOURS"
+            "Transportation": "TRA"
+            "Trade": "TRADE"
+            "Veterans": "VET"
+            "Welfare": "WEL"
+            "Women's Issues": "WOMEN"
     - javascript:
-        - value: document.querySelector("#input-46FB1CCB-BE54-C379-D785-A4F0D5700E52").value = document.querySelector("#input-46FB1CCB-BE54-C379-D785-A4F0D5700E52").value.replace(/"/g, '');
+        - value: document.querySelector("#input_4_11").value = document.querySelector("#input_4_11").value.replace(/"/g, '');
+    - recaptcha:
+        - value: true
     - click_on:
-        - selector: ".btn[type=submit]"
-    - wait:
-        - value: 3
+        - selector: "#gform_submit_button_4"
+    - find:
+        - selector: "#gform_confirmation_message_4"
+          options:
+            wait: 30
   success:
     headers:
       status: 200
