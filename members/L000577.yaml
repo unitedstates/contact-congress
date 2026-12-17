@@ -157,7 +157,19 @@ contact_form:
     - javascript:
         - value: document.querySelector("#input_3_12").value = document.querySelector("#input_3_12").value.replace(/"/g, '');
     - javascript:
-        - value: document.querySelector("#g-recaptcha-response").style.display = "block";
+        - value: |
+            (function () {
+              var container = document.querySelector("#input_3_16") || document.querySelector("#gform_3 .ginput_recaptcha");
+              if (!container) return;
+              var response = container.querySelector('textarea[name="g-recaptcha-response"]');
+              if (!response) {
+                // PhantomJS needs a field for the offline reCAPTCHA step.
+                response = document.createElement("textarea");
+                response.id = response.name = "g-recaptcha-response";
+                container.appendChild(response);
+              }
+              response.style.display = "block";
+            })();
     - recaptcha:
         - value: true
     - click_on:
