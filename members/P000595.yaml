@@ -4,6 +4,10 @@ contact_form:
   action: "https://www.peters.senate.gov/contact/email-gary"
   steps:
     - visit: "https://www.peters.senate.gov/contact/email-gary"
+    - find:
+        - selector: "#input-260E577D-5056-A066-6070-226296904340"
+          options:
+            wait: 30
     - fill_in:
         - name: input_260E577D-5056-A066-6070-226296904340
           selector: "#input-260E577D-5056-A066-6070-226296904340"
