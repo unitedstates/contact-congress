@@ -63,13 +63,23 @@ contact_form:
           required: true
           options: US_STATES
     - javascript:
-        - value: document.querySelector('.recaptcha').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
-    - javascript:
-        - value: document.querySelector("#g-recaptcha-response").style.display = "block";      
+        - value: |
+            (function () {
+              var container = document.querySelector(".recaptcha");
+              if (!container) return;
+              var response = container.querySelector('textarea[name="g-recaptcha-response"]');
+              if (!response) {
+                // PhantomJS needs a field for the offline reCAPTCHA step.
+                response = document.createElement("textarea");
+                response.id = response.name = "g-recaptcha-response";
+                container.appendChild(response);
+              }
+              response.style.display = "block";
+            })();
     - recaptcha:
         - value: true
     - click_on:
-        - value: Send message
+        - value: Submit
           selector: ".btn-primary[type='submit']"
   success:
     headers:
