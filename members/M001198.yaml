@@ -4,6 +4,8 @@ contact_form:
   action: "https://www.marshall.senate.gov/contact/contact-form/"
   steps:
     - visit: "https://www.marshall.senate.gov/contact/contact-form/"
+    - javascript:
+        - value: "Array.prototype.forEach.call(document.querySelectorAll('.sticky-header-subpage'), function(header) { header.style.setProperty('display', 'none', 'important'); });"
     - fill_in:
         - name: "input_2"
           selector: "#input_11_2"
