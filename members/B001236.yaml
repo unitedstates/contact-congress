@@ -3,43 +3,43 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://www.boozman.senate.gov/public/index.cfm/e-mail-me"
+    - visit: "https://www.boozman.senate.gov/contact/email-me/"
     - fill_in:
-        - name: field_AB4DFB2A-39F2-4EA3-AD48-98FF4203C4EB
-          selector: "#field_AB4DFB2A-39F2-4EA3-AD48-98FF4203C4EB"
+        - name: input_3
+          selector: "#input_5_3"
           value: $NAME_FIRST
           required: true
-        - name: field_82A4F7B4-E157-4AD1-8A1E-3186B3660C2E
-          selector: "#field_82A4F7B4-E157-4AD1-8A1E-3186B3660C2E"
+        - name: input_4
+          selector: "#input_5_4"
           value: $NAME_LAST
           required: true
-        - name: field_17ECEDEA-027F-4974-877D-86168D5A1AC6
-          selector: "#field_17ECEDEA-027F-4974-877D-86168D5A1AC6"
+        - name: input_5
+          selector: "#input_5_5"
           value: $ADDRESS_STREET
           required: true
-        - name: field_0AFBF97C-2198-48CC-9A1F-24102686CEAD
-          selector: "#field_0AFBF97C-2198-48CC-9A1F-24102686CEAD"
+        - name: input_7
+          selector: "#input_5_7"
           value: $ADDRESS_CITY
           required: true
-        - name: field_484880FE-DA5B-4994-B590-B6CE1B323F1E
-          selector: "#field_484880FE-DA5B-4994-B590-B6CE1B323F1E"
+        - name: input_9
+          selector: "#input_5_9"
           value: $ADDRESS_ZIP5
           required: true
-        - name: field_D19C2B48-DE96-4320-87BE-604F298E8497
-          selector: "#field_D19C2B48-DE96-4320-87BE-604F298E8497"
+        - name: input_10
+          selector: "#input_5_10"
           value: $PHONE
           required: true
-        - name: field_1A65E495-5A0F-444D-B7D5-4BC56EB418BE
-          selector: "#field_1A65E495-5A0F-444D-B7D5-4BC56EB418BE"
+        - name: input_11
+          selector: "#input_5_11"
           value: $EMAIL
           required: true
-        - name: field_48423449-A5CB-4B5E-8AF8-6941AB24E7BC
-          selector: "#field_48423449-A5CB-4B5E-8AF8-6941AB24E7BC"
+        - name: input_12
+          selector: "#input_5_12"
           value: $MESSAGE
           required: true
     - select:
-        - name: field_A8C5319B-DAC0-4F7D-8752-783380F5D8FE
-          selector: "#field_A8C5319B-DAC0-4F7D-8752-783380F5D8FE"
+        - name: input_1
+          selector: "#input_5_1"
           value: $NAME_PREFIX
           required: true
           options:
@@ -53,78 +53,76 @@ contact_form:
             - Sister
             - Pastor
             - Other
-        - name: field_A0A55B05-FE7B-4A1D-BA45-C5CE1FF522E5
-          selector: "#field_A0A55B05-FE7B-4A1D-BA45-C5CE1FF522E5"
-          value: $ADDRESS_STATE_POSTAL_ABBREV
-          required: false
+        - name: input_8
+          selector: "#input_5_8"
+          value: $ADDRESS_STATE_FULL
+          required: true
           options:
-            "----Military---- ": "----Military---- "
-            "AA ": AA
-            "AE ": AE
-            "AP ": AP
-            "----States---- ": " "
-            "Alabama ": AL
-            "Alaska ": AK
-            "Arizona ": AZ
-            "Arkansas ": AR
-            "California ": CA
-            "Colorado ": CO
-            "Connecticut ": CT
-            "Delaware ": DE
-            "District of Columbia ": DC
-            "Florida ": FL
-            "Georgia ": GA
-            "Hawaii ": HI
-            "Idaho ": ID
-            "Illinois ": IL
-            "Indiana ": IN
-            "Iowa ": IA
-            "Kansas ": KS
-            "Kentucky ": KY
-            "Louisiana ": LA
-            "Maine ": ME
-            "Maryland ": MD
-            "Massachusetts ": MA
-            "Michigan ": MI
-            "Minnesota ": MN
-            "Mississippi ": MS
-            "Missouri ": MO
-            "Montana ": MT
-            "Nebraska ": NE
-            "Nevada ": NV
-            "New Hampshire ": NH
-            "New Jersey ": NJ
-            "New Mexico ": NM
-            "New York ": NY
-            "North Carolina ": NC
-            "North Dakota ": ND
-            "Ohio ": OH
-            "Oklahoma ": OK
-            "Oregon ": OR
-            "Pennsylvania ": PA
-            "Rhode Island ": RI
-            "South Carolina ": SC
-            "South Dakota ": SD
-            "Tennessee ": TN
-            "Texas ": TX
-            "Utah ": UT
-            "Vermont ": VT
-            "Virginia ": VA
-            "Washington ": WA
-            "West Virginia ": WV
-            "Wisconsin ": WI
-            Wyoming: WY
+            - AA
+            - AE
+            - AP
+            - Alabama
+            - Alaska
+            - Arizona
+            - Arkansas
+            - California
+            - Colorado
+            - Connecticut
+            - Delaware
+            - District of Columbia
+            - Florida
+            - Georgia
+            - Hawaii
+            - Idaho
+            - Illinois
+            - Indiana
+            - Iowa
+            - Kansas
+            - Kentucky
+            - Louisiana
+            - Maine
+            - Maryland
+            - Massachusetts
+            - Michigan
+            - Minnesota
+            - Mississippi
+            - Missouri
+            - Montana
+            - Nebraska
+            - Nevada
+            - New Hampshire
+            - New Jersey
+            - New Mexico
+            - New York
+            - North Carolina
+            - North Dakota
+            - Ohio
+            - Oklahoma
+            - Oregon
+            - Pennsylvania
+            - Rhode Island
+            - South Carolina
+            - South Dakota
+            - Tennessee
+            - Texas
+            - Utah
+            - Vermont
+            - Virginia
+            - Washington
+            - West Virginia
+            - Wisconsin
+            - Wyoming
     - javascript:
-        - value: document.querySelector("#field_48423449-A5CB-4B5E-8AF8-6941AB24E7BC").value = document.querySelector("#field_48423449-A5CB-4B5E-8AF8-6941AB24E7BC").value.replace(/"/g, '');
+        - value: document.querySelector("#input_5_12").value = document.querySelector("#input_5_12").value.replace(/"/g, '');
     - javascript:
-        - value: document.getElementById('g-recaptcha-response') || document.querySelector('.recaptcha').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
+        - value: document.getElementById('g-recaptcha-response') || document.querySelector('#input_5_16').insertAdjacentHTML('beforeend', "<textarea name='g-recaptcha-response' id='g-recaptcha-response'></textarea>");
     - javascript:
         - value: document.querySelector("#g-recaptcha-response").style.display = "block";
     - recaptcha:
         - value: true
     - click_on:
         - value: Submit
-          selector: "input.btn.btn-primary"
+          selector: "#gform_submit_button_5"
   success:
     headers:
       status: 200
