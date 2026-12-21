@@ -5,17 +5,161 @@ contact_form:
   steps:
     - visit: "https://www.capito.senate.gov/contact/contact-my-office"
     - javascript:
-        - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){try{ element.parentNode.removeChild(element) } catch(err){} });"
-    - javascript:
-        - value: '(function(){ if (typeof window.getScripts !== "function" && window.jQuery) { jQuery.ajaxSetup({ cache: true }); window.getScripts = function(scripts, callback) { function next(i) { if (i >= scripts.length) { if (typeof callback === "function") { callback(); } return; } jQuery.getScript(scripts[i]).done(function() { next(i + 1); }); } next(0); }; if (typeof window.initForm === "function") { window.initForm(); } } })()'
+        - value: |
+            (function () {
+              var id = "4873565B-4040-F985-52CD-58F5E3BCC94D";
+              var container = document.getElementById("form-" + id);
+              // The inline getScripts loader uses an arrow function PhantomJS cannot parse.
+              // Let browsers with the loader finish building the real form asynchronously.
+              if (!container || container.querySelector("form") || typeof window.getScripts === "function") return;
+
+              var form = document.createElement("form");
+              form.id = id;
+              form.method = "post";
+              form.action = window.location.href;
+              function field(key, label, tag, optional, customId) {
+                var row = document.createElement("div");
+                var caption = document.createElement("label");
+                var control = document.createElement(tag || "input");
+                control.name = "input_" + key;
+                control.id = customId || "input-" + key;
+                control.required = !optional;
+                caption.htmlFor = control.id;
+                caption.textContent = label;
+                caption.style.cssText = "display:inline-block; width:195px; vertical-align:top";
+                control.style.width = "380px";
+                row.appendChild(caption);
+                row.appendChild(control);
+                form.appendChild(row);
+                return control;
+              }
+
+              var prefix = field("AB59F08A-4040-F985-52CD-7633AA11C65E", "Prefix", "select");
+              prefix.add(new Option("--", ""));
+              function titles(branch, ranks) {
+                ranks.forEach(function (rank) {
+                  prefix.add(new Option(branch + rank, rank));
+                });
+              }
+              titles("", [
+                "Mr.", "Ms.", "Mrs.", "Professor", "Dr.", "Father", "Sister", "Rabbi", "Reverend"
+              ]);
+              titles("Air Force - ", [
+                "General", "Lieutenant General", "Major General", "Brigadier General", "Colonel",
+                "Lieutenant Colonel", "Major", "Captain", "First Lieutenant", "Second Lieutenant",
+                "Chief Master Sergeant of the Air Force", "Command Chief Master Sergeant",
+                "First Sergeant (E-9)", "Chief Master Sergeant", "First Sergeant (E-8)",
+                "Senior Master Sergeant", "First Sergeant (E-7)", "Master Sergeant", "Technical Sergeant",
+                "Staff Sergeant", "Senior Airman", "Airman First Class", "Airman", "Airman Basic"
+              ]);
+              titles("Army - ", [
+                "General", "Lieutenant General", "Major General", "Brigadier General", "Colonel",
+                "Lieutenant Colonel", "Major", "Captain", "First Lieutenant", "Second Lieutenant",
+                "Chief Warrant Officer - 5", "Chief Warrant Officer - 4", "Chief Warrant Officer - 3",
+                "Chief Warrant Officer - 2", "Warrant Officer", "Sergeant Major of the Army",
+                "Command Sergeant Major", "Sergeant Major", "First Sergeant", "Master Sergeant",
+                "Sergeant First Class", "Staff Sergeant", "Sergeant", "Corporal", "Specialist",
+                "Private First Class", "Private (E-2)", "Private"
+              ]);
+              titles("Coast Guard - ", [
+                "Admiral", "Vice Admiral", "Rear Admiral, Upper Half", "Rear Admiral, Lower Half", "Captain",
+                "Commander", "Lieutenant Commander", "Lieutenant", "Lieutenant Junior Grade", "Ensign",
+                "Chief Warrant Officer - 4", "Chief Warrant Officer - 3", "Chief Warrant Officer - 2",
+                "Master Chief Petty Officer of the Coast Guard", "Master Chief Petty Officer",
+                "Senior Chief Petty Officer", "Chief Petty Officer", "Petty Officer First Class",
+                "Petty Officer Second Class", "Petty Officer Third Class", "Seaman", "Seaman Apprentice",
+                "Seaman Recruit"
+              ]);
+              titles("Marine Corps - ", [
+                "General", "Lieutenant General", "Major General", "Brigadier General", "Colonel",
+                "Lieutenant Colonel", "Major", "Captain", "First Lieutenant", "Second Lieutenant",
+                "Chief Warrant Officer - 5", "Chief Warrant Officer - 4", "Chief Warrant Officer - 3",
+                "Chief Warrant Officer - 2", "Warrant Officer", "Sergeant Major of the Marine Corps",
+                "Sergeant Major", "Master Gunnery Sergeant", "First Sergeant", "Master Sergeant",
+                "Gunnery Sergeant", "Staff Sergeant", "Sergeant", "Corporal", "Lance Corporal",
+                "Private First Class", "Private"
+              ]);
+              titles("Navy - ", [
+                "Admiral", "Vice Admiral", "Rear Admiral, Upper Half", "Rear Admiral, Lower Half", "Captain",
+                "Commander", "Lieutenant Commander", "Lieutenant", "Lieutenant Junior Grade", "Ensign",
+                "Chief Warrant Officer - 4", "Chief Warrant Officer - 3", "Chief Warrant Officer - 2",
+                "Master Chief Petty Officer of the Navy", "Master Chief Petty Officer",
+                "Senior Chief Petty Officer", "Chief Petty Officer", "Petty Officer First Class",
+                "Petty Officer Second Class", "Petty Officer Third Class", "Seaman Apprentice", "Seaman",
+                "Seaman Recruit"
+              ]);
+
+              field("AB59F0AE-4040-F985-52CD-AA63153C7925", "First Name");
+              field("AB59F0ED-4040-F985-52CD-265D9CF13F5E", "Last Name");
+              field("AB5B6829-4040-F985-52CD-BF81DCC1F57D", "Street Address");
+              field("AB5B6853-4040-F985-52CD-7517D971BE75", "Street Address (2)", "input", true);
+              field("AB5B6875-4040-F985-52CD-909541CB4B6C", "City");
+              var state = field("AB5B6894-4040-F985-52CD-DFC6D3C729DF", "State", "select");
+              state.add(new Option("--", ""));
+              "AL AK AR AZ CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ").forEach(function (code) {
+                state.add(new Option(code, code));
+              });
+              state.value = "WV";
+              field("AB5B68B4-4040-F985-52CD-269A4338D057", "Zip");
+              field("AB67BC2F-4040-F985-52CD-007A86DA4D47", "Phone Number");
+              field("AB67BC4E-4040-F985-52CD-CA9C3E214B73", "Alternate Phone Number", "input", true);
+              field("AB721CC4-4040-F985-52CD-76D1474A55F4", "Email", "input", false, "email");
+              field("AB721CE8-4040-F985-52CD-9E550E8A76AA", "Verify Email");
+              var topic = field("AB8156A0-4040-F985-52CD-49CE65770EFC", "Message Topic", "select");
+              [
+                ["--Select an Issue--", ""], ["Abortion", "AB"], ["Adoption", "ADOPT"],
+                ["Afghanistan", "AFGHAN"], ["Aging", "AGE"], ["Agriculture", "AG"],
+                ["Animal Welfare", "ANIMAL"], ["Antitrust", "ANTITRUST"],
+                ["Appalachian Regional Commission", "ARC"], ["Appropriations", "APP"], ["Arts", "ART"],
+                ["Banking", "BANK"], ["Border Security", "BORDER"], ["Budget", "BUD"], ["Business", "BUS"],
+                ["Cabinet Nominations", "NOMS"], ["Campaign Finance", "CAMPAIGN"], ["Children", "CHILD"],
+                ["Civil Rights", "RIGHTS"], ["Commerce", "CMRC"], ["Communications", "COMM"],
+                ["Congratulations", "CONGRATS"], ["Constitution", "CONST"],
+                ["Consumer Protection", "CONSUMER"], ["COVID-19", "HE"], ["Crime", "CRIME"],
+                ["Cybersecurity", "CYBER"], ["Death Penalty", "DEATH"], ["Defense", "DEF"],
+                ["Disability", "DISABILITY"], ["Domestic Violence", "DOMESTIC VIOLENCE"], ["Drugs", "DRUGS"],
+                ["Economy", "BUD.N"], ["Education Higher", "ED"], ["Education K through 12", "K12 ED"],
+                ["Elections", "CONG"], ["Endangered Species", "ENDANGERED"], ["Energy", "EN"],
+                ["Environment", "ENV"], ["Family", "FAMILY"], ["Federal Surveillance", "SURVEY"],
+                ["First Amendment Rights", "FAR"], ["Food Safety", "FOOD"], ["Food Stamps", "STAMPS"],
+                ["Foreign Affairs", "FR"], ["Gas and Oil Prices", "ONG PRICE"], ["Grants", "GRANTS"],
+                ["Gun Control", "GUNS"], ["Gun Ownership", "GUNS"], ["Hate Crimes", "HATE"],
+                ["Health", "HE"], ["Historical Preservation", "HISTORY"], ["Homeland Security", "HOM.SEC"],
+                ["Housing", "HOUSING"], ["Immigration", "IM"], ["Insurance Health", "H.INSURANCE"],
+                ["Insurance Other", "INSR"], ["Intellectual Property", "INT PROP"],
+                ["Intelligence", "INTEL"], ["Internet", "INTERNET"], ["Interior", "INT"], ["Iran", "IRAN"],
+                ["Iraq", "IRAQ"], ["Job Training", "JOBS TRAIN"], ["Judicial Nominations", "NOMS JUDICIAL"],
+                ["Judiciary", "JUD"], ["Labor", "LAB"], ["Law Enforcement", "POLICE"],
+                ["Medicaid", "MEDICARE"], ["Medicare", "MEDICARE"], ["Military", "MIL"],
+                ["Municipal and State Government", "LOCAL GOV"], ["NASA", "NASA"],
+                ["Native Americans", "NATIVE"], ["Natural Disasters", "DISASTERS"],
+                ["Natural Resources", "NAT RES"], ["Nutrition", "NUTRITION"], ["Patents", "PATENT"],
+                ["Pensions", "PENSION"], ["Postal Issues", "POST"], ["Retirement", "AGE"],
+                ["Religion", "RELIGION"], ["Science and Technology", "SCI"], ["Securities", "SECURITIES"],
+                ["Small Business", "SBA"], ["Social Security", "SS"], ["Taxes", "TAX"],
+                ["Telecommunications", "TELECOM"], ["Terrorism", "TERRORISM"], ["Tobacco", "TOBACCO"],
+                ["Trade", "TRD"], ["Transportation", "TRAN"], ["Unemployment Issues ", "UNEMPL"],
+                ["Unions", "UNION"], ["Veterans", "VET"], ["Welfare", "WEL"], ["Women's Issues", "WOMEN"]
+              ].forEach(function (item) {
+                topic.add(new Option(item[0], item[1]));
+              });
+              field("936910F5-4040-F985-52CD-A6FC381A979D", "Message Subject");
+              field("ADE64E73-4040-F985-52CD-A3AB6BCD2C51", "Message", "textarea").rows = 5;
+              form.insertAdjacentHTML("beforeend",
+                '<label><input type="checkbox" id="affl_toggle" name="input_A4E18009-4040-F985-52CD-6366A651E958" value="EMAIL.OPTIN">Subscribe to my email newsletter</label>' +
+                '<input type="hidden" id="affl_del" name="input_5A6222A9-5056-A066-602B-DB2824600975" value="">' +
+                '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="' + id + '">' +
+                '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
+                '<div><button class="btn" type="submit">Submit</button></div>');
+              container.className = "amend-form-container loaded";
+              container.appendChild(form);
+            })();
     - find:
         - selector: "#input-AB59F0AE-4040-F985-52CD-AA63153C7925"
           options:
             wait: 20
-    - javascript:
-        - value: '(function(){ var el = document.getElementsByClassName("SiteLayout__header"); if (el.length) { el[0].parentNode.removeChild(el[0]); } })()'
     - fill_in:
-        - name: input-AB59F0AE-4040-F985-52CD-AA63153C7925
+        - name: input_AB59F0AE-4040-F985-52CD-AA63153C7925
           selector: "#input-AB59F0AE-4040-F985-52CD-AA63153C7925"
           value: $NAME_FIRST
           required: true
@@ -354,12 +498,23 @@ contact_form:
             - "Women's Issues"
     - javascript:
         - value: document.querySelector("#input-ADE64E73-4040-F985-52CD-A3AB6BCD2C51").value = document.querySelector("#input-ADE64E73-4040-F985-52CD-A3AB6BCD2C51").value.replace(/"/g, '');
-    - javascript:
-        - value: document.querySelector('.btn').click();
+    - click_on:
+        - value: Submit
+          selector: 'form[id="4873565B-4040-F985-52CD-58F5E3BCC94D"] button[type="submit"]'
     - wait:
         - value: 3
+    # Forms_Builder.js displays the thank-you only for the processed form ID.
+    - javascript:
+        - value: |
+            (function () {
+              var result = window.application && window.application.form;
+              if (!result || !result.processed || result.processed === "null") return;
+              var status = document.createElement("div");
+              status.textContent = "application.form.processed = " + result.processed;
+              document.body.appendChild(status);
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: Thank you
+      contains: "application.form.processed = 4873565B-4040-F985-52CD-58F5E3BCC94D"
