@@ -1,104 +1,98 @@
 bioguide:  C000127
 contact_form:
   method: post
-  action: "https://www.cantwell.senate.gov/contact/email/form"
+  action: "https://www.cantwell.senate.gov/contact/message-maria/"
   steps:
-    - visit: "https://www.cantwell.senate.gov/contact/email/form"
+    - visit: "https://www.cantwell.senate.gov/contact/message-maria/"
     - find:
-        - selector: "#input-B03E05C4-4040-F985-52CD-9CA44623DE5E"
+        - selector: "#form-field-first_name"
     - fill_in:
-        - name: input_B03E05C4-4040-F985-52CD-9CA44623DE5E
-          selector: "#input-B03E05C4-4040-F985-52CD-9CA44623DE5E"
+        - name: first_name
+          selector: "#form-field-first_name"
           value: $NAME_FIRST
           required: true
-        - name: input_B03E04BD-4040-F985-52CD-48E090E769DA
-          selector: "#input-B03E04BD-4040-F985-52CD-48E090E769DA"
+        - name: field_32ef67d
+          selector: "#form-field-field_32ef67d"
           value: $NAME_LAST
           required: true
-        - name: input_B03E05F1-4040-F985-52CD-A580E72A7D41
-          selector: "#input-B03E05F1-4040-F985-52CD-A580E72A7D41"
+        - name: field_e5fda8b
+          selector: "#form-field-field_e5fda8b"
           value: $ADDRESS_STREET
           required: true
-        - name: input_B03E0595-4040-F985-52CD-C572364023FE
-          selector: "#input-B03E0595-4040-F985-52CD-C572364023FE"
+        - name: field_f9baad6
+          selector: "#form-field-field_f9baad6"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: field_aa55e36
+          selector: "#form-field-field_aa55e36"
           value: $ADDRESS_CITY
           required: true
-        - name: input_B03E04CC-4040-F985-52CD-4DDB58DA474A
-          selector: "#input-B03E04CC-4040-F985-52CD-4DDB58DA474A"
+        - name: field_f49b451
+          selector: "#form-field-field_f49b451"
           value: $ADDRESS_ZIP5
           required: true
-        - name: input_B03E046E-4040-F985-52CD-A2F10450D58D
-          selector: "#input-B03E046E-4040-F985-52CD-A2F10450D58D"
+        - name: field_phone
+          selector: "#form-field-field_phone"
           value: $PHONE
-          required: true
-        - name: input_B03E0536-4040-F985-52CD-AFE12CDE8D31
-          selector: "#email"
+          required: false
+        - name: email
+          selector: "#form-field-email"
           value: $EMAIL
           required: true
-        - name: input_B03E05A4-4040-F985-52CD-730C08912F4F
-          selector: "#input-B03E05A4-4040-F985-52CD-730C08912F4F"
-          value: $EMAIL
-          required: true
-        - name: input_0947E235-5056-A066-60AC-246CC0918F23
-          selector: "#input-0947E235-5056-A066-60AC-246CC0918F23"
-          value: $SUBJECT
-          required: true
-        - name: input_B03E05B4-4040-F985-52CD-8DF0BC10EEE2
-          selector: "#input-B03E05B4-4040-F985-52CD-8DF0BC10EEE2"
+        - name: message
+          selector: "#form-field-message"
           value: $MESSAGE
           required: true
-    - select:
-        - name: input_549D12B1-5056-A066-6062-C139550076B3
-          selector: "#title"
-          value: $NAME_PREFIX
-          required: true
           options:
-            - Mr.
-            - Mrs.
-            - Ms.
-            - Miss
-        - name: input_B03E04DB-4040-F985-52CD-18F332336F99
-          selector: "#input-B03E04DB-4040-F985-52CD-18F332336F99"
+            max_length: 2000
+    - select:
+        - name: field_d1450f0
+          selector: "#form-field-field_d1450f0"
+          value: $ADDRESS_STATE_POSTAL_ABBREV
+          required: true
+          options: [AA, AE, AP, AL, AK, AR, AZ, CA, CO, CT, DC, DE, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY]
+        - name: field_a6dafba
+          selector: "#form-field-field_a6dafba"
           value: $TOPIC
           required: true
           options:
-            Agriculture: Agriculture
-            Department of Defense: Department of Defense
-            "Economy & Jobs": JOBS
-            Education: Education
-            Energy: Energy
-            Environment: Environment
-            First Responders: LAWENFORCEMENT
-            Foreign Affairs: FOREIGNRELATIONS
-            Gun Violence: GUN CONTROL
-            Health Care: HEALTH
-            Housing: Housing
-            Immigration: Immigration
-            Indian Affairs: INDIAN
-            Intelligence: INTELLIGENCE
-            Judicial Issues: JUDICIARY
-            Labor: Labor
-            Law Enforcement: LAWENFORCEMENT
-            Nominations: NOMINATIONS
-            "Pensions & Retirement": PENSIONS
-            Science: SCIENCE
-            Social Security: Social Security
-            Small Business: SMALLBUSINESS
-            Taxes: TAX
-            Technology: TECH
-            Transportation: Transportation
-            Veterans: Veterans
-    - check:
-        - name: input_072CAC5F-5056-A066-6015-FC4219539F7B
-          selector: "#response"
+            - Agriculture
+            - Department of Defense
+            - "Economy & Jobs"
+            - Education
+            - Energy
+            - Environment
+            - First Responders
+            - Foreign Affairs
+            - Gun Violence
+            - Health Care
+            - Housing
+            - Immigration
+            - Indian Affairs
+            - Intelligence
+            - Judicial Issues
+            - Labor
+            - Law Enforcement
+            - Nominations
+            - "Pensions & Retirement"
+            - Science
+            - Social Security
+            - Small Business
+            - Taxes
+            - Technology
+            - Transportation
+            - Veterans
+    - choose:
+        - name: field_ea2d261
+          selector: "input[name='field_ea2d261'][value='Yes']"
           value: "Yes"
-    - javascript:
-        - value: document.querySelector("#input-B03E05B4-4040-F985-52CD-8DF0BC10EEE2").value = document.querySelector("#input-B03E05B4-4040-F985-52CD-8DF0BC10EEE2").value.replace(/"/g, '');
     - click_on:
         - value: Submit
-          selector: input.btn
-    - wait:
-        - value: 3
+          selector: "input.wpcf7-submit"
+    - find:
+        - selector: "form.wpcf7-form[data-status='sent']"
+          options:
+            wait: 30
   success:
     headers:
       status: 200
