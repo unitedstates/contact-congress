@@ -3,72 +3,128 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://www.rickscott.senate.gov/contact/share-your-opinion"
+    - visit: "https://www.rickscott.senate.gov/for-floridians/contact-share-your-opinion/"
     - find:
-        - selector: "#field_62365EF3-160E-48BE-8C70-15452D4481B5"
+        - selector: "#input_20_3_3"
           options:
             wait: 30
     - fill_in:
-        - name: "field_62365EF3-160E-48BE-8C70-15452D4481B5"
-          selector: "#field_62365EF3-160E-48BE-8C70-15452D4481B5"
+        - name: "input_3.3"
+          selector: "#input_20_3_3"
           value: $NAME_FIRST
           required: true
-        - name: "field_6CF97ED3-2504-4098-92DD-B39A205604EB"
-          selector: "#field_6CF97ED3-2504-4098-92DD-B39A205604EB"
+        - name: "input_3.6"
+          selector: "#input_20_3_6"
           value: $NAME_LAST
           required: true
-        - name: "field_F9546BB3-8580-4460-ADCF-3C59E4FE0874"
-          selector: "#field_F9546BB3-8580-4460-ADCF-3C59E4FE0874"
+        - name: "input_4.1"
+          selector: "#input_20_4_1"
           value: $ADDRESS_STREET
           required: true
-        - name: "field_FA2CCDE2-C4EA-4CF7-A19B-F76B94267D0B"
-          selector: "#field_FA2CCDE2-C4EA-4CF7-A19B-F76B94267D0B"
+        - name: "input_4.3"
+          selector: "#input_20_4_3"
           value: $ADDRESS_CITY
           required: true
-        - name: "field_D533FA53-45D6-4C6A-A83D-B1A01A5DB8BC"
-          selector: "#field_D533FA53-45D6-4C6A-A83D-B1A01A5DB8BC"
+        - name: "input_4.5"
+          selector: "#input_20_4_5"
           value: $ADDRESS_ZIP5
           required: true
-        - name: "field_67B03094-1024-4AB1-AD85-F836E4A84BA9"
-          selector: "#field_67B03094-1024-4AB1-AD85-F836E4A84BA9"
-          value: $PHONE
-          required: false
-        - name: "field_58918E7A-F75C-4950-9075-2AD65D53271C"
-          selector: "#field_58918E7A-F75C-4950-9075-2AD65D53271C"
+        - name: "input_5"
+          selector: "#input_20_5"
           value: $EMAIL
           required: true
-        - name: "field_BC3F61D8-EA04-4225-A7B0-A06CE6FFAFF4"
-          selector: "#field_BC3F61D8-EA04-4225-A7B0-A06CE6FFAFF4"
+        - name: "input_6"
+          selector: "#input_20_6"
+          value: $PHONE_PARENTHESES
+          required: true
+        - name: "input_9"
+          selector: "#input_20_9"
           value: $SUBJECT
           required: true
-        - name: "field_5BEA2CE5-75D6-4043-A93F-55A46FDDB702"
-          selector: "#field_5BEA2CE5-75D6-4043-A93F-55A46FDDB702"
+        - name: "input_10"
+          selector: "#input_20_10"
           value: $MESSAGE
           required: true
-          options:
-            max_length: 500
-    - javascript:
-        - value: document.querySelector("#field_5BEA2CE5-75D6-4043-A93F-55A46FDDB702").value = document.querySelector("#field_5BEA2CE5-75D6-4043-A93F-55A46FDDB702").value.replace(/\n/g, ' ');
     - select:
-        - name: "field_3EA91422-F58D-4F36-9192-1ADA36E8F959"
-          selector: "#field_3EA91422-F58D-4F36-9192-1ADA36E8F959"
+        - name: "input_3.2"
+          selector: "#input_20_3_2"
           value: $NAME_PREFIX
-          required: true
+          required: false
           options:
-            "Mr.": "Mr."
+            "Dr.": "Dr."
             "Miss": "Miss"
+            "Mr.": "Mr."
             "Mrs.": "Mrs."
             "Ms.": "Ms."
-            "Mr. and Mrs.": "Mr. and Mrs."
-            "Dr.": "Dr"
-            "Dr. and Mrs.": "Dr. and Mrs."
-        - name: "field_3B6BEB7C-33EA-4386-9BEC-C9653F12F92C"
-          selector: "#field_3B6BEB7C-33EA-4386-9BEC-C9653F12F92C"
-          value: $ADDRESS_STATE_POSTAL_ABBREV
+            "Mx.": "Mx."
+            "Prof.": "Prof."
+            "Rev.": "Rev."
+        - name: "input_4.4"
+          selector: "#input_20_4_4"
+          value: $ADDRESS_STATE_FULL
           required: true
-          options: US_STATES
-        - name: "field_8D86B005-0005-4A1D-AD3F-A249748008EC"
-          selector: "#field_8D86B005-0005-4A1D-AD3F-A249748008EC"
+          options:
+            - Alabama
+            - Alaska
+            - American Samoa
+            - Arizona
+            - Arkansas
+            - California
+            - Colorado
+            - Connecticut
+            - Delaware
+            - District of Columbia
+            - Florida
+            - Georgia
+            - Guam
+            - Hawaii
+            - Idaho
+            - Illinois
+            - Indiana
+            - Iowa
+            - Kansas
+            - Kentucky
+            - Louisiana
+            - Maine
+            - Maryland
+            - Massachusetts
+            - Michigan
+            - Minnesota
+            - Mississippi
+            - Missouri
+            - Montana
+            - Nebraska
+            - Nevada
+            - New Hampshire
+            - New Jersey
+            - New Mexico
+            - New York
+            - North Carolina
+            - North Dakota
+            - Northern Mariana Islands
+            - Ohio
+            - Oklahoma
+            - Oregon
+            - Pennsylvania
+            - Puerto Rico
+            - Rhode Island
+            - South Carolina
+            - South Dakota
+            - Tennessee
+            - Texas
+            - Utah
+            - U.S. Virgin Islands
+            - Vermont
+            - Virginia
+            - Washington
+            - West Virginia
+            - Wisconsin
+            - Wyoming
+            - Armed Forces Americas
+            - Armed Forces Europe
+            - Armed Forces Pacific
+        - name: "input_8"
+          selector: "#input_20_8"
           value: $TOPIC
           required: true
           options:
@@ -78,7 +134,7 @@ contact_form:
             "Animal Welfare": "ANML"
             "Appropriations/Budget": "APPROP"
             "Banking": "BANK"
-            "Border Security": "BDR SEC"
+            "Border Security": "BDR&SEC"
             "Campaign Finance": "CFR"
             "Censorship": "Censorship"
             "Civil Rights": "CIVIL"
@@ -116,15 +172,14 @@ contact_form:
             "Veterans": "VET"
             "Welfare": "WELFARE"
             "Wildlife": "WILD"
-    - javascript:
-        - value: document.querySelector("#g-recaptcha-response").style.display = "block";
-    - recaptcha:
-        - value: true
     - click_on:
-        - value: Submit
-          selector: "#form_4D9DB023-EA8A-405F-963C-075D81F179A7 input[type=\"submit\"]"
+        - selector: "#gform_submit_button_20"
+    - find:
+        - selector: "#gform_confirmation_message_20"
+          options:
+            wait: 30
   success:
     headers:
       status: 200
     body:
-      contains: "we have received your online submission"
+      contains: "Thank you"
