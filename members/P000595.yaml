@@ -4,6 +4,95 @@ contact_form:
   action: "https://www.peters.senate.gov/contact/email-gary"
   steps:
     - visit: "https://www.peters.senate.gov/contact/email-gary"
+    - javascript:
+        - value: |
+            (function () {
+              var id = "4873565B-4040-F985-52CD-58F5E3BCC94D";
+              var container = document.getElementById("form-" + id);
+              // PhantomJS cannot parse the arrow function in the getScripts loader.
+              // Leave the native builder alone even while it is still loading.
+              if (!container || container.querySelector("form") || window.fetch || typeof window.getScripts === "function") return;
+
+              var form = document.createElement("form");
+              form.id = id;
+              form.method = "post";
+              form.action = window.location.href;
+              function field(key, label, tag, optional, customId) {
+                var row = document.createElement("div");
+                var caption = document.createElement("label");
+                var control = document.createElement(tag || "input");
+                control.name = "input_" + key;
+                control.id = customId || "input-" + key;
+                control.required = !optional;
+                caption.htmlFor = control.id;
+                caption.textContent = label;
+                caption.style.cssText = "display:inline-block; width:195px; vertical-align:top";
+                control.style.width = "380px";
+                row.appendChild(caption);
+                row.appendChild(control);
+                form.appendChild(row);
+                return control;
+              }
+
+              field("260E577D-5056-A066-6070-226296904340", "Prefix", "input", true);
+              field("AB59F0AE-4040-F985-52CD-AA63153C7925", "First Name");
+              field("AB59F0ED-4040-F985-52CD-265D9CF13F5E", "Last Name");
+              field("AB5B6829-4040-F985-52CD-BF81DCC1F57D", "Street Address");
+              field("AB5B6853-4040-F985-52CD-7517D971BE75", "Street Address (2)", "input", true);
+              field("AB5B6875-4040-F985-52CD-909541CB4B6C", "City");
+              var state = field("AB5B6894-4040-F985-52CD-DFC6D3C729DF", "State", "select");
+              state.add(new Option("--", ""));
+              "AL AK AR AZ CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ").forEach(function (code) {
+                state.add(new Option(code, code));
+              });
+              state.value = "MI";
+              field("AB5B68B4-4040-F985-52CD-269A4338D057", "Zip");
+              field("AB67BC2F-4040-F985-52CD-007A86DA4D47", "Phone Number");
+              field("AB67BC4E-4040-F985-52CD-CA9C3E214B73", "Alternate Phone Number", "input", true);
+              field("AB721CC4-4040-F985-52CD-76D1474A55F4", "Email", "input", false, "email");
+              field("AB721CE8-4040-F985-52CD-9E550E8A76AA", "Verify Email");
+              var topic = field("AB8156A0-4040-F985-52CD-49CE65770EFC", "Message Topic", "select");
+              [
+                ["--Select an Issue--", ""], ["Adoption", "ADOPT- GENERAL"],
+                ["Agriculture", "AGRI- GENERAL"], ["Animal Protection ", "ANIM PROT- GENERAL"],
+                ["Appropriations ", "APPROPS- GENERAL"], ["Arts ", "ARTS- GENERAL"],
+                ["Banking ", "BANK- GENERAL"], ["Budget ", "BUDG- General"],
+                ["Civil Rights ", "CIV RGHTS- GENERAL"], ["Congratulatory Correspondence", "CONGRATS"],
+                ["Consumer Protection ", "CSMR PROT- GENERAL"], ["Crime ", "CRIME- GENERAL"],
+                ["Defense/Military", "DEF- GENERAL"], ["Economy ", "ECON- GENERAL"],
+                ["Education ", "EDU- GENERAL"], ["Election Security", "CAMPAIGN"],
+                ["Energy ", "ENR- GENERAL"], ["Environment ", "ENVIR-GENERAL"],
+                ["Foreign Affairs ", "FOR AFF- GENERAL"], ["Great Lakes ", "GRT LAKES- GENERAL"],
+                ["Gun Safety", "GUN SAFETY"], ["Health ", "HEAL- GENERAL"],
+                ["Homeland Security ", "HOM- GENERAL"], ["Housing ", "HOUS- GENERAL"],
+                ["Immigration ", "IMMG- General"], ["Judiciary ", "JUDIC- GENERAL"],
+                ["Labor/Employment", "LAB- GENERAL"], ["Medicaid ", "MDCA- GENERAL"],
+                ["Medicare ", "MDCR- GENERAL"], ["Nutrition", "NUTR- GENERAL"],
+                ["Pensions and Retirement Security", "PENSION- GENERAL"], ["Postal Services", "POST ISSUES"],
+                ["Science ", "SCI- GENERAL"], ["Small Business ", "SM BUSI- GENERAL"],
+                ["Social Security ", "SOC SECUR- GENERAL"], ["State Issues", "STATES ISSUES"],
+                ["Taxes ", "TAX- GENERAL"], ["Telecommunications ", "COMMS- GENERAL"],
+                ["Trade ", "TRADE- General"], ["Transportation ", "TRANSP- GENERAL"],
+                ["Tribal Issues", "TRIB ISSUES"], ["Veterans ", "VET- GENERAL"],
+                ["Welfare ", "WELF- GENERAL"], ["Women's Issues", "WOM ISSUES"]
+              ].forEach(function (item) {
+                topic.add(new Option(item[0], item[1]));
+              });
+              field("93E136F1-4040-F985-52CD-D4EB6A849AA3", "Message Subject");
+              field("ADE64E73-4040-F985-52CD-A3AB6BCD2C51", "Message", "textarea").rows = 5;
+              form.insertAdjacentHTML("beforeend",
+                '<input type="hidden" id="afflissue" name="input_CDAC5EFF-CB06-51D8-10D1-12873FE566BA" value="">' +
+                '<label><input type="checkbox" id="affl" name="input_3FEA4492-5056-A066-60F5-169EE05083C6" value="CASEWORK.COMMENTFORM">I need help resolving a problem with a federal agency or program</label>' +
+                '<label><input type="checkbox" id="input-F605C9E3-4040-F985-52CD-9DC4076E8672" name="input_F605C9E3-4040-F985-52CD-9DC4076E8672" value="Y">I would like a response from the Senator</label>' +
+                '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="' + id + '">' +
+                '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
+                '<div><button class="btn" type="submit">Submit</button></div>');
+              form.querySelector("#affl").onchange = function () {
+                form.querySelector("#afflissue").value = this.checked ? "CASEWORK" : "";
+              };
+              container.className = "amend-form-container loaded";
+              container.appendChild(form);
+            })();
     - find:
         - selector: "#input-260E577D-5056-A066-6070-226296904340"
           options:
@@ -66,7 +155,6 @@ contact_form:
             "Arts ": ARTS- GENERAL
             "Banking ": BANK- GENERAL
             "Budget ": BUDG- General
-            Campaigns and Elections: CAMPAIGN
             "Civil Rights ": CIV RGHTS- GENERAL
             Congratulatory Correspondence: CONGRATS
             "Consumer Protection ": CSMR PROT- GENERAL
@@ -74,6 +162,7 @@ contact_form:
             Defense/Military: DEF- GENERAL
             "Economy ": ECON- GENERAL
             "Education ": EDU- GENERAL
+            Election Security: CAMPAIGN
             "Energy ": ENR- GENERAL
             "Environment ": ENVIR-GENERAL
             "Foreign Affairs ": FOR AFF- GENERAL
@@ -106,15 +195,23 @@ contact_form:
         - value: document.querySelector("#input-AB67BC2F-4040-F985-52CD-007A86DA4D47").value = document.querySelector("#input-AB67BC2F-4040-F985-52CD-007A86DA4D47").value.replace(/1(\d{10})/, '$1')
     - javascript:
         - value: document.querySelector("#input-ADE64E73-4040-F985-52CD-A3AB6BCD2C51").value = document.querySelector("#input-ADE64E73-4040-F985-52CD-A3AB6BCD2C51").value.replace(/"/g, '');
-    - javascript:
-        - value: document.querySelector('[type="submit"].btn').click();
+    - click_on:
+        - value: Submit
+          selector: 'form[id="4873565B-4040-F985-52CD-58F5E3BCC94D"] button[type="submit"]'
     - wait:
         - value: 5
-    - find:
-        - value: "THANK YOU"
-          selector: "h1"
+    # Forms_Builder.js renders the confirmation only for the processed form ID.
+    - javascript:
+        - value: |
+            (function () {
+              var result = window.application && window.application.form;
+              if (!result || !result.processed || result.processed === "null") return;
+              var status = document.createElement("div");
+              status.textContent = "application.form.processed = " + result.processed;
+              document.body.appendChild(status);
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: THANK YOU
+      contains: "application.form.processed = 4873565B-4040-F985-52CD-58F5E3BCC94D"
