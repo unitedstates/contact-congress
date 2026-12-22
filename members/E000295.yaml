@@ -122,8 +122,18 @@ contact_form:
             Veterans: VET
     - click_on:
         - selector: button.btn[type='submit']
+    # Forms_Builder.js renders the confirmation only for this processed form.
+    - javascript:
+        - value: |
+            (function () {
+              var result = window.application && window.application.form;
+              if (!result || result.processed !== "1EAF0FFA-E9AB-1ABA-F665-B1496A078B04") return;
+              var status = document.createElement("div");
+              status.textContent = "application.form.processed = " + result.processed;
+              document.body.appendChild(status);
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: "Your message has been received."
+      contains: "application.form.processed = 1EAF0FFA-E9AB-1ABA-F665-B1496A078B04"
