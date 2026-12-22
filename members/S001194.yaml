@@ -13,7 +13,8 @@ contact_form:
               });
               var id = "2FD3BE59-FB41-D824-19A0-5E7461576DB6";
               var container = document.getElementById("form-" + id);
-              if (!container || container.querySelector("form")) return;
+              // Browsers that can run the page's loader build the real form a moment later.
+              if (!container || container.querySelector("form") || typeof window.getScripts === "function") return;
 
               // PhantomJS cannot load the deferred Senate form builder.
               var form = document.createElement("form");
