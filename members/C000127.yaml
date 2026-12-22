@@ -4,6 +4,15 @@ contact_form:
   action: "https://www.cantwell.senate.gov/contact/message-maria/"
   steps:
     - visit: "https://www.cantwell.senate.gov/contact/message-maria/"
+    # PhantomJS cannot run Elementor's entrance animation.
+    - javascript:
+        - value: |
+            (function () {
+              if (window.fetch) return;
+              var node = document.querySelector("form.wpcf7-form");
+              while (node && !node.classList.contains("elementor-invisible")) node = node.parentElement;
+              if (node) node.classList.remove("elementor-invisible");
+            })();
     - find:
         - selector: "#form-field-first_name"
     - fill_in:
@@ -89,6 +98,15 @@ contact_form:
     - click_on:
         - value: Submit
           selector: "input.wpcf7-submit"
+    # Without fetch, CF7 renders the status in a new page behind the same animation.
+    - javascript:
+        - value: |
+            (function () {
+              if (window.fetch) return;
+              var node = document.querySelector("form.wpcf7-form");
+              while (node && !node.classList.contains("elementor-invisible")) node = node.parentElement;
+              if (node) node.classList.remove("elementor-invisible");
+            })();
     - find:
         - selector: "form.wpcf7-form[data-status='sent']"
           options:
