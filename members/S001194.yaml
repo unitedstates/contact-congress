@@ -347,9 +347,14 @@ contact_form:
         - value: |
             (function () {
               var result = window.application && window.application.form;
-              if (!result || !result.processed || result.processed === "null") return;
               var status = document.createElement("div");
-              status.textContent = "application.form.processed = " + result.processed;
+              if (result && result.processed && result.processed !== "null") {
+                status.textContent = "application.form.processed = " + result.processed;
+              } else {
+                // Not a success: say in the screenshot whether the server refused the entry.
+                status.textContent = "application.form not processed, valid = " +
+                  (result ? (result.valid === undefined ? "not given" : String(result.valid)) : "no result");
+              }
               document.body.appendChild(status);
             })();
   success:
