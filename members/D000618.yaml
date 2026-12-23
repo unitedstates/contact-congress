@@ -292,14 +292,45 @@ contact_form:
             - "Women's Issues"
     - javascript:
         - value: document.querySelector("#form-field-message").value = document.querySelector("#form-field-message").value.replace(/"/g, '');
+    # PhantomJS cannot parse Elementor Pro's form handler. Use its AJAX contract.
+    - javascript:
+        - value: |
+            (function () {
+              if (window.fetch || window.elementorProFrontend) return;
+              var form = document.getElementById("contact_steve");
+              form.addEventListener("submit", function (event) {
+                if (event.defaultPrevented) return;
+                event.preventDefault();
+                var data = new FormData(form);
+                data.append("action", "elementor_pro_forms_send_form");
+                data.append("referrer", location.href);
+                jQuery.ajax({
+                  url: ElementorProFrontendConfig.ajaxurl,
+                  type: "POST", data: data, dataType: "json",
+                  processData: false, contentType: false
+                }).always(function (result, status) {
+                  var ok = status === "success" && result && result.success === true;
+                  var notice = document.createElement("div");
+                  notice.className = "elementor-message " + (ok ? "elementor-message-success" : "elementor-message-danger");
+                  notice.textContent = (result && result.data && result.data.message) || status;
+                  form.appendChild(notice);
+                });
+              });
+            })();
     - click_on:
-        - selector: button[type='submit']
+        - selector: "#contact_steve button[type='submit']"
+    - find:
+        - selector: "#contact_steve .elementor-message"
+          options:
+            wait: 30
     - javascript:
-        - value: "Array.prototype.forEach.call(document.querySelectorAll('style,[rel=\"stylesheet\"],[type=\"text/css\"]'), function(element){ try{ element.parentNode.removeChild(element) } catch(err){} });"
-    - javascript:
-         - value: document.querySelector(".elementor-message-success").style.display = "block";
+        - value: |
+            (function () {
+              var notice = document.querySelector("#contact_steve .elementor-message-success");
+              if (notice) notice.appendChild(document.createTextNode(" [contact_steve:success]"));
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: "The form was sent successfully."
+      contains: "[contact_steve:success]"
