@@ -172,6 +172,22 @@ contact_form:
             "Veterans": "VET"
             "Welfare": "WELFARE"
             "Wildlife": "WILD"
+    - javascript:
+        - value: |
+            (function () {
+              var container = document.querySelector("#input_20_11");
+              if (!container) return;
+              var response = document.querySelector('textarea[name="g-recaptcha-response"]');
+              if (!response) {
+                // PhantomJS needs a field for the offline reCAPTCHA step.
+                response = document.createElement("textarea");
+                response.id = response.name = "g-recaptcha-response";
+                container.appendChild(response);
+              }
+              response.style.display = "block";
+            })();
+    - recaptcha:
+        - value: true
     - click_on:
         - selector: "#gform_submit_button_20"
     - find:
