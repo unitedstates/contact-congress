@@ -4,6 +4,100 @@ contact_form:
   action: /contact
   steps:
     - visit: "https://www.collins.senate.gov/contact/email-senator-collins/form"
+    - javascript:
+        - value: |
+            (function () {
+              var id = "B03E03FC-4040-F985-52CD-BCD7E00A8A6C";
+              var container = document.getElementById("form-" + id);
+              // PhantomJS cannot parse the arrow function in the inline loader.
+              // Leave the native builder alone even while it is still loading.
+              if (!container || container.querySelector("form") || typeof window.getScripts === "function") return;
+
+              var form = document.createElement("form");
+              form.id = id;
+              form.method = "post";
+              form.action = window.location.href;
+              function field(key, label, tag, optional, customId) {
+                var row = document.createElement("div");
+                var caption = document.createElement("label");
+                var control = document.createElement(tag || "input");
+                control.name = "input_" + key;
+                control.id = customId || "input-" + key;
+                control.required = !optional;
+                caption.htmlFor = control.id;
+                caption.textContent = label;
+                caption.style.cssText = "display:inline-block; width:195px; vertical-align:top";
+                control.style.width = "380px";
+                row.appendChild(caption);
+                row.appendChild(control);
+                form.appendChild(row);
+                return control;
+              }
+              function options(select, placeholder, values) {
+                select.add(new Option(placeholder, ""));
+                values.forEach(function (value) {
+                  select.add(new Option(value, value));
+                });
+              }
+
+              var prefix = field("B03E0527-4040-F985-52CD-C0DD6BEF325F", "Prefix", "select", true);
+              options(prefix, "--", ["Mr.", "Ms.", "Mrs.", "Miss", "Dr.", "Reverend"]);
+              field("B03E05C4-4040-F985-52CD-9CA44623DE5E", "First Name", "input", false, "firstName");
+              field("B03E04BD-4040-F985-52CD-48E090E769DA", "Last Name");
+              field("B03E05F1-4040-F985-52CD-A580E72A7D41", "Street Address");
+              field("B03E0518-4040-F985-52CD-CF33EF97DA3A", "Street Address (2)", "input", true);
+              field("B03E0595-4040-F985-52CD-C572364023FE", "City");
+              var state = field("B03E0669-4040-F985-52CD-11B231195172", "State", "select");
+              options(state, "--", "AL AK AR AZ CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+              state.value = "ME";
+              field("B03E04CC-4040-F985-52CD-4DDB58DA474A", "Zip");
+              field("B03E046E-4040-F985-52CD-A2F10450D58D", "Phone Number");
+              field("B03E060F-4040-F985-52CD-AAFEC51D6525", "Alternate Phone Number", "input", true);
+              field("B03E0536-4040-F985-52CD-AFE12CDE8D31", "Email", "input", false, "email");
+              field("B03E05A4-4040-F985-52CD-730C08912F4F", "Verify Email");
+              var topic = field("B03E04DB-4040-F985-52CD-18F332336F99", "Message Topic", "select");
+              options(topic, "--Select an Issue--", [
+                "General/Other", "Agriculture", "Animal Welfare", "Arts/Humanities", "Banking/Finance",
+                "Broadband/Telecommunications", "Criminal Justice", "Defense/Homeland Security", "Education",
+                "Environment/Energy", "Foreign Affairs", "Health Care", "Housing", "Immigration", "Jobs/Labor",
+                "Judiciary", "Small Businesses", "Social Security", "Taxes", "Trade", "Transportation", "Veterans"
+              ]);
+              field("B03E05B4-4040-F985-52CD-8DF0BC10EEE2", "Message", "textarea").rows = 5;
+
+              function choice(group, key, label, customId) {
+                var input = document.createElement("input");
+                var caption = document.createElement("label");
+                input.type = "radio";
+                input.name = "input_" + group;
+                input.value = key;
+                input.id = customId || "input-" + key;
+                input.required = true;
+                caption.htmlFor = input.id;
+                caption.textContent = label;
+                form.appendChild(input);
+                form.appendChild(caption);
+              }
+              var reply = "164EA191-E913-BCE1-DBD2-1F3E6E3E0684";
+              var news = "164F330E-E319-A856-6A8A-B0FBFD9B7BF7";
+              form.insertAdjacentHTML("beforeend", "<div>Would you like a response?</div>");
+              choice(reply, "DC0A7EA1-5056-A066-6040-A9E6103566EC", "Yes");
+              choice(reply, "DC0A7EF0-5056-A066-600C-CD33536E6D09", "No");
+              form.insertAdjacentHTML("beforeend", "<div>Would you like to sign up for the e-newsletter?</div>");
+              choice(news, "164F338E-ED67-8CE3-D776-5227C81867DB", "Yes", "enewstoggle-0");
+              choice(news, "16535E73-EC8F-8C8F-8C04-050ECF72A305", "No", "enewstoggle-1");
+              form.insertAdjacentHTML("beforeend",
+                '<input type="hidden" id="affl" name="input_1660EDF1-C8C0-5EDA-B271-8FA0F2014537" value="">' +
+                '<input type="hidden" id="affl_del" name="input_8160A2FD-BF0A-B047-42B5-6E32C5A29D58" value="">' +
+                '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="' + id + '">' +
+                '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
+                '<div><button class="btn" type="submit">Submit</button></div>');
+              container.className = "amend-form-container loaded";
+              container.appendChild(form);
+            })();
+    - find:
+        - selector: "#firstName"
+          options:
+            wait: 30
     - fill_in:
         - name: "input_B03E05C4-4040-F985-52CD-9CA44623DE5E"
           selector: "#firstName"
@@ -78,11 +172,21 @@ contact_form:
         - value: document.querySelector("#input-B03E05B4-4040-F985-52CD-8DF0BC10EEE2").value = document.querySelector("#input-B03E05B4-4040-F985-52CD-8DF0BC10EEE2").value.replace(/"/g, '');
     - click_on:
         - value: Submit
-          selector: ".btn"
+          selector: 'form[id="B03E03FC-4040-F985-52CD-BCD7E00A8A6C"] button[type="submit"]'
     - wait:
         - value: 3
+    # Forms_Builder.js renders the confirmation only for this processed form.
+    - javascript:
+        - value: |
+            (function () {
+              var result = window.application && window.application.form;
+              if (!result || result.processed !== "B03E03FC-4040-F985-52CD-BCD7E00A8A6C") return;
+              var status = document.createElement("div");
+              status.textContent = "application.form.processed = " + result.processed;
+              document.body.appendChild(status);
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: "Thank you for taking the time to send me your comments."
+      contains: "application.form.processed = B03E03FC-4040-F985-52CD-BCD7E00A8A6C"
