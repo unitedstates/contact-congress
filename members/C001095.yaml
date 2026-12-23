@@ -175,8 +175,22 @@ contact_form:
           selector: "#gform_submit_button_2"
     - wait:
         - value: 5
+    # Phantom checks visible text. Gravity Forms uses this ID only on confirmation.
+    - javascript:
+        - value: |
+            (function () {
+              var message = document.querySelector("#gform_confirmation_wrapper_2 #gform_confirmation_message_2");
+              if (!message || !message.textContent.trim() || document.getElementById("gform_2")) return;
+              for (var node = message; node; node = node.parentElement) {
+                var style = getComputedStyle(node);
+                if (style.display === "none") node.style.setProperty("display", "block", "important");
+                if (style.visibility === "hidden") node.style.setProperty("visibility", "visible", "important");
+                if (style.opacity === "0") node.style.setProperty("opacity", "1", "important");
+              }
+              message.appendChild(document.createTextNode(" [gform_confirmation_message_2]"));
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: gform_confirmation_message
+      contains: "[gform_confirmation_message_2]"
