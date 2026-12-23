@@ -4,6 +4,157 @@ contact_form:
   action: /contact/write-martin
   steps:
     - visit: "https://www.heinrich.senate.gov/contact/write-martin/form"
+    - javascript:
+        - value: |
+            (function () {
+              var id = "94313DDC-F481-5ECC-FEE8-2EF7F3086138";
+              var container = document.getElementById("form-" + id);
+              // PhantomJS reads the page's CSP (http: only) literally, so it blocks the https form
+              // builder scripts, and it can't parse the inline loader. Where the loader works, leave the form to it.
+              if (!container || container.querySelector("form") || typeof window.getScripts === "function") return;
+
+              // Keep fixed Senate headers clear of the fallback controls.
+              Array.prototype.forEach.call(document.querySelectorAll(".SiteHeader, .MobileHeader"), function (header) {
+                header.style.display = "none";
+              });
+
+              var form = document.createElement("form");
+              form.id = id;
+              form.method = "post";
+              form.action = window.location.href;
+              form.style.cssText = "padding:16px; background:white; color:black; font:16px sans-serif";
+
+              function field(key, label, tag, customId, validation) {
+                var row = document.createElement("div");
+                var caption = document.createElement("label");
+                var control = document.createElement(tag || "input");
+                control.name = "input_" + key;
+                control.id = customId || "input-" + key;
+                control.className = validation === undefined ? "validate['required']" : validation;
+                caption.htmlFor = control.id;
+                caption.textContent = label + (control.className ? "*" : "");
+                caption.style.cssText = "display:inline-block; width:195px; vertical-align:top";
+                control.style.cssText = "width:380px; max-width:100%; box-sizing:border-box";
+                row.style.marginBottom = "8px";
+                row.appendChild(caption);
+                row.appendChild(control);
+                form.appendChild(row);
+                return control;
+              }
+
+              function choices(select, items) {
+                select.add(new Option("--", ""));
+                items.forEach(function (item) {
+                  select.add(new Option(item, item));
+                });
+              }
+
+              function requiredText(key, label, customId, validation) {
+                field(key, label, "input", customId, validation).placeholder = "Required";
+              }
+
+              choices(field("94314276-9978-1228-35FB-6399F8C82B53", "Prefix", "select"), [
+                "Mr.", "Ms.", "Mrs.", "Mx.", "Dr.", "Mr. and Mrs.", "Dr. and Mrs.", "Dr. and Mr.",
+                "Dr. and Dr.", "Mr. and Mr.", "Ms. and Ms.", "Admiral", "Airman", "Airman First Class",
+                "Brigadier General", "Captain", "Chief Master Sergeant", "Chief Master Sergeant of the Air Force",
+                "Chief Petty Officer", "Chief Warrant Officer", "Command Chief Master Sergeant", "Colonel",
+                "Commander", "Corporal", "Ensign", "Father", "First Lieutenant", "First Sergeant", "Fleet Admiral",
+                "General", "General of the Air Force", "Governor", "Gunnery Sergeant", "Hon.", "Imam",
+                "Lance Corporal", "Lieutenant", "Lieutenant Colonel", "Lieutenant Commander", "Lieutenant General",
+                "Lieutenant, Junior Grade", "Major", "Major General", "Master Chief Petty Officer",
+                "Master Chief Petty Officer of the Navy", "Master Gunnery Sgt", "Master Sergeant", "Pastor",
+                "Petty Officer First Class", "Petty Officer Second Class", "Petty Officer Third Class",
+                "Private", "Private First Class", "Rabbi", "Rear Admiral (lower half)", "Rear Admiral (upper half)",
+                "Representative", "Reverend", "Seaman", "Seaman Apprentice", "Seaman Recruit", "Second Lieutenant",
+                "Senator", "Senior Airman", "Senior Chief Petty Officer", "Senior Master Sergeant", "Sergeant",
+                "Sergeant First Class", "Sergeant Major", "Sgt Major Of The Corps", "Sister", "Staff Sergeant",
+                "Technical Sergeant", "Vice Admiral", "Warrant Officer"
+              ]);
+              field("943140FC-A3B5-2DB3-15DB-CA87D431BEE8", "Title", "input", null, "");
+              requiredText("9431418E-B223-0CE4-6D0C-52FCB0AE06F1", "First Name", "firstName");
+              requiredText("9431439D-CF7D-9E6A-5A05-0D4027E54362", "Last Name");
+              requiredText("943144B4-9C79-D3A3-F395-4027A8790606", "Street Address");
+              field("94313EF3-CFC8-5A84-E6E5-42DA2E9B0106", "Street Address (2)", "input", null, "");
+              requiredText("94314474-BB3F-59BC-D196-62728121608F", "City");
+              var state = field("943141E4-9170-8622-49BC-7EEF5DF587F1", "State", "select");
+              choices(state, "AL AK AR AZ CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+              // State is the only select with a default value in the builder definition.
+              state.value = "NM";
+              requiredText("9431425B-B665-DFD1-15E9-3DF3E0F50A84", "Zip", null,
+                "validate['required','%creativengine_forms_builder.validate.zip']");
+              requiredText("9431416F-C681-1702-A705-70DA22B6E7D9", "Email", "email", "validate['required','email']");
+              requiredText("94314152-96CD-417F-4522-DB707C8D39C5", "Verify Email", null,
+                "validate['custom','%window.validate_94314152_96CD_417F_4522_DB707C8D39C5']");
+              requiredText("943142CB-C40B-15E5-39EA-4B8746F7EB35", "Phone Number", null, "validate['required','phone']");
+
+              var topic = field("97446EF1-DF46-47BC-AA04-8E7C072C8BC1", "Topic", "select", "topic");
+              [
+                ["", "--- Select an Option ---"], ["ACAD", "Academy Nominations"], ["AGR", "Agriculture/Food Safety"],
+                ["AN", "Animal Welfare"], ["BANK", "Banking & Financial Services"], ["BUD", "Budget"],
+                ["ELECT", "Campaign Finance Reform/Elections"], ["CHILD", "Children/Family/Nutrition"],
+                ["CIVIL", "Civil Liberties"], ["CLIMATE", "Climate Change"], ["COMM", "Commerce"],
+                ["ENEWS SUBSCRIBE", "E-Newsletter Sign Up"], ["ECON", "Economy & Jobs"], ["EDU", "Education"],
+                ["ENE", "Energy"], ["ENV", "Environment"], ["GRANTS", "Federal Grant Funding"],
+                ["FLAG", "Flag Requests"], ["FA", "Foreign Affairs"], ["GUN", "Gun Violence"],
+                ["HEA", "Health Care & Wellness"], ["CASEWORK", "Help with a Federal Agency"],
+                ["HOM", "Homeland Security"], ["HOUSE", "Housing"], ["IMM", "Immigration"],
+                ["INDIAN", "Indian Country"], ["JUD", "Judiciary"], ["LAB", "Labor/Pensions"],
+                ["LGBTQ", "LGBTQ"], ["DEF", "Military & Defense"], ["NATLABS", "National Labs"],
+                ["POST", "Postal"], ["MEET", "Schedule a Meeting"], ["LANDS", "Public Lands/Forestry"],
+                ["REPRODUCTIVE", "Reproductive Rights"], ["SECONDAMEND", "Second Amendment"],
+                ["SENIORS", "Seniors' Issues"], ["BUS", "Small Business"], ["SCI", "Space/NASA/Science/Technology"],
+                ["TAX", "Taxes"], ["TEL", "Telecommunications"], ["TRADE", "Trade"],
+                ["TRA", "Transportation & Infrastructure"], ["VET", "Veterans"], ["VISITDC", "Visiting DC"],
+                ["WEL", "Welfare/Food Assistance"], ["WILD", "Wildlife"], ["WOMEN", "Women's Issues"]
+              ].forEach(function (item) {
+                topic.add(new Option(item[1], item[0]));
+              });
+              field("94314307-E032-83ED-C95A-2BD2205AC96D", "Message Subject");
+              field("94314202-EBEE-43E1-1340-43D2F5A1CC39", "Message", "textarea").rows = 5;
+
+              function question(key, label, group, yes, no, customId) {
+                var row = document.createElement("div");
+                row.textContent = label;
+                row.style.marginBottom = "8px";
+                [yes, no].forEach(function (value, index) {
+                  var radio = document.createElement("input");
+                  radio.type = "radio";
+                  radio.name = "input_" + key;
+                  radio.id = customId ? customId + "-" + index : "input-" + value;
+                  radio.value = value;
+                  radio.className = "validate['group[" + group + "]']";
+                  var caption = document.createElement("label");
+                  caption.htmlFor = radio.id;
+                  caption.textContent = index === 0 ? "Yes" : "No";
+                  caption.style.marginRight = "12px";
+                  row.appendChild(radio);
+                  row.appendChild(caption);
+                });
+                form.appendChild(row);
+              }
+
+              question("94314363-FB36-D5A3-6F70-827D9DE7DBDF", "Would you like a response to your comment?*", 1,
+                "94314119-CA32-DB5B-2A98-DCC3D083B1AC", "94314059-C9C0-6A38-6177-6A7D7769DE2A");
+              form.insertAdjacentHTML("beforeend",
+                '<input type="hidden" id="newsletteraction" name="input_94313F73-BB93-1109-A12B-F40A483C5A47" value="">');
+              question("94313F55-A993-415F-FCE7-E6C2BE6C486C", "Would you like to sign up for Senator Heinrich's newsletter?*", 2,
+                "94314438-CB81-545A-FC05-D14BB7763A7E", "94314419-0D17-BC0F-3FF1-481ABC8F93A5", "newsletteractiontoggle");
+              // Same rule as the page's own script for the hidden newsletter field.
+              var newsletterYes = form.querySelector("#newsletteractiontoggle-0");
+              var newsletterNo = form.querySelector("#newsletteractiontoggle-1");
+              newsletterYes.onchange = newsletterNo.onchange = function () {
+                form.querySelector("#newsletteraction").value = newsletterYes.checked ? "EMAIL.OPTIN" : "EMAIL.OPTOUT";
+              };
+              question("943144D2-A0C6-4A5A-E904-EF7F9C2EC4B0",
+                "Do you grant the office of U.S. Senator Martin Heinrich permission to use in various mediums of publication?", 3,
+                "943143FA-B7A1-5B97-2FC7-A148E22BF923", "94314135-C91C-F610-24E4-9509F3018AFB");
+              form.insertAdjacentHTML("beforeend",
+                '<input type="hidden" id="creativengine-form-identifier" name="creativengine_form_identifier" value="' + id + '">' +
+                '<input type="hidden" id="email-address-validation-field" name="email_address_validation_field" value="">' +
+                '<div><button type="submit" class="btn">Submit</button></div>');
+              container.className = "amend-form-container loaded";
+              container.appendChild(form);
+            })();
     - find:
         - selector: "#firstName"
           options:
@@ -200,12 +351,29 @@ contact_form:
           selector: "#input-94314135-C91C-F610-24E4-9509F3018AFB"
           value: "94314135-C91C-F610-24E4-9509F3018AFB"
           required: false
+    - javascript:
+        - value: |
+            (function () {
+              // Align either form's button below the fixed header in PhantomJS and current browsers.
+              var button = document.querySelector('form[id="94313DDC-F481-5ECC-FEE8-2EF7F3086138"] button[type="submit"]');
+              if (button && button.scrollIntoView) button.scrollIntoView(false);
+            })();
     - click_on:
-        - selector: ".controls button[type='submit']"
+        - selector: 'form[id="94313DDC-F481-5ECC-FEE8-2EF7F3086138"] button[type="submit"]'
     - wait:
         - value: 3
+    # Forms_Builder.js displays the thank-you only for the processed form ID.
+    - javascript:
+        - value: |
+            (function () {
+              var result = window.application && window.application.form;
+              if (!result || !result.processed || result.processed === "null") return;
+              var status = document.createElement("div");
+              status.textContent = "application.form.processed = " + result.processed;
+              document.body.appendChild(status);
+            })();
   success:
     headers:
       status: 200
     body:
-      contains: Thank you for reaching out to Senator
+      contains: "application.form.processed = 94313DDC-F481-5ECC-FEE8-2EF7F3086138"
